@@ -1,0 +1,11 @@
+gaps_load.json
+gaps_pvt.json
+gaps_rc.json
+gaps_settle.json
+gaps_thd.json
+fh_results.txt
+pvt_summary.txt
+noise_mc_measured.json
+comp_offset_mc*.jsonl (root copies only; the same files are in results/)
+paper/paper_main.aux
+paper/paper_main.log
