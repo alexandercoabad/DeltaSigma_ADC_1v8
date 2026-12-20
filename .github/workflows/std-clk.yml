@@ -1,0 +1,30 @@
+name: std-clk-1v8
+# Modulator SNDR (schematic level, 4096 points) with the standard-cell clock generator layout/clkgen_sc and the StrongARM comparator, to compare with the real_* cases of retest-1v8 (transistor-level clock generator). Single runs: several dB of spread.
+# Cases are defined in tools/extra_1v8.sh (and tools/aux_1v8.py). Manual run only: Actions > std-clk-1v8 > Run workflow. Results come back as artifacts (results/1v8/extra/*).
+# Schematic-level (no extracted layout yet): ngspice and the PDK models only, no Magic.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'cases (JSON list)'
+        default: '["std_tt_7","std_tt_9","std_ss_9","std_ff_9","std_sf_9","std_fs_9","std_tm40_7","std_fs_7"]'
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy python3-matplotlib
+      - run: make pdk
+      - run: bash tools/extra_1v8.sh ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: std-${{ matrix.case }}
+          path: results/1v8/extra/*
+          if-no-files-found: warn
