@@ -10,7 +10,8 @@ project:
   # The ttsky analog template (ttsky26d) lists only 1x2 and 2x2 as valid. 3x2 is NOT valid there; 2x2 is the largest option (see docs/TT_PORT_NOTES.md).
   tiles: "2x2"
   analog_pins: 6
-  uses_vapwr: false
+  # The tile is built on tt_analog_2x2_3v3.def (die 319.24 x 225.76, ua[] pins at x=136.17-19.32*i). The precheck only selects that template, the LEF/Verilog VAPWR check and the ua[] pin positions when uses_vapwr is true. The design itself runs from the 1.8 V VDPWR only; VAPWR is present but unused.
+  uses_vapwr: true
 
   top_module:  "tt_um_alexandercoabad_dsm_adc"
 

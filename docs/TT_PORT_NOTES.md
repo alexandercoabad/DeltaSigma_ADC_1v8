@@ -1,4 +1,4 @@
-> **1.8 V version:** this file describes the 3.3 V tile. In the 1.8 V tile (`layout/tile1v8`) `uses_vapwr` is false, the VAPWR stripe is left unconnected, the clock on ua[4] is 1.8 V, and there are no level shifters. The template DEF and the LEF are unchanged.
+> **1.8 V version:** this file describes the 3.3 V tile. In the 1.8 V tile (`layout/tile1v8`) `uses_vapwr` stays **true** (the tile sits on the `_3v3` template; with false the precheck expects the 334.88 um template and ua[] pins at x=151.81-19.32*i, and fails the Pin, Boundary, Power-pin and Analog-pin checks, gds run #64), the VAPWR stripe is left unconnected, the clock on ua[4] is 1.8 V, and there are no level shifters. The template DEF and the LEF are unchanged.
 
 # Porting the SMACD ADC to Tiny Tapeout: status and open items (27 Nov 2026)
 
