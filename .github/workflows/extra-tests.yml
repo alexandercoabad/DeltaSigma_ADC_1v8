@@ -1,20 +1,17 @@
 name: extra-tests
-# Remaining extracted-tile tests of the half-size OTA tile: sf/fs/110 C corners, 1 and 10 kOhm source impedance, no-junction-area controls,
-# and the wire-resistance paired statistic (rcs vs rcs0 at 8 tones, plus rcsn). One job per case, run in parallel, 40-90 min each.
-# Second batch: TT control without junction areas (Gear only, fresh filename), 7 more tones, 4 start-up phases, supply 3.0/3.6 V, -40/85 C, 0.2/0.6 V amplitude, PDK-model mismatch seeds 101-108.
-# Third batch (19 Dec 2026), what the full-size tile has and this tile still lacked: pexn_t110 (110 C without junction areas), vdd30g (3.0 V at reltol 1e-4, Gear), sstone_<pexp|pexn>_<bin> (paired tones at ss 125 C / 3.0 V),
-# tile_gl (gate-level replay of this tile's bitstream, about 10 min), pinres (pin and supply-stripe resistance of the redrawn OTA/vcm layout, about 10 min). The default below is what is still open on 20 Dec: pinres (repeat, now also writes net_res_tile_half.txt, the half-size worst-path resistances) and vdd30g (failed twice at reltol 1e-4, likely to fail again).
-# Manual run only (Actions > extra-tests > Run workflow). Results come back as artifacts. Uses about 25 runner-hours: free on a public repository.
+# Schematic-level extra tests of the 1.8 V modulator (OTA 20/20 um, L 0.5, header 60 / footer 20 um, switches 0.5/1.5 um). There is no extracted layout yet, so these are transistor-level simulations of the schematic.
+# Cases (see tools/extra_1v8.sh): corner_<ss|ff|sf|fs|t110|tm40>, vdd_lo, vdd_hi, amp_lo, amp_hi, tones_a, tones_b, capmm, real_<tt|ss|ff|sf|fs|t110|tm40>_<bin>, analog.
+# Manual run only (Actions > extra-tests > Run workflow). Results come back as artifacts. Only ngspice and the PDK models are needed, no Magic, no open_pdks.
 on:
   workflow_dispatch:
     inputs:
       cases:
-        description: 'cases (JSON list). Default = the third batch. Earlier batches (already run): sf fs t110 rs1k rs10k pexn_ss pexn_ff rc_<rcs|rcs0|rcsn>_<bin> pexn_tt tone_<bin> start_<n> vdd30 vdd30l vdd36 tm40 t85 amp_2 amp_6 noload gateload mmpdk_<seed> mmpdkl_<seed> pre_*'
-        default: '["vdd30g"]'
+        description: 'cases (JSON list)'
+        default: '["corner_ss","corner_ff","corner_sf","corner_fs","corner_t110","corner_tm40","vdd_lo","vdd_hi","amp_lo","amp_hi","tones_a","tones_b","capmm","analog","real_tt_9","real_tt_7","real_ss_9","real_ff_9","real_sf_9","real_fs_9"]'
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
@@ -22,21 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: find . -name '*.sh' -exec chmod +x {} +
-      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy tcl-dev tk-dev libx11-dev libcairo2-dev libgl1-mesa-dev libglu1-mesa-dev m4 klayout netgen-lvs
-      - run: bash tools/setup_open_pdks.sh $HOME/openeda
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy python3-matplotlib
       - run: make pdk
-      - run: bash layout/tile2x2/pex/extra_test.sh ${{ matrix.case }}
+      - run: bash tools/extra_1v8.sh ${{ matrix.case }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: extra-${{ matrix.case }}
           path: |
-            layout/tile2x2/pex/results/top_*
-            layout/tile2x2/pex/results/log_*
-            layout/tile2x2/pex/results/gateload_compare.txt
-            dsm1/results/half_*
-            layout/tile2x2/pex_rc/results/*
-            layout/tile2x2/gl/result.txt
-            layout/tile2x2/gl/gl_code.txt
-            layout/tile2x2/pex_rc/tile_rc*_pruned.spice
+            results/1v8/extra/*
+            results/1v8/ota_ac18.json
           if-no-files-found: warn
