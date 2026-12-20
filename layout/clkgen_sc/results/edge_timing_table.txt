@@ -1,0 +1,9 @@
+ff    -40 1.80 | dt1  2.48 dt2  2.50 early  2.45 cc  17.55 ccfall_margin  4.90 I 39.5 skew 0.03
+ff    -40 1.98 | dt1  2.04 dt2  2.05 early  2.02 cc  14.22 ccfall_margin  4.02 I 53.5 skew 0.02
+ff    125 1.98 | dt1  2.18 dt2  2.17 early  2.14 cc  14.75 ccfall_margin  4.28 I 52.1 skew 0.02
+fs     27 1.80 | dt1  2.88 dt2  2.88 early  2.83 cc  18.99 ccfall_margin  5.65 I 30.5 skew 0.03
+sf     27 1.80 | dt1  3.88 dt2  3.90 early  3.79 cc  25.15 ccfall_margin  7.60 I 27.8 skew 0.06
+ss    -40 1.62 | dt1  5.97 dt2  6.10 early  5.83 cc  36.38 ccfall_margin 11.78 I 14.9 skew 0.09
+ss    125 1.62 | dt1  6.22 dt2  6.21 early  6.12 cc  38.78 ccfall_margin 12.20 I 15.0 skew 0.07
+ss    125 1.80 | dt1  4.82 dt2  4.85 early  4.74 cc  30.28 ccfall_margin  9.50 I 21.5 skew 0.05
+tt     27 1.80 | dt1  3.14 dt2  3.15 early  3.09 cc  20.66 ccfall_margin  6.18 I 30.6 skew 0.04
