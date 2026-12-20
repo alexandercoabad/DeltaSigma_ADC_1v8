@@ -1,0 +1,16 @@
+layer 72/20 shapes: 0
+layer 72/16 shapes: 0
+layer 72/5 shapes: 0
+layer 71/44 shapes: 0
+KLayout official deck items: 0
+Total DRC errors found: 0
+LVS: MATCH
+Number of devices: 5569                    |Number of devices: 5569                    
+Number of nets: 2797                       |Number of nets: 2797                       
+negative test neg_cap_nodes detected
+negative test neg_clk_dec detected
+negative test neg_dac_swap detected
+negative test neg_phase_swap detected
+negative test neg_rst_n_gnd detected
+negative test neg_vcm_en detected
+TILE CHECK: PASS

@@ -1,0 +1,8 @@
+{
+ "ripple_V": 0.05,
+ "ripple_Hz": 2750.0,
+ "input_referred_V": 0.0006880199687344267,
+ "PSRR_dB": 37.22737922359967,
+ "SNDR_dB_with_ripple": 49.52468478888119,
+ "note": "bin 11 sits inside the 4 kHz band, so SNDR_dB_with_ripple includes the ripple line"
+}
