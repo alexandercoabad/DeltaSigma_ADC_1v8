@@ -87,5 +87,11 @@ tile-gl:                                 ## replay the tile bitstream through th
 ota-noise: pdk                               ## small-signal .noise of the integrator OTA at tt, ss, 110 C (about 2 minutes, needs SKY130PR)
 	for a in "tt 27" "ss 27" "tt 110"; do SKY130PR=$(SKY130PR) python3 layout/ota/noise/ota_noise.py $$a || exit 1; done
 
+check-ota:                              ## 1.8 V OTA core (sizes from design/params.json): build, Magic + KLayout DRC, LVS with negative tests, prints OTA CHECK: PASS/FAIL (about 10 s)
+	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/ota/check.sh
+
+gate-1v8: pdk                           ## 1.8 V schematic gate: params agree with the simulator, TT SNDR at bins 7 and 9 at least 50 dB (about 3 minutes)
+	bash tools/gate_1v8.sh
+
 clean:
 	rm -rf .simtmp results/cic/sim.vvp

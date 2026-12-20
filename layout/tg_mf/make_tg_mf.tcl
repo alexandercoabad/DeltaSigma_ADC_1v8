@@ -9,7 +9,7 @@
 proc env_or {n d} { global env; if {[info exists env($n)]} { return $env($n) } else { return $d } }
 set NAME [env_or NAME tg_x0p5_mf]
 set WN [env_or WN 4.0]; set WP [env_or WP 12.0]; set NFN [env_or NFN 1]; set NFP [env_or NFP 3]
-set L [env_or L 0.5]; set GAP [env_or GAP 1.0]
+set L [env_or L 0.5]; set GAP [env_or GAP 1.0]; set DEV [env_or DEV g5v0d10v5]
 set DEFECT [env_or DEFECT none]   ;# test hook only: openstrip = leave one pfet 'a' strip unwired (LVS must fail)
 set wfn [expr {$WN/double($NFN)}]; set wfp [expr {$WP/double($NFP)}]
 set PITCH 0.79        ;# finger pitch at L = 0.5 um (poly 0.5 + contacted S/D 0.29); strips are centred on the cell, verified in the GDS
@@ -19,14 +19,14 @@ proc bbox_um {inst} { select cell $inst; set v [box values]
 
 load $NAME -quiet
 rect 0 0 0 0
-magic::gencell sky130::sky130_fd_pr__nfet_g5v0d10v5 mn w $wfn l $L nf $NFN guard 1 conn_gates 1
+magic::gencell sky130::sky130_fd_pr__nfet_$DEV mn w $wfn l $L nf $NFN guard 1 conn_gates 1
 lassign [bbox_um mn] nx1 ny1 nx2 ny2
 set hxn [expr {($nx2-$nx1)/2.0}]; set hyn [expr {($ny2-$ny1)/2.0}]
 set xn [expr {($nx1+$nx2)/2.0}]; set yn [expr {($ny1+$ny2)/2.0}]
 # pfet: lower-left corner placed so that the outlines are GAP apart and the diffusion centres are at the same height
 # (hyp is only known after generation: generate once at the corner, measure, then move the instance)
 rect [expr {$nx2+$GAP}] $ny1 [expr {$nx2+$GAP}] $ny1
-magic::gencell sky130::sky130_fd_pr__pfet_g5v0d10v5 mp w $wfp l $L nf $NFP guard 1 conn_gates 1
+magic::gencell sky130::sky130_fd_pr__pfet_$DEV mp w $wfp l $L nf $NFP guard 1 conn_gates 1
 lassign [bbox_um mp] px1 py1 px2 py2
 set hxp [expr {($px2-$px1)/2.0}]; set hyp [expr {($py2-$py1)/2.0}]
 set xp [expr {($px1+$px2)/2.0}]; set yp [expr {($py1+$py2)/2.0}]

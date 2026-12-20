@@ -1,0 +1,18 @@
+{
+  "_note": "Single source of truth for the 1.8 V design sizes. Read by design/params.py (generators, schematics, workflows). Simulations read the same numbers from common/amp_core.py defaults; `python3 design/params.py check` fails if the two disagree.",
+  "devset": "1v8",
+  "vdd": 1.8,
+  "fclk_hz": 1.024e6,
+  "osr": 128,
+  "ota": {
+    "L_um": 0.5,
+    "core_n": {"w_finger_um": 5.0, "fingers": 4},
+    "core_p": {"w_finger_um": 5.0, "fingers": 4},
+    "header_p": {"w_finger_um": 5.0, "fingers": 12},
+    "footer_n": {"w_finger_um": 5.0, "fingers": 4}
+  },
+  "switch": {"wn_um": 0.5, "wp_um": 1.5, "L_um": 0.15},
+  "caps": {"cs_F": 2e-12, "ci_F": 4e-12},
+  "dac_ref_V": 0.4,
+  "input_amp_V": 0.2
+}

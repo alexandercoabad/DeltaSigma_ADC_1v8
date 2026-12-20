@@ -80,7 +80,7 @@ for t, hi, nm in (('hn', hn_hi, 'en'), ('hp', hp_hi, 'enb')):    # pin metal in 
 # rails and ring ties
 XL = min(info[t]['bb'][0] for t in info) - 1200; XR = max(info[t]['bb'][2] for t in info) + 1200
 def ring_tie(t):
-    rr = info[t]['ring']; cx = rr[0] + 40; yc = cy[t] + rr[3] - 20
+    rr = info[t]['ring']; cx = rr[0] + 26; yc = cy[t] + rr[3] - 20
     stack_m1_m2(cx, yc); return cx, yc
 ties = {t: ring_tie(t) for t in info}
 # P devices: wire ring tie to the S bar (top) of the same device; S bar extended left to the tie

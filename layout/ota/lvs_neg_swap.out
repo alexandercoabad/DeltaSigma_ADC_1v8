@@ -1,14 +1,13 @@
-Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_8CRSLR in circuit ota_core (0)(1 instance)
-Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_AAULBH in circuit ota_core (0)(1 instance)
-Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_WRQT2B in circuit ota_core (0)(1 instance)
-Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_D5AD5V in circuit ota_core (0)(1 instance)
-Class ota_core:  Merged 56 devices.
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_DBV6NN in circuit ota_core (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_M48LD6 in circuit ota_core (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_H575D7 in circuit ota_core (0)(1 instance)
+Class ota_core:  Merged 20 devices.
 
 Subcircuit summary:
 Circuit 1: ota_core                        |Circuit 2: ota_core                        
 -------------------------------------------|-------------------------------------------
-sky130_fd_pr__nfet_g5v0d10v5 (2)           |sky130_fd_pr__nfet_g5v0d10v5 (2)           
-sky130_fd_pr__pfet_g5v0d10v5 (2)           |sky130_fd_pr__pfet_g5v0d10v5 (2)           
+sky130_fd_pr__nfet_01v8 (2)                |sky130_fd_pr__nfet_01v8 (2)                
+sky130_fd_pr__pfet_01v8 (2)                |sky130_fd_pr__pfet_01v8 (2)                
 Number of devices: 4                       |Number of devices: 4                       
 Number of nets: 8                          |Number of nets: 8                          
 ---------------------------------------------------------------------------------------
@@ -20,10 +19,10 @@ Circuit 1: ota_core                        |Circuit 2: ota_core
 -------------------------------------------|-------------------------------------------
 enb                                        |en **Mismatch**                            
 en                                         |enb **Mismatch**                           
+gnd                                        |gnd                                        
 vdda                                       |vdda                                       
 out                                        |out                                        
 g                                          |g                                          
-gnd                                        |gnd                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes ota_core and ota_core are equivalent.
