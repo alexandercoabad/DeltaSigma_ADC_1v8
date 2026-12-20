@@ -92,8 +92,9 @@ elif mode == 'psrr':
     t, c, T = run(N + SKIP + 2, patch=patch, fin=7 * FCLK / N, vin_amp=0.2)
     b = bits_of(t, c, T, N, SKIP); w = np.hanning(N)
     P = np.abs(np.fft.rfft((b - b.mean()) * w)) ** 2; P[0] = 0
-    vin_ref = tone_amp(P, 11) * VREF                                      # ripple seen at the input, V
+    vin_ref = tone_amp(P, 11, nsig=1) * VREF                            # ripple seen at the input, V (+-1 bin: a +-3 bin window would add the Hann skirt of the bin-7 signal at bin 8)
     r = analyze.sndr(b, 7, N, 128)
+    P0 = np.abs(np.fft.rfft((b - b.mean()) * w)) ** 2
     save('psrr', dict(ripple_V=rip, ripple_Hz=fr, input_referred_V=float(vin_ref), PSRR_dB=float(20 * np.log10(rip / vin_ref)),
                       SNDR_dB_with_ripple=float(r['SNDR']), note='bin 11 sits inside the 4 kHz band, so SNDR_dB_with_ripple includes the ripple line'))
 elif mode == 'powerup':
