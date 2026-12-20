@@ -2,7 +2,7 @@
 <report-database>
  <description>SKY130 DRC runset</description>
  <original-file/>
- <generator>drc: script='/home/claude/pdkbuild/share/pdk/sky130A/libs.tech/klayout/drc/sky130A_mr.drc'</generator>
+ <generator>drc: script='/home/claude/openeda/pdk/share/pdk/sky130A/libs.tech/klayout/drc/sky130A_mr.drc'</generator>
  <top-cell>cap_array</top-cell>
  <tags>
  </tags>
