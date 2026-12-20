@@ -1,0 +1,62 @@
+* NGSPICE file created from comp18.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_01v8_WXVH9J B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.15
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_JSF6K7 B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.15
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_VJT448 B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_MWNBSP B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=3.48 pd=24.58 as=3.48 ps=24.58 w=12 l=0.15
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_L3BYA3 B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=0.15
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_34VMYE B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_EA3B65 B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=0.15
+.ends
+
+.subckt comp18 gnd q qb inp inn clk vdda
+Xcs2pb_0 vdda cb2p_1/G cs2pb_0/S cb1p_1/G sky130_fd_pr__pfet_01v8_WXVH9J
+Xcm4_0 gnd cm8_0/D cm4_0/S cm7_0/D sky130_fd_pr__nfet_01v8_JSF6K7
+Xciso2p_0 vdda cs1pa_0/G vdda cm8_0/D sky130_fd_pr__pfet_01v8_VJT448
+Xcb2p_0 vdda q vdda cb2p_1/G sky130_fd_pr__pfet_01v8_MWNBSP
+Xcm2_0 gnd cm4_0/S cmt_0/D inn sky130_fd_pr__nfet_01v8_L3BYA3
+Xcb2p_1 vdda q vdda cb2p_1/G sky130_fd_pr__pfet_01v8_MWNBSP
+Xcmt_0 gnd cmt_0/D gnd clk sky130_fd_pr__nfet_01v8_L3BYA3
+Xciso2n_0 gnd cs1pa_0/G gnd cm8_0/D sky130_fd_pr__nfet_01v8_34VMYE
+Xcb2n_0 gnd q gnd cb2p_1/G sky130_fd_pr__nfet_01v8_L3BYA3
+Xcm10_0 vdda cm4_0/S vdda clk sky130_fd_pr__pfet_01v8_VJT448
+Xcs1na_0 gnd cb1p_1/G gnd cs1pa_0/G sky130_fd_pr__nfet_01v8_34VMYE
+Xcm9_0 vdda cm9_0/D vdda clk sky130_fd_pr__pfet_01v8_VJT448
+Xcs1pb_0 vdda cb1p_1/G cs1pb_0/S cb2p_1/G sky130_fd_pr__pfet_01v8_WXVH9J
+Xcs2nb_0 gnd cb2p_1/G gnd cb1p_1/G sky130_fd_pr__nfet_01v8_34VMYE
+Xcm7_0 vdda cm7_0/D vdda clk sky130_fd_pr__pfet_01v8_VJT448
+Xcm5_0 vdda cm7_0/D vdda cm8_0/D sky130_fd_pr__pfet_01v8_EA3B65
+Xcs2pa_0 vdda cs2pb_0/S vdda cs2pa_0/G sky130_fd_pr__pfet_01v8_WXVH9J
+Xcm3_0 gnd cm7_0/D cm9_0/D cm8_0/D sky130_fd_pr__nfet_01v8_JSF6K7
+Xcm1_0 gnd cm9_0/D cmt_0/D inp sky130_fd_pr__nfet_01v8_L3BYA3
+Xcs1nb_0 gnd cb1p_1/G gnd cb2p_1/G sky130_fd_pr__nfet_01v8_34VMYE
+Xciso1p_0 vdda cs2pa_0/G vdda cm7_0/D sky130_fd_pr__pfet_01v8_VJT448
+Xcb1p_0 vdda qb vdda cb1p_1/G sky130_fd_pr__pfet_01v8_MWNBSP
+Xcb1p_1 vdda qb vdda cb1p_1/G sky130_fd_pr__pfet_01v8_MWNBSP
+Xcm8_0 vdda cm8_0/D vdda clk sky130_fd_pr__pfet_01v8_VJT448
+Xciso1n_0 gnd cs2pa_0/G gnd cm7_0/D sky130_fd_pr__nfet_01v8_34VMYE
+Xcb1n_0 gnd qb gnd cb1p_1/G sky130_fd_pr__nfet_01v8_L3BYA3
+Xcs1pa_0 vdda cs1pb_0/S vdda cs1pa_0/G sky130_fd_pr__pfet_01v8_WXVH9J
+Xcs2na_0 gnd cb2p_1/G gnd cs2pa_0/G sky130_fd_pr__nfet_01v8_34VMYE
+Xcm6_0 vdda cm8_0/D vdda cm7_0/D sky130_fd_pr__pfet_01v8_EA3B65
+.ends
+

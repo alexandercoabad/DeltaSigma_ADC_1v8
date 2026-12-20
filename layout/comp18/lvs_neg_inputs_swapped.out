@@ -1,0 +1,71 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_WXVH9J in circuit comp18 (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_JSF6K7 in circuit comp18 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_VJT448 in circuit comp18 (0)(6 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_MWNBSP in circuit comp18 (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_L3BYA3 in circuit comp18 (0)(5 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_34VMYE in circuit comp18 (0)(6 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_EA3B65 in circuit comp18 (0)(2 instances)
+Class comp18:  Merged 2 devices.
+Class comp:  Merged 2 devices.
+
+Subcircuit summary:
+Circuit 1: comp18                          |Circuit 2: comp                            
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (14)               |sky130_fd_pr__pfet_01v8 (14)               
+sky130_fd_pr__nfet_01v8 (13)               |sky130_fd_pr__nfet_01v8 (13)               
+Number of devices: 27                      |Number of devices: 27                      
+Number of nets: 18                         |Number of nets: 18                         
+---------------------------------------------------------------------------------------
+Netlists match with -1 symmetries.
+Netlists do not match.
+   Networks match locally but not globally.
+   Probably connections are swapped.
+   Check the end of logfile lvs_neg_inputs_swapped.out for implicated nodes.
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: comp18                          |Circuit 2: comp                            
+
+---------------------------------------------------------------------------------------
+Net: cs2pa_0/G                             |Net: conn                                  
+  sky130_fd_pr__pfet_01v8/2 = 1            |  sky130_fd_pr__nfet_01v8/(1|3) = 1        
+  sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
+  sky130_fd_pr__nfet_01v8/(1|3) = 1        |  sky130_fd_pr__nfet_01v8/2 = 1            
+  sky130_fd_pr__nfet_01v8/2 = 1            |  sky130_fd_pr__pfet_01v8/2 = 1            
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: cs1pa_0/G                             |Net: copn                                  
+  sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__nfet_01v8/(1|3) = 1        
+  sky130_fd_pr__nfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
+  sky130_fd_pr__nfet_01v8/2 = 1            |  sky130_fd_pr__nfet_01v8/2 = 1            
+  sky130_fd_pr__pfet_01v8/2 = 1            |  sky130_fd_pr__pfet_01v8/2 = 1            
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: gnd                                   |Net: gnd                                   
+  sky130_fd_pr__nfet_01v8/4 = 13           |  sky130_fd_pr__nfet_01v8/(1|3) = 9        
+  sky130_fd_pr__nfet_01v8/(1|3) = 9        |  sky130_fd_pr__nfet_01v8/4 = 13           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: cm7_0/D                               |Net: cop                                   
+  sky130_fd_pr__nfet_01v8/2 = 2            |  sky130_fd_pr__nfet_01v8/2 = 2            
+  sky130_fd_pr__pfet_01v8/(1|3) = 2        |  sky130_fd_pr__nfet_01v8/(1|3) = 1        
+  sky130_fd_pr__nfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/2 = 2            
+  sky130_fd_pr__pfet_01v8/2 = 2            |  sky130_fd_pr__pfet_01v8/(1|3) = 2        
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: cm8_0/D                               |Net: con                                   
+  sky130_fd_pr__nfet_01v8/(1|3) = 1        |  sky130_fd_pr__nfet_01v8/(1|3) = 1        
+  sky130_fd_pr__pfet_01v8/2 = 2            |  sky130_fd_pr__nfet_01v8/2 = 2            
+  sky130_fd_pr__nfet_01v8/2 = 2            |  sky130_fd_pr__pfet_01v8/(1|3) = 2        
+  sky130_fd_pr__pfet_01v8/(1|3) = 2        |  sky130_fd_pr__pfet_01v8/2 = 2            
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: vdda                                  |Net: vdda                                  
+  sky130_fd_pr__pfet_01v8/4 = 14           |  sky130_fd_pr__pfet_01v8/(1|3) = 12       
+  sky130_fd_pr__pfet_01v8/(1|3) = 12       |  sky130_fd_pr__pfet_01v8/4 = 14           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Netlists do not match.

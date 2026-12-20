@@ -96,7 +96,10 @@ check-tg:                               ## 1.8 V transmission gate (0.5/0.15 nfe
 check-vcm:                              ## 1.8 V vcm replica (1/4 OTA): build, DRC, LVS with 4 negative tests, DC self-bias vs the extracted OTA, prints VCM CHECK: PASS/FAIL (about 20 s)
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/vcm/check.sh
 
-check-cells: check-ota check-tg check-vcm  ## all ported 1.8 V layout cells
+check-comp:                             ## 1.8 V comparator (StrongARM, two-row generator): build, flat Magic DRC, KLayout DRC, LVS with 3 negative tests, prints COMP CHECK: PASS/FAIL (about 20 s)
+	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/comp18/check.sh
+
+check-cells: check-ota check-tg check-vcm check-comp  ## all ported 1.8 V layout cells
 
 gate-1v8: pdk                           ## 1.8 V schematic gate: params agree with the simulator, TT SNDR at bins 7 and 9 at least 50 dB (about 3 minutes)
 	bash tools/gate_1v8.sh

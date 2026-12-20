@@ -8,7 +8,7 @@ The layout generators were written for the 3.3 V thick-oxide devices and are por
 | OTA core (20/20, header 60, footer 20) | `layout/ota` | ported, Magic DRC 0, KLayout DRC 0, LVS match, 2 negative tests detected | `make check-ota` |
 | Transmission gate (0.5/0.15 nfet, 1.5/0.15 pfet) | `layout/tg_mf` (`make_tg_small.tcl`) | ported, Magic DRC 0, KLayout DRC 0, LVS match, 3 schematic faults and 1 layout fault (open strip) detected, 4.46 x 3.69 um | `make check-tg` |
 | Capacitor array (Cs 2 pF, Ci 4 pF, MIM) | `layout/mim` | not started (MIM devices do not change with the supply; check against the 1.8 V netlist) | open |
-| Comparator (StrongARM) | `layout/comp`, `layout/comp_compact` | not started (01v8 devices, L 0.15) | open |
+| Comparator (StrongARM, 27 devices, L 0.15) | `layout/comp18` (`lay18.py`) | ported, flat Magic DRC 0, KLayout DRC 0, LVS match uniquely (27 devices, 18 nets), 3 negative tests detected; 72.8 x 30.4 um (not yet compacted); no post-layout simulation yet | `make check-comp` |
 | Clock generator | `layout/clkgen` | not started | open |
 | Vcm replica (1/4 OTA: 5/5 um core, header 15, footer 5) | `layout/vcm` | ported, Magic DRC 0, KLayout DRC 0, LVS match, 4 negative tests detected, extracted self-bias 0.695 V vs OTA 0.684 V (+11 mV TT, +13 mV SS, +9 mV FF) | `make check-vcm` |
 | Level shifters | `layout/levelshift` | removed from the design (1.8 V only) | n/a |

@@ -1,0 +1,40 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_WXVH9J in circuit comp18 (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_JSF6K7 in circuit comp18 (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_VJT448 in circuit comp18 (0)(6 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_MWNBSP in circuit comp18 (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_L3BYA3 in circuit comp18 (0)(5 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_34VMYE in circuit comp18 (0)(6 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_EA3B65 in circuit comp18 (0)(2 instances)
+Class comp18:  Merged 2 devices.
+Class comp:  Merged 2 devices.
+
+Subcircuit summary:
+Circuit 1: comp18                          |Circuit 2: comp                            
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (14)               |sky130_fd_pr__pfet_01v8 (14)               
+sky130_fd_pr__nfet_01v8 (13)               |sky130_fd_pr__nfet_01v8 (13)               
+Number of devices: 27                      |Number of devices: 27                      
+Number of nets: 18                         |Number of nets: 18                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+There were property errors.
+sky130_fd_pr__nfet_01v8_L3BYA3cmt_0/sky130_fd_pr__nfet_01v80 vs. sky130_fd_pr__nfet_01v8cmt_0:
+ w circuit1: 8   circuit2: 4   (delta=66.7%, cutoff=1%)
+
+Subcircuit pins:
+Circuit 1: comp18                          |Circuit 2: comp                            
+-------------------------------------------|-------------------------------------------
+clk                                        |clk                                        
+inp                                        |inp                                        
+inn                                        |inn                                        
+gnd                                        |gnd                                        
+qb                                         |qb                                         
+q                                          |q                                          
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes comp18 and comp are equivalent.
+Circuits match uniquely.
+Property errors were found.
+The following cells had property errors: comp18
