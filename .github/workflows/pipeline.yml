@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cell: [ota]
+        cell: [ota, tg_mf, vcm]
     steps:
       - uses: actions/checkout@v4
       - run: find . -name '*.sh' -exec chmod +x {} +
