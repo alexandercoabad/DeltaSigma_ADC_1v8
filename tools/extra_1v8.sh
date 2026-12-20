@@ -7,6 +7,10 @@
 #   tones_a tones_b                  TT, other coherent tones 2,3,4,6,8,10 / 12,13,14,15,16                              (about 8 min)
 #   capmm                            TT, Cs and Ci each +-1 % (four combinations), tones 7,9                           (about 12 min)
 #   real_<tt|ss|ff|sf|fs|t110|tm40>_<bin>   transistor-level comparator and clock generator, Gear, reltol 1e-4         (about 25-45 min)
+#   retest_fs / retest_tm40   fs and tm40 corners again with the Gear solver at bins 4,5,6,7,8,9,10,11,12,13 (ideal comparator and clock)   (about 25 min each)
+#   retest_amp_lo / retest_amp_hi   0.1 V and 0.3 V inputs at the valid bins 5,7,9,11                                                    (about 8 min each)
+#   retest_tones                    TT, the valid bins not yet covered: 4,6,8,10,12,13 (replaces tones_a bins 2,3 and tones_b bins 14,15,16)  (about 10 min)
+#   aux_<inl|idle|level|psrr|powerup0|powerup1.8|leak|spread>  new tests, see tools/aux_1v8.py (inl about 5 min, idle/psrr/level/leak 3-10 min, powerup seconds, spread seconds)
 #   analog                           StrongARM comparator (vcm 0.68 V) and clock generator at five corners, OTA AC at seven corners (about 6 min)
 # Results land in results/1v8/extra/ (uploaded as an artifact). Same stimulus as the design-space sweep: vref 0.4 V (DAC levels vcm +-0.4 V), 0.2 V input amplitude.
 set -u
@@ -39,6 +43,13 @@ case $c in
             sn $c "${CR[$k]}" $m ideal_clk=0 real_clk=1 real_comp=1 reltol=1e-4 ;   # tried with the default solver first, then Gear
             [ -f $R/${c}_M$m.json ] || SOLVEROPT='method=gear' sn $c "${CR[$k]}" $m ideal_clk=0 real_clk=1 real_comp=1 reltol=1e-4
             summary $c ;;
+  retest_fs|retest_tm40) k=${c#retest_}; for m in 4 5 6 7 8 9 10 11 12 13; do SOLVEROPT='method=gear' sn $c "${CR[$k]}" $m; done; summary $c ;;
+  retest_amp_lo) for m in 5 7 9 11; do VAMP=0.1 SOLVEROPT='method=gear' sn $c "${CR[tt]}" $m; done; summary $c ;;
+  retest_amp_hi) for m in 5 7 9 11; do VAMP=0.3 SOLVEROPT='method=gear' sn $c "${CR[tt]}" $m; done; summary $c ;;
+  retest_tones)  for m in 4 6 8 10 12 13; do SOLVEROPT='method=gear' sn $c "${CR[tt]}" $m; done; summary $c ;;
+  aux_powerup0)   python3 $ROOT/tools/aux_1v8.py powerup 0 ;;
+  aux_powerup1.8) python3 $ROOT/tools/aux_1v8.py powerup 1.8 ;;
+  aux_inl|aux_idle|aux_level|aux_psrr|aux_leak|aux_spread) python3 $ROOT/tools/aux_1v8.py ${c#aux_} ;;
   analog)   cd $ROOT/analog
             for k in tt ss ff sf fs; do set -- ${CR[$k]}; VCM=0.68 python3 tb_comp.py $1 $2 $3; python3 tb_clk.py $1 $2 $3; done | tee $R/analog_corners.jsonl
             python3 ota_ac18.py ;;
