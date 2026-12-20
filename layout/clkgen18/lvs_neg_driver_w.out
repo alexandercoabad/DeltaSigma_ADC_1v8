@@ -1,0 +1,47 @@
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_NK2ZG9 in circuit clkgen (0)(5 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_L3BYA3 in circuit clkgen (0)(6 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_D5NSZ8 in circuit clkgen (0)(10 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_MWNBSP in circuit clkgen (0)(20 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_PCYQPL in circuit clkgen (0)(10 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_MHCNCU in circuit clkgen (0)(6 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_JSF6K7 in circuit clkgen (0)(6 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_QKPZRQ in circuit clkgen (0)(3 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_64QFDR in circuit clkgen (0)(4 instances)
+Class clkgen:  Merged 6 devices.
+Class clkgen:  Merged 6 devices.
+
+Subcircuit summary:
+Circuit 1: clkgen                          |Circuit 2: clkgen                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (27)               |sky130_fd_pr__nfet_01v8 (27)               
+sky130_fd_pr__pfet_01v8 (27)               |sky130_fd_pr__pfet_01v8 (27)               
+sky130_fd_pr__cap_mim_m3_1 (10)            |sky130_fd_pr__cap_mim_m3_1 (10)            
+Number of devices: 64                      |Number of devices: 64                      
+Number of nets: 30                         |Number of nets: 30                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Property errors were found.
+Netlists match uniquely.
+There were property errors.
+sky130_fd_pr__nfet_01v8_L3BYA3ga2n_0/sky130_fd_pr__nfet_01v80 vs. sky130_fd_pr__nfet_01v8ga2n_0:
+ w circuit1: 8   circuit2: 4   (delta=66.7%, cutoff=1%)
+
+Subcircuit pins:
+Circuit 1: clkgen                          |Circuit 2: clkgen                          
+-------------------------------------------|-------------------------------------------
+p1ab                                       |p1ab                                       
+p1b                                        |p1b                                        
+p2b                                        |p2b                                        
+cc                                         |cc                                         
+p1a                                        |p1a                                        
+vdda                                       |vdda                                       
+p1                                         |p1                                         
+p2                                         |p2                                         
+clk                                        |clk                                        
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes clkgen and clkgen are equivalent.
+Circuits match uniquely.
+Property errors were found.
+The following cells had property errors: clkgen

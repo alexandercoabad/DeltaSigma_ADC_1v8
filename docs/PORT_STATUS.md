@@ -9,11 +9,11 @@ The layout generators were written for the 3.3 V thick-oxide devices and are por
 | Transmission gate (0.5/0.15 nfet, 1.5/0.15 pfet) | `layout/tg_mf` (`make_tg_small.tcl`) | ported, Magic DRC 0, KLayout DRC 0, LVS match, 3 schematic faults and 1 layout fault (open strip) detected, 4.46 x 3.69 um | `make check-tg` |
 | Capacitor array (Cs 2 pF, Ci 4 pF, MIM) | `layout/mim` | not started (MIM devices do not change with the supply; check against the 1.8 V netlist) | open |
 | Comparator (StrongARM, 27 devices, L 0.15) | `layout/comp18` (`lay18.py`) | ported, flat Magic DRC 0, KLayout DRC 0, LVS match uniquely (27 devices, 18 nets), 3 negative tests detected; 72.8 x 30.4 um (not yet compacted); no post-layout simulation yet | `make check-comp` |
-| Clock generator | `layout/clkgen` | not started | open |
+| Clock generator (27 N + 33 P devices, 10 MIM delay caps) | `layout/clkgen18` (`lay18.py`) | ported, flat Magic DRC 0, KLayout DRC 0, LVS match, 6 negative tests detected; 188.7 x 50.1 um (not yet compacted); no post-layout simulation yet | `make check-clkgen` |
 | Vcm replica (1/4 OTA: 5/5 um core, header 15, footer 5) | `layout/vcm` | ported, Magic DRC 0, KLayout DRC 0, LVS match, 4 negative tests detected, extracted self-bias 0.695 V vs OTA 0.684 V (+11 mV TT, +13 mV SS, +9 mV FF) | `make check-vcm` |
 | Level shifters | `layout/levelshift` | removed from the design (1.8 V only) | n/a |
 | Top level (routing, LVS) | `layout/top_compact` | not started | open |
 | 2x2 tile (decimator macro, pins) | `layout/tile2x2` | not started; `info.yaml` to `uses_3v3: false` | open |
 
-Order of work (remaining): comparator, clock generator, MIM check, top level, tile. After the tile exists: extracted closed-loop SNDR, corners and the paper rewrite.
+Order of work (remaining): MIM check, top level, tile. After the tile exists: extracted closed-loop SNDR, corners and the paper rewrite.
 The 3.3 V workflows (`layout-signoff`, `tile` in `ci.yml`) are switched off in this repo because they still build the 3.3 V cells.
