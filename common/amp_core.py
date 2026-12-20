@@ -11,7 +11,7 @@ _K = float(_os.environ.get('OTA_SCALE', 0.5))      # width factor on the Chipalo
 if DEVSET == '5v0':
     L, WN, WP = float(_os.environ.get('OTA_L', 2.0)), 32.0*_K, 128.0*_K      # core inverter (thick-oxide 3.3 V devices)
 else:                                                                      # 1.8 V core devices (sizes set by the 1.8 V sizing study, docs/SIZING_1V8.md)
-    L = float(_os.environ.get('OTA_L', 0.5)); WN = float(_os.environ.get('OTA_WN', 20.0)); WP = float(_os.environ.get('OTA_WP', 60.0))
+    L = float(_os.environ.get('OTA_L', 0.5)); WN = float(_os.environ.get('OTA_WN', 20.0)); WP = float(_os.environ.get('OTA_WP', 20.0))
 TG_WN, TG_WP, TG_L = (8.0, 24.0, 0.5) if DEVSET=='5v0' else (2.0, 6.0, 0.15)   # transmission gates
 TG_BASE_WN, TG_BASE_WP = float(_os.environ.get('TG_WN', 0.5)), float(_os.environ.get('TG_WP', 1.5))   # 1.8 V: switch base size, scaled by tg_scale in dsm1.py
 HDR_W, FTR_W = (300.0*_K, 100.0*_K) if DEVSET=='5v0' else (float(_os.environ.get('OTA_HDR', 60.0)), float(_os.environ.get('OTA_FTR', 20.0)))           # enable header (pfet) / footer (nfet)

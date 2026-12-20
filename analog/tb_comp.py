@@ -7,7 +7,8 @@ import sys, os, json, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'common'))
 import cells, simlib
 corner = sys.argv[1] if len(sys.argv) > 1 else 'tt'; temp = float(sys.argv[2]) if len(sys.argv) > 2 else 27; vdd = float(sys.argv[3]) if len(sys.argv) > 3 else 3.3
-vcm = 1.624 * vdd / 3.3; T = 1/1.024e6
+vcm = float(os.environ['VCM']) if os.environ.get('VCM') else 1.624 * vdd / 3.3;   # 1.8 V design: the modulator's self-biased vcm is about 0.68 V with the 20/20 OTA, run with VCM=0.68
+T = 1/1.024e6
 def run(dvs):
     pw = "PWL(" + " ".join(f"{k*T:.6g} {vcm+d:.6f} {(k+1)*T-1e-9:.6g} {vcm+d:.6f}" for k, d in enumerate(dvs)) + ")"
     net = f"Vdda vdda 0 {vdd}\nVclk clk 0 PULSE(0 {vdd} {0.10*T:.6g} 2n 2n {0.40*T:.6g} {T:.6g})\nVinp inp 0 {pw}\nVinn inn 0 {vcm}\n"
