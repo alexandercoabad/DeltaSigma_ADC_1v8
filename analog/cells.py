@@ -3,7 +3,7 @@ Imports the device emitter from common/amp_core.py so device naming and model us
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'common'))
 import amp_core
-L0 = 0.5   # minimum drawn length of the g5v0d10v5 devices used here
+L0 = amp_core.LMIN   # minimum drawn length of the devices used here (0.5 um thick oxide, 0.15 um for 01v8)
 
 def inv(n, a, y, wn=2.0, wp=6.0, ln=L0, lp=L0, vdd='vdda'):
     return amp_core.mos(f"{n}n", 'n', y, a, '0', '0', wn, ln) + amp_core.mos(f"{n}p", 'p', y, a, vdd, vdd, wp, lp)

@@ -28,7 +28,9 @@ def netlist(fclk=1.024e6, vdd=3.3, cs=2e-12, ci=4e-12, rleak=1e10, vref=0.8, vin
     T = 1.0/fclk
     def tg(name, a, b, en, enb, sc):                       # transmission gate, size scaled per switch (default 8/24 um)
         sc = tg_scale if sc is None else sc
-        amp_core.TG_WN, amp_core.TG_WP = 8.0*sc, 24.0*sc
+        b0 = (8.0, 24.0) if amp_core.DEVSET=='5v0' else (amp_core.TG_BASE_WN, amp_core.TG_BASE_WP); amp_core.TG_WN, amp_core.TG_WP = b0[0]*sc, b0[1]*sc
+        if os.environ.get('IDEALSW') and name not in os.environ.get('REALSW','').split(','):      # debug: ideal voltage-controlled switch (no charge injection, no Vth limit), Ron from IDEALSW (ohm)
+            return f"S{name} {a} {b} {en} 0 swm{name}\n.model swm{name} sw vt={vdd/2} vh=0.05 ron={os.environ['IDEALSW']} roff=1e13\n"
         return amp_core.tg(name, a, b, en, enb)
     s  = f"Vdda vdda 0 {vdd}\n"
     if real_clk:      # transistor-level clock generator from a 50 % master clock (analog/cells.py): p1a, p1, p2 (+ complements) and cc
@@ -36,7 +38,7 @@ def netlist(fclk=1.024e6, vdd=3.3, cs=2e-12, ci=4e-12, rleak=1e10, vref=0.8, vin
     else:
         s += phases(T, vdd)
     # --- vcm replica: inverter core (1/8 width) with out tied to input (self-bias), header/footer on ---
-    k = 8.0 * amp_core._K      # 1/8 of the Chipalooza-size core = 1/4 of the half-size OTA (same ratios, same self-bias point)
+    k = (8.0 * amp_core._K) if amp_core.DEVSET=='5v0' else 4.0      # 1/8 of the Chipalooza-size core = 1/4 of the half-size OTA (same ratios, same self-bias point)
     s += amp_core.mos("rhp",'p','rcp','0','vdda','vdda', amp_core.HDR_W/k, 0.5)
     s += amp_core.mos("rp", 'p','vcm','vcm','rcp','rcp', amp_core.WP/k, amp_core.L)
     s += amp_core.mos("rn", 'n','vcm','vcm','rcn','0',   amp_core.WN/k, amp_core.L)
