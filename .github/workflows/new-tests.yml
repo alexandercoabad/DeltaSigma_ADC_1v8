@@ -1,0 +1,30 @@
+name: new-tests-1v8
+# New schematic-level tests of the 1.8 V modulator that the 3.3 V tile already has: INL sweep, idle tone, input levels, supply rejection, power-up without a bias element, integrator leak sensitivity, and the single-run spread of an ideal first-order loop (reference for judging single runs).
+# Cases are defined in tools/extra_1v8.sh (and tools/aux_1v8.py). Manual run only: Actions > new-tests-1v8 > Run workflow. Results come back as artifacts (results/1v8/extra/*).
+# Schematic-level (no extracted layout yet): ngspice and the PDK models only, no Magic.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'cases (JSON list)'
+        default: '["aux_spread","aux_powerup0","aux_powerup1.8","aux_inl","aux_idle","aux_level","aux_psrr","aux_leak"]'
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy python3-matplotlib
+      - run: make pdk
+      - run: bash tools/extra_1v8.sh ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new-${{ matrix.case }}
+          path: results/1v8/extra/*
+          if-no-files-found: warn

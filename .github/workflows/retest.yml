@@ -1,0 +1,30 @@
+name: retest-1v8
+# Retests of the first extra-tests run (20 Dec 2026): the fs and tm40 corners (SNDR 42-49 dB and 43.9/44.0 dB, below the ideal-loop minimum), the 0.1 V input at bin 9 (42.2 dB), and the bins that analyze.sndr cannot measure (2, 3, 14, 15, 16). Gear solver, valid bins 4..13 only. Four transistor-level comparator and clock runs at the weak corners are added.
+# Cases are defined in tools/extra_1v8.sh (and tools/aux_1v8.py). Manual run only: Actions > retest-1v8 > Run workflow. Results come back as artifacts (results/1v8/extra/*).
+# Schematic-level (no extracted layout yet): ngspice and the PDK models only, no Magic.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'cases (JSON list)'
+        default: '["retest_fs","retest_tm40","retest_amp_lo","retest_amp_hi","retest_tones","real_fs_5","real_fs_7","real_tm40_5","real_tm40_7"]'
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy python3-matplotlib
+      - run: make pdk
+      - run: bash tools/extra_1v8.sh ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retest-${{ matrix.case }}
+          path: results/1v8/extra/*
+          if-no-files-found: warn
