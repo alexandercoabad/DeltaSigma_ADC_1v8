@@ -1,0 +1,3215 @@
+{
+"DIE": [
+123.86,
+23.08
+],
+"FLOORPLAN": {
+"tap_0_0": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1",
+4.2,
+4.2
+],
+"gck": [
+"sky130_fd_sc_hd__inv_2",
+4.66,
+4.2
+],
+"sp0_gck": [
+"sky130_fd_sc_hd__fill_1",
+6.04,
+4.2
+],
+"sp1_gck": [
+"sky130_fd_sc_hd__fill_1",
+6.5,
+4.2
+],
+"sp2_gck": [
+"sky130_fd_sc_hd__fill_1",
+6.96,
+4.2
+],
+"gn1": [
+"sky130_fd_sc_hd__nor2_2",
+7.42,
+4.2
+],
+"sp0_gn1": [
+"sky130_fd_sc_hd__fill_1",
+9.72,
+4.2
+],
+"sp1_gn1": [
+"sky130_fd_sc_hd__fill_1",
+10.18,
+4.2
+],
+"sp2_gn1": [
+"sky130_fd_sc_hd__fill_1",
+10.64,
+4.2
+],
+"gn2": [
+"sky130_fd_sc_hd__nor2_2",
+11.1,
+4.2
+],
+"sp0_gn2": [
+"sky130_fd_sc_hd__fill_1",
+13.4,
+4.2
+],
+"sp1_gn2": [
+"sky130_fd_sc_hd__fill_1",
+13.86,
+4.2
+],
+"sp2_gn2": [
+"sky130_fd_sc_hd__fill_1",
+14.32,
+4.2
+],
+"gdg10": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+14.78,
+4.2
+],
+"sp0_gdg10": [
+"sky130_fd_sc_hd__fill_1",
+18.46,
+4.2
+],
+"sp1_gdg10": [
+"sky130_fd_sc_hd__fill_1",
+18.92,
+4.2
+],
+"sp2_gdg10": [
+"sky130_fd_sc_hd__fill_1",
+19.38,
+4.2
+],
+"gdg11": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+19.84,
+4.2
+],
+"sp0_gdg11": [
+"sky130_fd_sc_hd__fill_1",
+23.52,
+4.2
+],
+"sp1_gdg11": [
+"sky130_fd_sc_hd__fill_1",
+23.98,
+4.2
+],
+"sp2_gdg11": [
+"sky130_fd_sc_hd__fill_1",
+24.44,
+4.2
+],
+"gdg12": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+24.9,
+4.2
+],
+"sp0_gdg12": [
+"sky130_fd_sc_hd__fill_1",
+28.58,
+4.2
+],
+"sp1_gdg12": [
+"sky130_fd_sc_hd__fill_1",
+29.04,
+4.2
+],
+"sp2_gdg12": [
+"sky130_fd_sc_hd__fill_1",
+29.5,
+4.2
+],
+"gdg13": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+29.96,
+4.2
+],
+"sp0_gdg13": [
+"sky130_fd_sc_hd__fill_1",
+33.64,
+4.2
+],
+"sp1_gdg13": [
+"sky130_fd_sc_hd__fill_1",
+34.1,
+4.2
+],
+"sp2_gdg13": [
+"sky130_fd_sc_hd__fill_1",
+34.56,
+4.2
+],
+"tap_0_30820": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1",
+35.02,
+4.2
+],
+"gdg14": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+35.48,
+4.2
+],
+"sp0_gdg14": [
+"sky130_fd_sc_hd__fill_1",
+39.16,
+4.2
+],
+"sp1_gdg14": [
+"sky130_fd_sc_hd__fill_1",
+39.62,
+4.2
+],
+"sp2_gdg14": [
+"sky130_fd_sc_hd__fill_1",
+40.08,
+4.2
+],
+"gdg15": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+40.54,
+4.2
+],
+"sp0_gdg15": [
+"sky130_fd_sc_hd__fill_1",
+44.22,
+4.2
+],
+"sp1_gdg15": [
+"sky130_fd_sc_hd__fill_1",
+44.68,
+4.2
+],
+"sp2_gdg15": [
+"sky130_fd_sc_hd__fill_1",
+45.14,
+4.2
+],
+"gdg16": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+45.6,
+4.2
+],
+"sp0_gdg16": [
+"sky130_fd_sc_hd__fill_1",
+49.28,
+4.2
+],
+"sp1_gdg16": [
+"sky130_fd_sc_hd__fill_1",
+49.74,
+4.2
+],
+"sp2_gdg16": [
+"sky130_fd_sc_hd__fill_1",
+50.2,
+4.2
+],
+"gdg17": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+50.66,
+4.2
+],
+"sp0_gdg17": [
+"sky130_fd_sc_hd__fill_1",
+54.34,
+4.2
+],
+"sp1_gdg17": [
+"sky130_fd_sc_hd__fill_1",
+54.8,
+4.2
+],
+"sp2_gdg17": [
+"sky130_fd_sc_hd__fill_1",
+55.26,
+4.2
+],
+"gdg20": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+55.72,
+4.2
+],
+"sp0_gdg20": [
+"sky130_fd_sc_hd__fill_1",
+59.4,
+4.2
+],
+"sp1_gdg20": [
+"sky130_fd_sc_hd__fill_1",
+59.86,
+4.2
+],
+"sp2_gdg20": [
+"sky130_fd_sc_hd__fill_1",
+60.32,
+4.2
+],
+"gdg21": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+60.78,
+4.2
+],
+"sp0_gdg21": [
+"sky130_fd_sc_hd__fill_1",
+64.46,
+4.2
+],
+"sp1_gdg21": [
+"sky130_fd_sc_hd__fill_1",
+64.92,
+4.2
+],
+"sp2_gdg21": [
+"sky130_fd_sc_hd__fill_1",
+65.38,
+4.2
+],
+"tap_0_61640": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1",
+65.84,
+4.2
+],
+"gdg22": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+66.3,
+4.2
+],
+"sp0_gdg22": [
+"sky130_fd_sc_hd__fill_1",
+69.98,
+4.2
+],
+"sp1_gdg22": [
+"sky130_fd_sc_hd__fill_1",
+70.44,
+4.2
+],
+"sp2_gdg22": [
+"sky130_fd_sc_hd__fill_1",
+70.9,
+4.2
+],
+"gdg23": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+71.36,
+4.2
+],
+"sp0_gdg23": [
+"sky130_fd_sc_hd__fill_1",
+75.04,
+4.2
+],
+"sp1_gdg23": [
+"sky130_fd_sc_hd__fill_1",
+75.5,
+4.2
+],
+"sp2_gdg23": [
+"sky130_fd_sc_hd__fill_1",
+75.96,
+4.2
+],
+"gdg24": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+76.42,
+4.2
+],
+"sp0_gdg24": [
+"sky130_fd_sc_hd__fill_1",
+80.1,
+4.2
+],
+"sp1_gdg24": [
+"sky130_fd_sc_hd__fill_1",
+80.56,
+4.2
+],
+"sp2_gdg24": [
+"sky130_fd_sc_hd__fill_1",
+81.02,
+4.2
+],
+"gdg25": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+81.48,
+4.2
+],
+"sp0_gdg25": [
+"sky130_fd_sc_hd__fill_1",
+85.16,
+4.2
+],
+"sp1_gdg25": [
+"sky130_fd_sc_hd__fill_1",
+85.62,
+4.2
+],
+"sp2_gdg25": [
+"sky130_fd_sc_hd__fill_1",
+86.08,
+4.2
+],
+"gdg26": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+86.54,
+4.2
+],
+"sp0_gdg26": [
+"sky130_fd_sc_hd__fill_1",
+90.22,
+4.2
+],
+"sp1_gdg26": [
+"sky130_fd_sc_hd__fill_1",
+90.68,
+4.2
+],
+"sp2_gdg26": [
+"sky130_fd_sc_hd__fill_1",
+91.14,
+4.2
+],
+"gdg27": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+91.6,
+4.2
+],
+"sp0_gdg27": [
+"sky130_fd_sc_hd__fill_1",
+95.28,
+4.2
+],
+"sp1_gdg27": [
+"sky130_fd_sc_hd__fill_1",
+95.74,
+4.2
+],
+"sp2_gdg27": [
+"sky130_fd_sc_hd__fill_1",
+96.2,
+4.2
+],
+"tap_0_92460": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1",
+96.66,
+4.2
+],
+"ga1": [
+"sky130_fd_sc_hd__inv_4",
+97.12,
+4.2
+],
+"sp0_ga1": [
+"sky130_fd_sc_hd__fill_1",
+99.42,
+4.2
+],
+"sp1_ga1": [
+"sky130_fd_sc_hd__fill_1",
+99.88,
+4.2
+],
+"sp2_ga1": [
+"sky130_fd_sc_hd__fill_1",
+100.34,
+4.2
+],
+"ga2": [
+"sky130_fd_sc_hd__inv_16",
+100.8,
+4.2
+],
+"sp0_ga2": [
+"sky130_fd_sc_hd__fill_1",
+108.16,
+4.2
+],
+"sp1_ga2": [
+"sky130_fd_sc_hd__fill_1",
+108.62,
+4.2
+],
+"sp2_ga2": [
+"sky130_fd_sc_hd__fill_1",
+109.08,
+4.2
+],
+"ga3": [
+"sky130_fd_sc_hd__inv_16",
+109.54,
+4.2
+],
+"sp0_ga3": [
+"sky130_fd_sc_hd__fill_1",
+116.9,
+4.2
+],
+"sp1_ga3": [
+"sky130_fd_sc_hd__fill_1",
+117.36,
+4.2
+],
+"sp2_ga3": [
+"sky130_fd_sc_hd__fill_1",
+117.82,
+4.2
+],
+"tap_0_end": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1",
+118.28,
+4.2
+],
+"fill_0_0": [
+"sky130_fd_sc_hd__fill_2",
+118.74,
+4.2
+],
+"fill_1_3": [
+"sky130_fd_sc_hd__fill_1_mx",
+4.2,
+6.92
+],
+"fill_1_2": [
+"sky130_fd_sc_hd__fill_2_mx",
+4.66,
+6.92
+],
+"fill_1_1": [
+"sky130_fd_sc_hd__fill_4_mx",
+5.58,
+6.92
+],
+"fill_1_0": [
+"sky130_fd_sc_hd__fill_4_mx",
+7.42,
+6.92
+],
+"tap_1_end": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1_mx",
+9.26,
+6.92
+],
+"sp2_gdc4": [
+"sky130_fd_sc_hd__fill_1_mx",
+9.72,
+6.92
+],
+"sp1_gdc4": [
+"sky130_fd_sc_hd__fill_1_mx",
+10.18,
+6.92
+],
+"sp0_gdc4": [
+"sky130_fd_sc_hd__fill_1_mx",
+10.64,
+6.92
+],
+"gdc4": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+11.1,
+6.92
+],
+"sp2_gdc3": [
+"sky130_fd_sc_hd__fill_1_mx",
+14.78,
+6.92
+],
+"sp1_gdc3": [
+"sky130_fd_sc_hd__fill_1_mx",
+15.24,
+6.92
+],
+"sp0_gdc3": [
+"sky130_fd_sc_hd__fill_1_mx",
+15.7,
+6.92
+],
+"gdc3": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+16.16,
+6.92
+],
+"sp2_gdc2": [
+"sky130_fd_sc_hd__fill_1_mx",
+19.84,
+6.92
+],
+"sp1_gdc2": [
+"sky130_fd_sc_hd__fill_1_mx",
+20.3,
+6.92
+],
+"sp0_gdc2": [
+"sky130_fd_sc_hd__fill_1_mx",
+20.76,
+6.92
+],
+"gdc2": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+21.22,
+6.92
+],
+"sp2_gdc1": [
+"sky130_fd_sc_hd__fill_1_mx",
+24.9,
+6.92
+],
+"sp1_gdc1": [
+"sky130_fd_sc_hd__fill_1_mx",
+25.36,
+6.92
+],
+"sp0_gdc1": [
+"sky130_fd_sc_hd__fill_1_mx",
+25.82,
+6.92
+],
+"gdc1": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+26.28,
+6.92
+],
+"tap_1_89240": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1_mx",
+29.96,
+6.92
+],
+"sp2_gdc0": [
+"sky130_fd_sc_hd__fill_1_mx",
+30.42,
+6.92
+],
+"sp1_gdc0": [
+"sky130_fd_sc_hd__fill_1_mx",
+30.88,
+6.92
+],
+"sp0_gdc0": [
+"sky130_fd_sc_hd__fill_1_mx",
+31.34,
+6.92
+],
+"gdc0": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+31.8,
+6.92
+],
+"sp2_gb3": [
+"sky130_fd_sc_hd__fill_1_mx",
+35.48,
+6.92
+],
+"sp1_gb3": [
+"sky130_fd_sc_hd__fill_1_mx",
+35.94,
+6.92
+],
+"sp0_gb3": [
+"sky130_fd_sc_hd__fill_1_mx",
+36.4,
+6.92
+],
+"gb3": [
+"sky130_fd_sc_hd__inv_16_mx",
+36.86,
+6.92
+],
+"sp2_gb2": [
+"sky130_fd_sc_hd__fill_1_mx",
+44.22,
+6.92
+],
+"sp1_gb2": [
+"sky130_fd_sc_hd__fill_1_mx",
+44.68,
+6.92
+],
+"sp0_gb2": [
+"sky130_fd_sc_hd__fill_1_mx",
+45.14,
+6.92
+],
+"gb2": [
+"sky130_fd_sc_hd__inv_16_mx",
+45.6,
+6.92
+],
+"sp2_gb1": [
+"sky130_fd_sc_hd__fill_1_mx",
+52.96,
+6.92
+],
+"sp1_gb1": [
+"sky130_fd_sc_hd__fill_1_mx",
+53.42,
+6.92
+],
+"sp0_gb1": [
+"sky130_fd_sc_hd__fill_1_mx",
+53.88,
+6.92
+],
+"gb1": [
+"sky130_fd_sc_hd__inv_4_mx",
+54.34,
+6.92
+],
+"tap_1_62560": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1_mx",
+56.64,
+6.92
+],
+"sp2_ge3": [
+"sky130_fd_sc_hd__fill_1_mx",
+57.1,
+6.92
+],
+"sp1_ge3": [
+"sky130_fd_sc_hd__fill_1_mx",
+57.56,
+6.92
+],
+"sp0_ge3": [
+"sky130_fd_sc_hd__fill_1_mx",
+58.02,
+6.92
+],
+"ge3": [
+"sky130_fd_sc_hd__inv_16_mx",
+58.48,
+6.92
+],
+"sp2_ge2": [
+"sky130_fd_sc_hd__fill_1_mx",
+65.84,
+6.92
+],
+"sp1_ge2": [
+"sky130_fd_sc_hd__fill_1_mx",
+66.3,
+6.92
+],
+"sp0_ge2": [
+"sky130_fd_sc_hd__fill_1_mx",
+66.76,
+6.92
+],
+"ge2": [
+"sky130_fd_sc_hd__inv_16_mx",
+67.22,
+6.92
+],
+"sp2_ge1": [
+"sky130_fd_sc_hd__fill_1_mx",
+74.58,
+6.92
+],
+"sp1_ge1": [
+"sky130_fd_sc_hd__fill_1_mx",
+75.04,
+6.92
+],
+"sp0_ge1": [
+"sky130_fd_sc_hd__fill_1_mx",
+75.5,
+6.92
+],
+"ge1": [
+"sky130_fd_sc_hd__inv_4_mx",
+75.96,
+6.92
+],
+"sp2_gde7": [
+"sky130_fd_sc_hd__fill_1_mx",
+78.26,
+6.92
+],
+"sp1_gde7": [
+"sky130_fd_sc_hd__fill_1_mx",
+78.72,
+6.92
+],
+"sp0_gde7": [
+"sky130_fd_sc_hd__fill_1_mx",
+79.18,
+6.92
+],
+"gde7": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+79.64,
+6.92
+],
+"sp2_gde6": [
+"sky130_fd_sc_hd__fill_1_mx",
+83.32,
+6.92
+],
+"sp1_gde6": [
+"sky130_fd_sc_hd__fill_1_mx",
+83.78,
+6.92
+],
+"sp0_gde6": [
+"sky130_fd_sc_hd__fill_1_mx",
+84.24,
+6.92
+],
+"gde6": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+84.7,
+6.92
+],
+"tap_1_30820": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1_mx",
+88.38,
+6.92
+],
+"sp2_gde5": [
+"sky130_fd_sc_hd__fill_1_mx",
+88.84,
+6.92
+],
+"sp1_gde5": [
+"sky130_fd_sc_hd__fill_1_mx",
+89.3,
+6.92
+],
+"sp0_gde5": [
+"sky130_fd_sc_hd__fill_1_mx",
+89.76,
+6.92
+],
+"gde5": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+90.22,
+6.92
+],
+"sp2_gde4": [
+"sky130_fd_sc_hd__fill_1_mx",
+93.9,
+6.92
+],
+"sp1_gde4": [
+"sky130_fd_sc_hd__fill_1_mx",
+94.36,
+6.92
+],
+"sp0_gde4": [
+"sky130_fd_sc_hd__fill_1_mx",
+94.82,
+6.92
+],
+"gde4": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+95.28,
+6.92
+],
+"sp2_gde3": [
+"sky130_fd_sc_hd__fill_1_mx",
+98.96,
+6.92
+],
+"sp1_gde3": [
+"sky130_fd_sc_hd__fill_1_mx",
+99.42,
+6.92
+],
+"sp0_gde3": [
+"sky130_fd_sc_hd__fill_1_mx",
+99.88,
+6.92
+],
+"gde3": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+100.34,
+6.92
+],
+"sp2_gde2": [
+"sky130_fd_sc_hd__fill_1_mx",
+104.02,
+6.92
+],
+"sp1_gde2": [
+"sky130_fd_sc_hd__fill_1_mx",
+104.48,
+6.92
+],
+"sp0_gde2": [
+"sky130_fd_sc_hd__fill_1_mx",
+104.94,
+6.92
+],
+"gde2": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+105.4,
+6.92
+],
+"sp2_gde1": [
+"sky130_fd_sc_hd__fill_1_mx",
+109.08,
+6.92
+],
+"sp1_gde1": [
+"sky130_fd_sc_hd__fill_1_mx",
+109.54,
+6.92
+],
+"sp0_gde1": [
+"sky130_fd_sc_hd__fill_1_mx",
+110.0,
+6.92
+],
+"gde1": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+110.46,
+6.92
+],
+"sp2_gde0": [
+"sky130_fd_sc_hd__fill_1_mx",
+114.14,
+6.92
+],
+"sp1_gde0": [
+"sky130_fd_sc_hd__fill_1_mx",
+114.6,
+6.92
+],
+"sp0_gde0": [
+"sky130_fd_sc_hd__fill_1_mx",
+115.06,
+6.92
+],
+"gde0": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+115.52,
+6.92
+],
+"tap_1_0": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1_mx",
+119.2,
+6.92
+],
+"tap_2_0": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1",
+4.2,
+9.64
+],
+"gdc5": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+4.66,
+9.64
+],
+"sp0_gdc5": [
+"sky130_fd_sc_hd__fill_1",
+8.34,
+9.64
+],
+"sp1_gdc5": [
+"sky130_fd_sc_hd__fill_1",
+8.8,
+9.64
+],
+"sp2_gdc5": [
+"sky130_fd_sc_hd__fill_1",
+9.26,
+9.64
+],
+"gdc6": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+9.72,
+9.64
+],
+"sp0_gdc6": [
+"sky130_fd_sc_hd__fill_1",
+13.4,
+9.64
+],
+"sp1_gdc6": [
+"sky130_fd_sc_hd__fill_1",
+13.86,
+9.64
+],
+"sp2_gdc6": [
+"sky130_fd_sc_hd__fill_1",
+14.32,
+9.64
+],
+"gdc7": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+14.78,
+9.64
+],
+"sp0_gdc7": [
+"sky130_fd_sc_hd__fill_1",
+18.46,
+9.64
+],
+"sp1_gdc7": [
+"sky130_fd_sc_hd__fill_1",
+18.92,
+9.64
+],
+"sp2_gdc7": [
+"sky130_fd_sc_hd__fill_1",
+19.38,
+9.64
+],
+"gdc8": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+19.84,
+9.64
+],
+"sp0_gdc8": [
+"sky130_fd_sc_hd__fill_1",
+23.52,
+9.64
+],
+"sp1_gdc8": [
+"sky130_fd_sc_hd__fill_1",
+23.98,
+9.64
+],
+"sp2_gdc8": [
+"sky130_fd_sc_hd__fill_1",
+24.44,
+9.64
+],
+"gdc9": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+24.9,
+9.64
+],
+"sp0_gdc9": [
+"sky130_fd_sc_hd__fill_1",
+28.58,
+9.64
+],
+"sp1_gdc9": [
+"sky130_fd_sc_hd__fill_1",
+29.04,
+9.64
+],
+"sp2_gdc9": [
+"sky130_fd_sc_hd__fill_1",
+29.5,
+9.64
+],
+"gdc10": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+29.96,
+9.64
+],
+"sp0_gdc10": [
+"sky130_fd_sc_hd__fill_1",
+33.64,
+9.64
+],
+"sp1_gdc10": [
+"sky130_fd_sc_hd__fill_1",
+34.1,
+9.64
+],
+"sp2_gdc10": [
+"sky130_fd_sc_hd__fill_1",
+34.56,
+9.64
+],
+"tap_2_30820": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1",
+35.02,
+9.64
+],
+"gdc11": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+35.48,
+9.64
+],
+"sp0_gdc11": [
+"sky130_fd_sc_hd__fill_1",
+39.16,
+9.64
+],
+"sp1_gdc11": [
+"sky130_fd_sc_hd__fill_1",
+39.62,
+9.64
+],
+"sp2_gdc11": [
+"sky130_fd_sc_hd__fill_1",
+40.08,
+9.64
+],
+"gdc12": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+40.54,
+9.64
+],
+"sp0_gdc12": [
+"sky130_fd_sc_hd__fill_1",
+44.22,
+9.64
+],
+"sp1_gdc12": [
+"sky130_fd_sc_hd__fill_1",
+44.68,
+9.64
+],
+"sp2_gdc12": [
+"sky130_fd_sc_hd__fill_1",
+45.14,
+9.64
+],
+"gdc13": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+45.6,
+9.64
+],
+"sp0_gdc13": [
+"sky130_fd_sc_hd__fill_1",
+49.28,
+9.64
+],
+"sp1_gdc13": [
+"sky130_fd_sc_hd__fill_1",
+49.74,
+9.64
+],
+"sp2_gdc13": [
+"sky130_fd_sc_hd__fill_1",
+50.2,
+9.64
+],
+"gdc14": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+50.66,
+9.64
+],
+"sp0_gdc14": [
+"sky130_fd_sc_hd__fill_1",
+54.34,
+9.64
+],
+"sp1_gdc14": [
+"sky130_fd_sc_hd__fill_1",
+54.8,
+9.64
+],
+"sp2_gdc14": [
+"sky130_fd_sc_hd__fill_1",
+55.26,
+9.64
+],
+"gdc15": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+55.72,
+9.64
+],
+"sp0_gdc15": [
+"sky130_fd_sc_hd__fill_1",
+59.4,
+9.64
+],
+"sp1_gdc15": [
+"sky130_fd_sc_hd__fill_1",
+59.86,
+9.64
+],
+"sp2_gdc15": [
+"sky130_fd_sc_hd__fill_1",
+60.32,
+9.64
+],
+"gdc16": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+60.78,
+9.64
+],
+"sp0_gdc16": [
+"sky130_fd_sc_hd__fill_1",
+64.46,
+9.64
+],
+"sp1_gdc16": [
+"sky130_fd_sc_hd__fill_1",
+64.92,
+9.64
+],
+"sp2_gdc16": [
+"sky130_fd_sc_hd__fill_1",
+65.38,
+9.64
+],
+"tap_2_61640": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1",
+65.84,
+9.64
+],
+"gdc17": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+66.3,
+9.64
+],
+"sp0_gdc17": [
+"sky130_fd_sc_hd__fill_1",
+69.98,
+9.64
+],
+"sp1_gdc17": [
+"sky130_fd_sc_hd__fill_1",
+70.44,
+9.64
+],
+"sp2_gdc17": [
+"sky130_fd_sc_hd__fill_1",
+70.9,
+9.64
+],
+"gdc18": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+71.36,
+9.64
+],
+"sp0_gdc18": [
+"sky130_fd_sc_hd__fill_1",
+75.04,
+9.64
+],
+"sp1_gdc18": [
+"sky130_fd_sc_hd__fill_1",
+75.5,
+9.64
+],
+"sp2_gdc18": [
+"sky130_fd_sc_hd__fill_1",
+75.96,
+9.64
+],
+"gdc19": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+76.42,
+9.64
+],
+"sp0_gdc19": [
+"sky130_fd_sc_hd__fill_1",
+80.1,
+9.64
+],
+"sp1_gdc19": [
+"sky130_fd_sc_hd__fill_1",
+80.56,
+9.64
+],
+"sp2_gdc19": [
+"sky130_fd_sc_hd__fill_1",
+81.02,
+9.64
+],
+"gdc20": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+81.48,
+9.64
+],
+"sp0_gdc20": [
+"sky130_fd_sc_hd__fill_1",
+85.16,
+9.64
+],
+"sp1_gdc20": [
+"sky130_fd_sc_hd__fill_1",
+85.62,
+9.64
+],
+"sp2_gdc20": [
+"sky130_fd_sc_hd__fill_1",
+86.08,
+9.64
+],
+"gdc21": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+86.54,
+9.64
+],
+"sp0_gdc21": [
+"sky130_fd_sc_hd__fill_1",
+90.22,
+9.64
+],
+"sp1_gdc21": [
+"sky130_fd_sc_hd__fill_1",
+90.68,
+9.64
+],
+"sp2_gdc21": [
+"sky130_fd_sc_hd__fill_1",
+91.14,
+9.64
+],
+"gdc22": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+91.6,
+9.64
+],
+"sp0_gdc22": [
+"sky130_fd_sc_hd__fill_1",
+95.28,
+9.64
+],
+"sp1_gdc22": [
+"sky130_fd_sc_hd__fill_1",
+95.74,
+9.64
+],
+"sp2_gdc22": [
+"sky130_fd_sc_hd__fill_1",
+96.2,
+9.64
+],
+"tap_2_92460": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1",
+96.66,
+9.64
+],
+"gdc23": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+97.12,
+9.64
+],
+"sp0_gdc23": [
+"sky130_fd_sc_hd__fill_1",
+100.8,
+9.64
+],
+"sp1_gdc23": [
+"sky130_fd_sc_hd__fill_1",
+101.26,
+9.64
+],
+"sp2_gdc23": [
+"sky130_fd_sc_hd__fill_1",
+101.72,
+9.64
+],
+"gdc24": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+102.18,
+9.64
+],
+"sp0_gdc24": [
+"sky130_fd_sc_hd__fill_1",
+105.86,
+9.64
+],
+"sp1_gdc24": [
+"sky130_fd_sc_hd__fill_1",
+106.32,
+9.64
+],
+"sp2_gdc24": [
+"sky130_fd_sc_hd__fill_1",
+106.78,
+9.64
+],
+"gdc25": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+107.24,
+9.64
+],
+"sp0_gdc25": [
+"sky130_fd_sc_hd__fill_1",
+110.92,
+9.64
+],
+"sp1_gdc25": [
+"sky130_fd_sc_hd__fill_1",
+111.38,
+9.64
+],
+"sp2_gdc25": [
+"sky130_fd_sc_hd__fill_1",
+111.84,
+9.64
+],
+"gdc26": [
+"sky130_fd_sc_hd__dlygate4sd3_1",
+112.3,
+9.64
+],
+"sp0_gdc26": [
+"sky130_fd_sc_hd__fill_1",
+115.98,
+9.64
+],
+"sp1_gdc26": [
+"sky130_fd_sc_hd__fill_1",
+116.44,
+9.64
+],
+"sp2_gdc26": [
+"sky130_fd_sc_hd__fill_1",
+116.9,
+9.64
+],
+"tap_2_end": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1",
+117.36,
+9.64
+],
+"fill_2_0": [
+"sky130_fd_sc_hd__fill_4",
+117.82,
+9.64
+],
+"sp2_gcb": [
+"sky130_fd_sc_hd__fill_1_mx",
+4.2,
+12.36
+],
+"sp1_gcb": [
+"sky130_fd_sc_hd__fill_1_mx",
+4.66,
+12.36
+],
+"sp0_gcb": [
+"sky130_fd_sc_hd__fill_1_mx",
+5.12,
+12.36
+],
+"gcb": [
+"sky130_fd_sc_hd__inv_4_mx",
+5.58,
+12.36
+],
+"sp2_gcn": [
+"sky130_fd_sc_hd__fill_1_mx",
+7.88,
+12.36
+],
+"sp1_gcn": [
+"sky130_fd_sc_hd__fill_1_mx",
+8.34,
+12.36
+],
+"sp0_gcn": [
+"sky130_fd_sc_hd__fill_1_mx",
+8.8,
+12.36
+],
+"gcn": [
+"sky130_fd_sc_hd__nand2_2_mx",
+9.26,
+12.36
+],
+"sp2_gdc47": [
+"sky130_fd_sc_hd__fill_1_mx",
+11.56,
+12.36
+],
+"sp1_gdc47": [
+"sky130_fd_sc_hd__fill_1_mx",
+12.02,
+12.36
+],
+"sp0_gdc47": [
+"sky130_fd_sc_hd__fill_1_mx",
+12.48,
+12.36
+],
+"gdc47": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+12.94,
+12.36
+],
+"sp2_gdc46": [
+"sky130_fd_sc_hd__fill_1_mx",
+16.62,
+12.36
+],
+"sp1_gdc46": [
+"sky130_fd_sc_hd__fill_1_mx",
+17.08,
+12.36
+],
+"sp0_gdc46": [
+"sky130_fd_sc_hd__fill_1_mx",
+17.54,
+12.36
+],
+"gdc46": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+18.0,
+12.36
+],
+"sp2_gdc45": [
+"sky130_fd_sc_hd__fill_1_mx",
+21.68,
+12.36
+],
+"sp1_gdc45": [
+"sky130_fd_sc_hd__fill_1_mx",
+22.14,
+12.36
+],
+"sp0_gdc45": [
+"sky130_fd_sc_hd__fill_1_mx",
+22.6,
+12.36
+],
+"gdc45": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+23.06,
+12.36
+],
+"tap_3_92460": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1_mx",
+26.74,
+12.36
+],
+"sp2_gdc44": [
+"sky130_fd_sc_hd__fill_1_mx",
+27.2,
+12.36
+],
+"sp1_gdc44": [
+"sky130_fd_sc_hd__fill_1_mx",
+27.66,
+12.36
+],
+"sp0_gdc44": [
+"sky130_fd_sc_hd__fill_1_mx",
+28.12,
+12.36
+],
+"gdc44": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+28.58,
+12.36
+],
+"sp2_gdc43": [
+"sky130_fd_sc_hd__fill_1_mx",
+32.26,
+12.36
+],
+"sp1_gdc43": [
+"sky130_fd_sc_hd__fill_1_mx",
+32.72,
+12.36
+],
+"sp0_gdc43": [
+"sky130_fd_sc_hd__fill_1_mx",
+33.18,
+12.36
+],
+"gdc43": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+33.64,
+12.36
+],
+"sp2_gdc42": [
+"sky130_fd_sc_hd__fill_1_mx",
+37.32,
+12.36
+],
+"sp1_gdc42": [
+"sky130_fd_sc_hd__fill_1_mx",
+37.78,
+12.36
+],
+"sp0_gdc42": [
+"sky130_fd_sc_hd__fill_1_mx",
+38.24,
+12.36
+],
+"gdc42": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+38.7,
+12.36
+],
+"sp2_gdc41": [
+"sky130_fd_sc_hd__fill_1_mx",
+42.38,
+12.36
+],
+"sp1_gdc41": [
+"sky130_fd_sc_hd__fill_1_mx",
+42.84,
+12.36
+],
+"sp0_gdc41": [
+"sky130_fd_sc_hd__fill_1_mx",
+43.3,
+12.36
+],
+"gdc41": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+43.76,
+12.36
+],
+"sp2_gdc40": [
+"sky130_fd_sc_hd__fill_1_mx",
+47.44,
+12.36
+],
+"sp1_gdc40": [
+"sky130_fd_sc_hd__fill_1_mx",
+47.9,
+12.36
+],
+"sp0_gdc40": [
+"sky130_fd_sc_hd__fill_1_mx",
+48.36,
+12.36
+],
+"gdc40": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+48.82,
+12.36
+],
+"sp2_gdc39": [
+"sky130_fd_sc_hd__fill_1_mx",
+52.5,
+12.36
+],
+"sp1_gdc39": [
+"sky130_fd_sc_hd__fill_1_mx",
+52.96,
+12.36
+],
+"sp0_gdc39": [
+"sky130_fd_sc_hd__fill_1_mx",
+53.42,
+12.36
+],
+"gdc39": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+53.88,
+12.36
+],
+"tap_3_61640": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1_mx",
+57.56,
+12.36
+],
+"sp2_gdc38": [
+"sky130_fd_sc_hd__fill_1_mx",
+58.02,
+12.36
+],
+"sp1_gdc38": [
+"sky130_fd_sc_hd__fill_1_mx",
+58.48,
+12.36
+],
+"sp0_gdc38": [
+"sky130_fd_sc_hd__fill_1_mx",
+58.94,
+12.36
+],
+"gdc38": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+59.4,
+12.36
+],
+"sp2_gdc37": [
+"sky130_fd_sc_hd__fill_1_mx",
+63.08,
+12.36
+],
+"sp1_gdc37": [
+"sky130_fd_sc_hd__fill_1_mx",
+63.54,
+12.36
+],
+"sp0_gdc37": [
+"sky130_fd_sc_hd__fill_1_mx",
+64.0,
+12.36
+],
+"gdc37": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+64.46,
+12.36
+],
+"sp2_gdc36": [
+"sky130_fd_sc_hd__fill_1_mx",
+68.14,
+12.36
+],
+"sp1_gdc36": [
+"sky130_fd_sc_hd__fill_1_mx",
+68.6,
+12.36
+],
+"sp0_gdc36": [
+"sky130_fd_sc_hd__fill_1_mx",
+69.06,
+12.36
+],
+"gdc36": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+69.52,
+12.36
+],
+"sp2_gdc35": [
+"sky130_fd_sc_hd__fill_1_mx",
+73.2,
+12.36
+],
+"sp1_gdc35": [
+"sky130_fd_sc_hd__fill_1_mx",
+73.66,
+12.36
+],
+"sp0_gdc35": [
+"sky130_fd_sc_hd__fill_1_mx",
+74.12,
+12.36
+],
+"gdc35": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+74.58,
+12.36
+],
+"sp2_gdc34": [
+"sky130_fd_sc_hd__fill_1_mx",
+78.26,
+12.36
+],
+"sp1_gdc34": [
+"sky130_fd_sc_hd__fill_1_mx",
+78.72,
+12.36
+],
+"sp0_gdc34": [
+"sky130_fd_sc_hd__fill_1_mx",
+79.18,
+12.36
+],
+"gdc34": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+79.64,
+12.36
+],
+"sp2_gdc33": [
+"sky130_fd_sc_hd__fill_1_mx",
+83.32,
+12.36
+],
+"sp1_gdc33": [
+"sky130_fd_sc_hd__fill_1_mx",
+83.78,
+12.36
+],
+"sp0_gdc33": [
+"sky130_fd_sc_hd__fill_1_mx",
+84.24,
+12.36
+],
+"gdc33": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+84.7,
+12.36
+],
+"tap_3_30820": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1_mx",
+88.38,
+12.36
+],
+"sp2_gdc32": [
+"sky130_fd_sc_hd__fill_1_mx",
+88.84,
+12.36
+],
+"sp1_gdc32": [
+"sky130_fd_sc_hd__fill_1_mx",
+89.3,
+12.36
+],
+"sp0_gdc32": [
+"sky130_fd_sc_hd__fill_1_mx",
+89.76,
+12.36
+],
+"gdc32": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+90.22,
+12.36
+],
+"sp2_gdc31": [
+"sky130_fd_sc_hd__fill_1_mx",
+93.9,
+12.36
+],
+"sp1_gdc31": [
+"sky130_fd_sc_hd__fill_1_mx",
+94.36,
+12.36
+],
+"sp0_gdc31": [
+"sky130_fd_sc_hd__fill_1_mx",
+94.82,
+12.36
+],
+"gdc31": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+95.28,
+12.36
+],
+"sp2_gdc30": [
+"sky130_fd_sc_hd__fill_1_mx",
+98.96,
+12.36
+],
+"sp1_gdc30": [
+"sky130_fd_sc_hd__fill_1_mx",
+99.42,
+12.36
+],
+"sp0_gdc30": [
+"sky130_fd_sc_hd__fill_1_mx",
+99.88,
+12.36
+],
+"gdc30": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+100.34,
+12.36
+],
+"sp2_gdc29": [
+"sky130_fd_sc_hd__fill_1_mx",
+104.02,
+12.36
+],
+"sp1_gdc29": [
+"sky130_fd_sc_hd__fill_1_mx",
+104.48,
+12.36
+],
+"sp0_gdc29": [
+"sky130_fd_sc_hd__fill_1_mx",
+104.94,
+12.36
+],
+"gdc29": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+105.4,
+12.36
+],
+"sp2_gdc28": [
+"sky130_fd_sc_hd__fill_1_mx",
+109.08,
+12.36
+],
+"sp1_gdc28": [
+"sky130_fd_sc_hd__fill_1_mx",
+109.54,
+12.36
+],
+"sp0_gdc28": [
+"sky130_fd_sc_hd__fill_1_mx",
+110.0,
+12.36
+],
+"gdc28": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+110.46,
+12.36
+],
+"sp2_gdc27": [
+"sky130_fd_sc_hd__fill_1_mx",
+114.14,
+12.36
+],
+"sp1_gdc27": [
+"sky130_fd_sc_hd__fill_1_mx",
+114.6,
+12.36
+],
+"sp0_gdc27": [
+"sky130_fd_sc_hd__fill_1_mx",
+115.06,
+12.36
+],
+"gdc27": [
+"sky130_fd_sc_hd__dlygate4sd3_1_mx",
+115.52,
+12.36
+],
+"tap_3_0": [
+"sky130_fd_sc_hd__tapvpwrvgnd_1_mx",
+119.2,
+12.36
+]
+},
+"NETS": {
+"clk": [
+[
+"gck",
+"A"
+],
+[
+"gn2",
+"A"
+],
+[
+"TOP",
+"clk"
+]
+],
+"gclkb": [
+[
+"gck",
+"Y"
+],
+[
+"gn1",
+"A"
+]
+],
+"gp2d": [
+[
+"gn1",
+"B"
+],
+[
+"gdg27",
+"X"
+]
+],
+"gp1r": [
+[
+"gn1",
+"Y"
+],
+[
+"ga1",
+"A"
+]
+],
+"gp1d": [
+[
+"gn2",
+"B"
+],
+[
+"gdg17",
+"X"
+]
+],
+"gp2r": [
+[
+"gn2",
+"Y"
+],
+[
+"gb1",
+"A"
+]
+],
+"p1": [
+[
+"gdg10",
+"A"
+],
+[
+"ge2",
+"Y"
+],
+[
+"ge3",
+"A"
+],
+[
+"TOP",
+"p1"
+]
+],
+"gdg1_d0": [
+[
+"gdg10",
+"X"
+],
+[
+"gdg11",
+"A"
+]
+],
+"gdg1_d1": [
+[
+"gdg11",
+"X"
+],
+[
+"gdg12",
+"A"
+]
+],
+"gdg1_d2": [
+[
+"gdg12",
+"X"
+],
+[
+"gdg13",
+"A"
+]
+],
+"gdg1_d3": [
+[
+"gdg13",
+"X"
+],
+[
+"gdg14",
+"A"
+]
+],
+"gdg1_d4": [
+[
+"gdg14",
+"X"
+],
+[
+"gdg15",
+"A"
+]
+],
+"gdg1_d5": [
+[
+"gdg15",
+"X"
+],
+[
+"gdg16",
+"A"
+]
+],
+"gdg1_d6": [
+[
+"gdg16",
+"X"
+],
+[
+"gdg17",
+"A"
+]
+],
+"p2": [
+[
+"gdg20",
+"A"
+],
+[
+"gb2",
+"Y"
+],
+[
+"gb3",
+"A"
+],
+[
+"TOP",
+"p2"
+]
+],
+"gdg2_d0": [
+[
+"gdg20",
+"X"
+],
+[
+"gdg21",
+"A"
+]
+],
+"gdg2_d1": [
+[
+"gdg21",
+"X"
+],
+[
+"gdg22",
+"A"
+]
+],
+"gdg2_d2": [
+[
+"gdg22",
+"X"
+],
+[
+"gdg23",
+"A"
+]
+],
+"gdg2_d3": [
+[
+"gdg23",
+"X"
+],
+[
+"gdg24",
+"A"
+]
+],
+"gdg2_d4": [
+[
+"gdg24",
+"X"
+],
+[
+"gdg25",
+"A"
+]
+],
+"gdg2_d5": [
+[
+"gdg25",
+"X"
+],
+[
+"gdg26",
+"A"
+]
+],
+"gdg2_d6": [
+[
+"gdg26",
+"X"
+],
+[
+"gdg27",
+"A"
+]
+],
+"gp1an": [
+[
+"ga1",
+"Y"
+],
+[
+"ga2",
+"A"
+]
+],
+"p1a": [
+[
+"ga2",
+"Y"
+],
+[
+"ga3",
+"A"
+],
+[
+"gde0",
+"A"
+],
+[
+"gdc0",
+"A"
+],
+[
+"gcn",
+"A"
+],
+[
+"TOP",
+"p1a"
+]
+],
+"p1ab": [
+[
+"ga3",
+"Y"
+],
+[
+"TOP",
+"p1ab"
+]
+],
+"gde_d0": [
+[
+"gde0",
+"X"
+],
+[
+"gde1",
+"A"
+]
+],
+"gde_d1": [
+[
+"gde1",
+"X"
+],
+[
+"gde2",
+"A"
+]
+],
+"gde_d2": [
+[
+"gde2",
+"X"
+],
+[
+"gde3",
+"A"
+]
+],
+"gde_d3": [
+[
+"gde3",
+"X"
+],
+[
+"gde4",
+"A"
+]
+],
+"gde_d4": [
+[
+"gde4",
+"X"
+],
+[
+"gde5",
+"A"
+]
+],
+"gde_d5": [
+[
+"gde5",
+"X"
+],
+[
+"gde6",
+"A"
+]
+],
+"gde_d6": [
+[
+"gde6",
+"X"
+],
+[
+"gde7",
+"A"
+]
+],
+"gp1e": [
+[
+"gde7",
+"X"
+],
+[
+"ge1",
+"A"
+]
+],
+"gp1en": [
+[
+"ge1",
+"Y"
+],
+[
+"ge2",
+"A"
+]
+],
+"p1b": [
+[
+"ge3",
+"Y"
+],
+[
+"TOP",
+"p1b"
+]
+],
+"gp2n": [
+[
+"gb1",
+"Y"
+],
+[
+"gb2",
+"A"
+]
+],
+"p2b": [
+[
+"gb3",
+"Y"
+],
+[
+"TOP",
+"p2b"
+]
+],
+"gdc_d0": [
+[
+"gdc0",
+"X"
+],
+[
+"gdc1",
+"A"
+]
+],
+"gdc_d1": [
+[
+"gdc1",
+"X"
+],
+[
+"gdc2",
+"A"
+]
+],
+"gdc_d2": [
+[
+"gdc2",
+"X"
+],
+[
+"gdc3",
+"A"
+]
+],
+"gdc_d3": [
+[
+"gdc3",
+"X"
+],
+[
+"gdc4",
+"A"
+]
+],
+"gdc_d4": [
+[
+"gdc4",
+"X"
+],
+[
+"gdc5",
+"A"
+]
+],
+"gdc_d5": [
+[
+"gdc5",
+"X"
+],
+[
+"gdc6",
+"A"
+]
+],
+"gdc_d6": [
+[
+"gdc6",
+"X"
+],
+[
+"gdc7",
+"A"
+]
+],
+"gdc_d7": [
+[
+"gdc7",
+"X"
+],
+[
+"gdc8",
+"A"
+]
+],
+"gdc_d8": [
+[
+"gdc8",
+"X"
+],
+[
+"gdc9",
+"A"
+]
+],
+"gdc_d9": [
+[
+"gdc9",
+"X"
+],
+[
+"gdc10",
+"A"
+]
+],
+"gdc_d10": [
+[
+"gdc10",
+"X"
+],
+[
+"gdc11",
+"A"
+]
+],
+"gdc_d11": [
+[
+"gdc11",
+"X"
+],
+[
+"gdc12",
+"A"
+]
+],
+"gdc_d12": [
+[
+"gdc12",
+"X"
+],
+[
+"gdc13",
+"A"
+]
+],
+"gdc_d13": [
+[
+"gdc13",
+"X"
+],
+[
+"gdc14",
+"A"
+]
+],
+"gdc_d14": [
+[
+"gdc14",
+"X"
+],
+[
+"gdc15",
+"A"
+]
+],
+"gdc_d15": [
+[
+"gdc15",
+"X"
+],
+[
+"gdc16",
+"A"
+]
+],
+"gdc_d16": [
+[
+"gdc16",
+"X"
+],
+[
+"gdc17",
+"A"
+]
+],
+"gdc_d17": [
+[
+"gdc17",
+"X"
+],
+[
+"gdc18",
+"A"
+]
+],
+"gdc_d18": [
+[
+"gdc18",
+"X"
+],
+[
+"gdc19",
+"A"
+]
+],
+"gdc_d19": [
+[
+"gdc19",
+"X"
+],
+[
+"gdc20",
+"A"
+]
+],
+"gdc_d20": [
+[
+"gdc20",
+"X"
+],
+[
+"gdc21",
+"A"
+]
+],
+"gdc_d21": [
+[
+"gdc21",
+"X"
+],
+[
+"gdc22",
+"A"
+]
+],
+"gdc_d22": [
+[
+"gdc22",
+"X"
+],
+[
+"gdc23",
+"A"
+]
+],
+"gdc_d23": [
+[
+"gdc23",
+"X"
+],
+[
+"gdc24",
+"A"
+]
+],
+"gdc_d24": [
+[
+"gdc24",
+"X"
+],
+[
+"gdc25",
+"A"
+]
+],
+"gdc_d25": [
+[
+"gdc25",
+"X"
+],
+[
+"gdc26",
+"A"
+]
+],
+"gdc_d26": [
+[
+"gdc26",
+"X"
+],
+[
+"gdc27",
+"A"
+]
+],
+"gdc_d27": [
+[
+"gdc27",
+"X"
+],
+[
+"gdc28",
+"A"
+]
+],
+"gdc_d28": [
+[
+"gdc28",
+"X"
+],
+[
+"gdc29",
+"A"
+]
+],
+"gdc_d29": [
+[
+"gdc29",
+"X"
+],
+[
+"gdc30",
+"A"
+]
+],
+"gdc_d30": [
+[
+"gdc30",
+"X"
+],
+[
+"gdc31",
+"A"
+]
+],
+"gdc_d31": [
+[
+"gdc31",
+"X"
+],
+[
+"gdc32",
+"A"
+]
+],
+"gdc_d32": [
+[
+"gdc32",
+"X"
+],
+[
+"gdc33",
+"A"
+]
+],
+"gdc_d33": [
+[
+"gdc33",
+"X"
+],
+[
+"gdc34",
+"A"
+]
+],
+"gdc_d34": [
+[
+"gdc34",
+"X"
+],
+[
+"gdc35",
+"A"
+]
+],
+"gdc_d35": [
+[
+"gdc35",
+"X"
+],
+[
+"gdc36",
+"A"
+]
+],
+"gdc_d36": [
+[
+"gdc36",
+"X"
+],
+[
+"gdc37",
+"A"
+]
+],
+"gdc_d37": [
+[
+"gdc37",
+"X"
+],
+[
+"gdc38",
+"A"
+]
+],
+"gdc_d38": [
+[
+"gdc38",
+"X"
+],
+[
+"gdc39",
+"A"
+]
+],
+"gdc_d39": [
+[
+"gdc39",
+"X"
+],
+[
+"gdc40",
+"A"
+]
+],
+"gdc_d40": [
+[
+"gdc40",
+"X"
+],
+[
+"gdc41",
+"A"
+]
+],
+"gdc_d41": [
+[
+"gdc41",
+"X"
+],
+[
+"gdc42",
+"A"
+]
+],
+"gdc_d42": [
+[
+"gdc42",
+"X"
+],
+[
+"gdc43",
+"A"
+]
+],
+"gdc_d43": [
+[
+"gdc43",
+"X"
+],
+[
+"gdc44",
+"A"
+]
+],
+"gdc_d44": [
+[
+"gdc44",
+"X"
+],
+[
+"gdc45",
+"A"
+]
+],
+"gdc_d45": [
+[
+"gdc45",
+"X"
+],
+[
+"gdc46",
+"A"
+]
+],
+"gdc_d46": [
+[
+"gdc46",
+"X"
+],
+[
+"gdc47",
+"A"
+]
+],
+"gp1c": [
+[
+"gdc47",
+"X"
+],
+[
+"gcn",
+"B"
+]
+],
+"gccn": [
+[
+"gcn",
+"Y"
+],
+[
+"gcb",
+"A"
+]
+],
+"cc": [
+[
+"gcb",
+"Y"
+],
+[
+"TOP",
+"cc"
+]
+]
+},
+"PORTS": {
+"cc": [
+6.130000000000001,
+17.08,
+7.33,
+18.28
+],
+"clk": [
+9.73,
+17.08,
+10.93,
+18.28
+],
+"p2b": [
+39.94,
+17.08,
+41.14,
+18.28
+],
+"p2": [
+48.53,
+17.08,
+49.730000000000004,
+18.28
+],
+"p1": [
+52.129999999999995,
+17.08,
+53.33,
+18.28
+],
+"p1b": [
+61.559999999999995,
+17.08,
+62.76,
+18.28
+],
+"p1a": [
+75.22,
+17.08,
+76.41999999999999,
+18.28
+],
+"p1ab": [
+112.62,
+17.08,
+113.82,
+18.28
+]
+},
+"ORIGIN": [
+4.2,
+4.2
+],
+"W": 115.46,
+"H": 10.88,
+"TYPES": {
+"sky130_fd_sc_hd__tapvpwrvgnd_1": "sky130_fd_sc_hd__tapvpwrvgnd_1",
+"sky130_fd_sc_hd__inv_2": "sky130_fd_sc_hd__inv_2",
+"sky130_fd_sc_hd__fill_1": "sky130_fd_sc_hd__fill_1",
+"sky130_fd_sc_hd__nor2_2": "sky130_fd_sc_hd__nor2_2",
+"sky130_fd_sc_hd__dlygate4sd3_1": "sky130_fd_sc_hd__dlygate4sd3_1",
+"sky130_fd_sc_hd__inv_4": "sky130_fd_sc_hd__inv_4",
+"sky130_fd_sc_hd__inv_16": "sky130_fd_sc_hd__inv_16",
+"sky130_fd_sc_hd__fill_2": "sky130_fd_sc_hd__fill_2",
+"sky130_fd_sc_hd__fill_1_mx": "sky130_fd_sc_hd__fill_1",
+"sky130_fd_sc_hd__fill_2_mx": "sky130_fd_sc_hd__fill_2",
+"sky130_fd_sc_hd__fill_4_mx": "sky130_fd_sc_hd__fill_4",
+"sky130_fd_sc_hd__tapvpwrvgnd_1_mx": "sky130_fd_sc_hd__tapvpwrvgnd_1",
+"sky130_fd_sc_hd__dlygate4sd3_1_mx": "sky130_fd_sc_hd__dlygate4sd3_1",
+"sky130_fd_sc_hd__inv_16_mx": "sky130_fd_sc_hd__inv_16",
+"sky130_fd_sc_hd__inv_4_mx": "sky130_fd_sc_hd__inv_4",
+"sky130_fd_sc_hd__fill_4": "sky130_fd_sc_hd__fill_4",
+"sky130_fd_sc_hd__nand2_2_mx": "sky130_fd_sc_hd__nand2_2"
+},
+"ROWS": [
+[
+"tap_0_0",
+"gck",
+"sp0_gck",
+"sp1_gck",
+"sp2_gck",
+"gn1",
+"sp0_gn1",
+"sp1_gn1",
+"sp2_gn1",
+"gn2",
+"sp0_gn2",
+"sp1_gn2",
+"sp2_gn2",
+"gdg10",
+"sp0_gdg10",
+"sp1_gdg10",
+"sp2_gdg10",
+"gdg11",
+"sp0_gdg11",
+"sp1_gdg11",
+"sp2_gdg11",
+"gdg12",
+"sp0_gdg12",
+"sp1_gdg12",
+"sp2_gdg12",
+"gdg13",
+"sp0_gdg13",
+"sp1_gdg13",
+"sp2_gdg13",
+"tap_0_30820",
+"gdg14",
+"sp0_gdg14",
+"sp1_gdg14",
+"sp2_gdg14",
+"gdg15",
+"sp0_gdg15",
+"sp1_gdg15",
+"sp2_gdg15",
+"gdg16",
+"sp0_gdg16",
+"sp1_gdg16",
+"sp2_gdg16",
+"gdg17",
+"sp0_gdg17",
+"sp1_gdg17",
+"sp2_gdg17",
+"gdg20",
+"sp0_gdg20",
+"sp1_gdg20",
+"sp2_gdg20",
+"gdg21",
+"sp0_gdg21",
+"sp1_gdg21",
+"sp2_gdg21",
+"tap_0_61640",
+"gdg22",
+"sp0_gdg22",
+"sp1_gdg22",
+"sp2_gdg22",
+"gdg23",
+"sp0_gdg23",
+"sp1_gdg23",
+"sp2_gdg23",
+"gdg24",
+"sp0_gdg24",
+"sp1_gdg24",
+"sp2_gdg24",
+"gdg25",
+"sp0_gdg25",
+"sp1_gdg25",
+"sp2_gdg25",
+"gdg26",
+"sp0_gdg26",
+"sp1_gdg26",
+"sp2_gdg26",
+"gdg27",
+"sp0_gdg27",
+"sp1_gdg27",
+"sp2_gdg27",
+"tap_0_92460",
+"ga1",
+"sp0_ga1",
+"sp1_ga1",
+"sp2_ga1",
+"ga2",
+"sp0_ga2",
+"sp1_ga2",
+"sp2_ga2",
+"ga3",
+"sp0_ga3",
+"sp1_ga3",
+"sp2_ga3",
+"tap_0_end",
+"fill_0_0"
+],
+[
+"tap_1_0",
+"gde0",
+"sp0_gde0",
+"sp1_gde0",
+"sp2_gde0",
+"gde1",
+"sp0_gde1",
+"sp1_gde1",
+"sp2_gde1",
+"gde2",
+"sp0_gde2",
+"sp1_gde2",
+"sp2_gde2",
+"gde3",
+"sp0_gde3",
+"sp1_gde3",
+"sp2_gde3",
+"gde4",
+"sp0_gde4",
+"sp1_gde4",
+"sp2_gde4",
+"gde5",
+"sp0_gde5",
+"sp1_gde5",
+"sp2_gde5",
+"tap_1_30820",
+"gde6",
+"sp0_gde6",
+"sp1_gde6",
+"sp2_gde6",
+"gde7",
+"sp0_gde7",
+"sp1_gde7",
+"sp2_gde7",
+"ge1",
+"sp0_ge1",
+"sp1_ge1",
+"sp2_ge1",
+"ge2",
+"sp0_ge2",
+"sp1_ge2",
+"sp2_ge2",
+"ge3",
+"sp0_ge3",
+"sp1_ge3",
+"sp2_ge3",
+"tap_1_62560",
+"gb1",
+"sp0_gb1",
+"sp1_gb1",
+"sp2_gb1",
+"gb2",
+"sp0_gb2",
+"sp1_gb2",
+"sp2_gb2",
+"gb3",
+"sp0_gb3",
+"sp1_gb3",
+"sp2_gb3",
+"gdc0",
+"sp0_gdc0",
+"sp1_gdc0",
+"sp2_gdc0",
+"tap_1_89240",
+"gdc1",
+"sp0_gdc1",
+"sp1_gdc1",
+"sp2_gdc1",
+"gdc2",
+"sp0_gdc2",
+"sp1_gdc2",
+"sp2_gdc2",
+"gdc3",
+"sp0_gdc3",
+"sp1_gdc3",
+"sp2_gdc3",
+"gdc4",
+"sp0_gdc4",
+"sp1_gdc4",
+"sp2_gdc4",
+"tap_1_end",
+"fill_1_0",
+"fill_1_1",
+"fill_1_2",
+"fill_1_3"
+],
+[
+"tap_2_0",
+"gdc5",
+"sp0_gdc5",
+"sp1_gdc5",
+"sp2_gdc5",
+"gdc6",
+"sp0_gdc6",
+"sp1_gdc6",
+"sp2_gdc6",
+"gdc7",
+"sp0_gdc7",
+"sp1_gdc7",
+"sp2_gdc7",
+"gdc8",
+"sp0_gdc8",
+"sp1_gdc8",
+"sp2_gdc8",
+"gdc9",
+"sp0_gdc9",
+"sp1_gdc9",
+"sp2_gdc9",
+"gdc10",
+"sp0_gdc10",
+"sp1_gdc10",
+"sp2_gdc10",
+"tap_2_30820",
+"gdc11",
+"sp0_gdc11",
+"sp1_gdc11",
+"sp2_gdc11",
+"gdc12",
+"sp0_gdc12",
+"sp1_gdc12",
+"sp2_gdc12",
+"gdc13",
+"sp0_gdc13",
+"sp1_gdc13",
+"sp2_gdc13",
+"gdc14",
+"sp0_gdc14",
+"sp1_gdc14",
+"sp2_gdc14",
+"gdc15",
+"sp0_gdc15",
+"sp1_gdc15",
+"sp2_gdc15",
+"gdc16",
+"sp0_gdc16",
+"sp1_gdc16",
+"sp2_gdc16",
+"tap_2_61640",
+"gdc17",
+"sp0_gdc17",
+"sp1_gdc17",
+"sp2_gdc17",
+"gdc18",
+"sp0_gdc18",
+"sp1_gdc18",
+"sp2_gdc18",
+"gdc19",
+"sp0_gdc19",
+"sp1_gdc19",
+"sp2_gdc19",
+"gdc20",
+"sp0_gdc20",
+"sp1_gdc20",
+"sp2_gdc20",
+"gdc21",
+"sp0_gdc21",
+"sp1_gdc21",
+"sp2_gdc21",
+"gdc22",
+"sp0_gdc22",
+"sp1_gdc22",
+"sp2_gdc22",
+"tap_2_92460",
+"gdc23",
+"sp0_gdc23",
+"sp1_gdc23",
+"sp2_gdc23",
+"gdc24",
+"sp0_gdc24",
+"sp1_gdc24",
+"sp2_gdc24",
+"gdc25",
+"sp0_gdc25",
+"sp1_gdc25",
+"sp2_gdc25",
+"gdc26",
+"sp0_gdc26",
+"sp1_gdc26",
+"sp2_gdc26",
+"tap_2_end",
+"fill_2_0"
+],
+[
+"tap_3_0",
+"gdc27",
+"sp0_gdc27",
+"sp1_gdc27",
+"sp2_gdc27",
+"gdc28",
+"sp0_gdc28",
+"sp1_gdc28",
+"sp2_gdc28",
+"gdc29",
+"sp0_gdc29",
+"sp1_gdc29",
+"sp2_gdc29",
+"gdc30",
+"sp0_gdc30",
+"sp1_gdc30",
+"sp2_gdc30",
+"gdc31",
+"sp0_gdc31",
+"sp1_gdc31",
+"sp2_gdc31",
+"gdc32",
+"sp0_gdc32",
+"sp1_gdc32",
+"sp2_gdc32",
+"tap_3_30820",
+"gdc33",
+"sp0_gdc33",
+"sp1_gdc33",
+"sp2_gdc33",
+"gdc34",
+"sp0_gdc34",
+"sp1_gdc34",
+"sp2_gdc34",
+"gdc35",
+"sp0_gdc35",
+"sp1_gdc35",
+"sp2_gdc35",
+"gdc36",
+"sp0_gdc36",
+"sp1_gdc36",
+"sp2_gdc36",
+"gdc37",
+"sp0_gdc37",
+"sp1_gdc37",
+"sp2_gdc37",
+"gdc38",
+"sp0_gdc38",
+"sp1_gdc38",
+"sp2_gdc38",
+"tap_3_61640",
+"gdc39",
+"sp0_gdc39",
+"sp1_gdc39",
+"sp2_gdc39",
+"gdc40",
+"sp0_gdc40",
+"sp1_gdc40",
+"sp2_gdc40",
+"gdc41",
+"sp0_gdc41",
+"sp1_gdc41",
+"sp2_gdc41",
+"gdc42",
+"sp0_gdc42",
+"sp1_gdc42",
+"sp2_gdc42",
+"gdc43",
+"sp0_gdc43",
+"sp1_gdc43",
+"sp2_gdc43",
+"gdc44",
+"sp0_gdc44",
+"sp1_gdc44",
+"sp2_gdc44",
+"tap_3_92460",
+"gdc45",
+"sp0_gdc45",
+"sp1_gdc45",
+"sp2_gdc45",
+"gdc46",
+"sp0_gdc46",
+"sp1_gdc46",
+"sp2_gdc46",
+"gdc47",
+"sp0_gdc47",
+"sp1_gdc47",
+"sp2_gdc47",
+"gcn",
+"sp0_gcn",
+"sp1_gcn",
+"sp2_gcn",
+"gcb",
+"sp0_gcb",
+"sp1_gcb",
+"sp2_gcb"
+]
+]
+}
