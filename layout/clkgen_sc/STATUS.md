@@ -1,6 +1,19 @@
-# Standard-cell clock generator: layout status (incomplete)
+# Standard-cell clock generator: layout status
 
-`build_sc.py` places the 86 logic cells in 4 rows (GAP=n fill cells after each logic cell) and `route/` routes them with the tile router.
-Best result so far: GAP=2 leaves 4 of 87 nets with one unreachable pin each (gp1d, gde_d1, gde_d3, gp2n).
-Not done: those pins, power bars, labels, DRC, LVS, tile integration. No SNDR with this clock has been run (CI case `std_*`, workflow `std-clk.yml`).
-The tile in `layout/tile1v8` still uses the custom clock generator; its precheck result (19/19) applies to that.
+**Layout done and checked** (`lay_sc.py`, run by `check.sh`; the checks need magic, klayout and netgen-lvs like the other cells).
+Two abutting rows of sky130_fd_sc_hd cells with a wiring channel between them (same scheme as comp18 / clkgen18: mcon + met1 pad + via1 + met2 stub to a met3 track, tracks packed left-edge).
+The ring (cross-coupled NOR core, early and late chains) is folded over both rows, the 48-cell comparator-clock chain is the right part. 86 logic cells + 32 tap cells, 16 tracks.
+
+| item | result |
+|---|---|
+| size | 181.6 x 17.6 um (about 3,200 um2; the custom clkgen18 is 189 x 55 um) |
+| Magic DRC (flat) | clean |
+| KLayout official sky130A deck | 0 items |
+| LVS (Netgen, extracted vs `clkgen_sc_ref.spice` + `sclib.spice`) | Circuits match uniquely (610 devices, 308 nets) |
+| negative tests | phase short, cut chain, wrong driver size, one via removed from the layout: all detected |
+
+Ports (met3, label at x = -2.2 um on the left edge): clk p1a p1ab p1 p1b p2 p2b cc vdda gnd.
+Not done: no wire resistance in the extraction (capacitance only, no coupling); the tile integration (`layout/tile1v8/topdef.py`: block path, pin positions, std-cell power labels).
+
+**Post-layout edge timing** (`lay/tb_pex.py`, extracted capacitance to substrate, 3 clock cycles, same bench as `tb_sc.py`): `lay/sim/pex_timing_table.txt`. Wiring lengthens the delays by about 30 %, all dead times stay positive (smallest 2.6 ns at ff).
+The old hardening files (`harden/`) are not needed any more for this macro.
