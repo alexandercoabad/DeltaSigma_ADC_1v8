@@ -9,7 +9,7 @@ OPENEDA       ?= $(HOME)/openeda
 # zip uploads and some archive tools drop the executable bit; the layout targets call the scripts directly
 _ := $(shell find $(CURDIR) -name '*.sh' ! -perm -u+x -exec chmod u+x {} + 2>/dev/null)
 
-.PHONY: reproduce pdk cic synth smoke ideal stepcheck comparator analog-corners layout-tg-mf tg-mf-ron layout-ota layout-mim layout-comp layout-vcm layout-top-compact layout-clkgen layout-levelshift layout-adc-top tile-check tile-loop tile-sndr tile-gl ota-noise clean
+.PHONY: reproduce pdk cic synth smoke ideal stepcheck comparator analog-corners layout-tg-mf tg-mf-ron layout-ota layout-mim layout-comp layout-vcm layout-top-compact layout-clkgen layout-levelshift layout-adc-top tile-check tile1v8-route tile1v8-check tile-loop tile-sndr tile-gl ota-noise clean
 reproduce: pdk cic synth smoke ideal   ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 
@@ -112,3 +112,9 @@ gate-1v8: pdk                           ## 1.8 V schematic gate: params agree wi
 
 clean:
 	rm -rf .simtmp results/cic/sim.vvp
+
+tile1v8-route:                          ## route the 1.8 V tile (about 8 min), then repair slits; writes layout/tile1v8/tile.gds
+	bash layout/tile1v8/sync_blocks.sh && cd layout/tile1v8 && klayout -b -r top_route.py && GDS=$$PWD/tile.gds python3 fix_slits_tile.py && klayout -b -r gen_tile_sch.py && python3 make_neg_tile.py
+
+tile1v8-check:                          ## 1.8 V tile signoff: no met5, KLayout official deck, Magic DRC, flat LVS, 6 fault-injection negatives; prints TILE CHECK: PASS/FAIL (about 6 minutes)
+	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk sh -c 'cd layout/tile1v8 && bash check_tile.sh'

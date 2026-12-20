@@ -1,3 +1,5 @@
+> **1.8 V version:** this file describes the 3.3 V tile. In the 1.8 V tile (`layout/tile1v8`) `uses_vapwr` is false, the VAPWR stripe is left unconnected, the clock on ua[4] is 1.8 V, and there are no level shifters. The template DEF and the LEF are unchanged.
+
 # Porting the SMACD ADC to Tiny Tapeout: status and open items (27 Nov 2026)
 
 Update (27 Nov, 19:55): the `ttsky-analog-template` you sent (workflows `@ttsky26d`) says `tiles` may be 1x2 or 2x2 only, so **3x2 is not an option**, and the 3.3 V flag is now `uses_vapwr` (not `uses_3v3`). `info.yaml` and `.github/workflows` are updated to that template. The template zip has no DEF/LEF (the action fetches them); the DEF is now in `def/` (see the 27 Nov 2026 template section below).

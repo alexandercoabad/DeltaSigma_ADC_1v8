@@ -12,8 +12,7 @@ The layout generators were written for the 3.3 V thick-oxide devices and are por
 | Clock generator (27 N + 33 P devices, 10 MIM delay caps) | `layout/clkgen18` (`lay18.py`) | ported, flat Magic DRC 0, KLayout DRC 0, LVS match, 6 negative tests detected; 188.7 x 50.1 um (not yet compacted); no post-layout simulation yet | `make check-clkgen` |
 | Vcm replica (1/4 OTA: 5/5 um core, header 15, footer 5) | `layout/vcm` | ported, Magic DRC 0, KLayout DRC 0, LVS match, 4 negative tests detected, extracted self-bias 0.695 V vs OTA 0.684 V (+11 mV TT, +13 mV SS, +9 mV FF) | `make check-vcm` |
 | Level shifters | `layout/levelshift` | removed from the design (1.8 V only) | n/a |
-| Top level (routing, LVS) | `layout/top_compact` | not started | open |
-| 2x2 tile (decimator macro, pins) | `layout/tile2x2` | not started; `info.yaml` to `uses_3v3: false` | open |
+| Top level and 2x2 tile (decimator macro, 12 blocks, pins) | `layout/tile1v8` | routed, local run: Magic DRC 0, KLayout official deck 0 items, flat LVS match (5569 devices, 2797 nets), 6 negative tests detected, no met5; `gds/` holds this GDS; precheck and CI not yet run | `make tile1v8-check` |
 
-Order of work (remaining): compaction of comparator and clock generator, top level, tile. After the tile exists: extracted closed-loop SNDR, corners and the paper rewrite.
+Order of work (remaining): Tiny Tapeout precheck and a CI job for the 1.8 V tile, then extracted closed-loop SNDR, corners, pin R/C and supply drop on the 1.8 V tile (none exist yet). The comparator and clock generator are not compacted.
 The 3.3 V workflows (`layout-signoff`, `tile` in `ci.yml`) are switched off in this repo because they still build the 3.3 V cells.

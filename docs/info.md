@@ -1,15 +1,15 @@
 ## How it works
 
-A first-order, single-bit switched-capacitor delta-sigma modulator (3.3 V, self-biased inverter integrator, StrongARM comparator, 1.024 MHz clock, OSR 128) feeds a 2nd-order CIC decimator (R = 128, 1.8 V) through thick-oxide level shifters. The output is a 10-bit code at 8 kS/s in a 4 kHz band.
+A first-order, single-bit switched-capacitor delta-sigma modulator (one 1.8 V supply, 01v8 core devices, self-biased inverter integrator, StrongARM comparator, 1.024 MHz clock, OSR 128) feeds a 2nd-order CIC decimator (R = 128) directly: there are no level shifters and no 3.3 V rail. The output is a 10-bit code at 8 kS/s in a 4 kHz band.
 
 ## How to test
 
-Apply 3.3 V to VAPWR and 1.8 V to VDPWR. Drive ua[4] with a 1.024 MHz, 3.3 V clock. ua[3] is the common-mode voltage made on the chip (a self-biased replica, about 1.63 V in simulation): measure it, do not drive it. Set ua[1] to vcm + 0.8 V and ua[2] to vcm - 0.8 V, and drive ua[0] with the input around vcm. Read the code on uo_out[7:0] and uio_out[1:0].
+Apply 1.8 V to VDPWR (VAPWR is not used and left open). Drive ua[4] with a 1.024 MHz clock of 1.8 V swing. ua[3] is the common-mode voltage made on the chip (a self-biased replica, about 0.68 V in simulation, 0.64 to 0.72 V over corners): measure it, do not drive it. Set ua[1] to vcm + 0.4 V and ua[2] to vcm - 0.4 V, and drive ua[0] with the input around vcm (0.2 V peak is -6 dBFS). Read the code on uo_out[7:0] and uio_out[1:0].
 
-## Checks
+## Status
 
-DRC (Magic and the official KLayout deck), flat LVS with fault-injected negatives and a closed-loop run of the extracted modulator are scripted: `make tile-check tile-loop` (about 6 minutes), also run by the GitHub Actions workflow `ci`. Details in the README.
+This is a work in progress: the tile passes DRC and LVS in local runs (`make tile1v8-check`), but the Tiny Tapeout precheck, extracted-netlist simulation and corners are not done for it. The 3.3 V tile of the sister repository is the checked baseline. See docs/PORT_STATUS.md.
 
 ## External hardware
 
-A bench supply or source for each analog pin (vin, vrp, vrn, a 3.3 V 1.024 MHz clock; vcm is made on the chip and only measured). No bias resistor is used: the integrator input node is internal and floating; in simulation it settles to the same range from both start states and a full-length no-resistor run works with the Gear solver, but its leakage on silicon is not modelled (see docs/TT_PORT_NOTES.md).
+A bench supply or source for each analog pin (vin, vrp, vrn, a 1.8 V 1.024 MHz clock; vcm is made on the chip and only measured). No bias resistor is used: the integrator input node is internal and floating, and its leakage on silicon is not modelled (docs/TT_PORT_NOTES.md).

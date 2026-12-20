@@ -3,14 +3,14 @@ project:
   title:        "SD ADC: 1-bit delta-sigma modulator + CIC2 decimator"
   author:       "Alexander Co Abad"
   discord:      ""
-  description:  "First-order switched-capacitor delta-sigma modulator (3.3 V) with a 2nd-order CIC decimator (1.8 V), OSR 128, 4 kHz band"
+  description:  "First-order switched-capacitor delta-sigma modulator with a 2nd-order CIC decimator, one 1.8 V supply (core devices, no level shifters), OSR 128, 4 kHz band"
   language:     "Analog"
   clock_hz:     0
 
   # The ttsky analog template (ttsky26d) lists only 1x2 and 2x2 as valid. 3x2 is NOT valid there; 2x2 is the largest option (see docs/TT_PORT_NOTES.md).
   tiles: "2x2"
   analog_pins: 6
-  uses_vapwr: true
+  uses_vapwr: false
 
   top_module:  "tt_um_alexandercoabad_dsm_adc"
 
@@ -50,10 +50,10 @@ pinout:
 
   # Analog pins
   ua[0]: "vin: analog input, centred on vcm"
-  ua[1]: "vrp: positive reference"
-  ua[2]: "vrn: negative reference"
-  ua[3]: "vcm: on-chip common-mode (replica output), measure only"
-  ua[4]: "clk3v3: 1.024 MHz modulator clock, 3.3 V swing"
+  ua[1]: "vrp: positive reference, vcm + 0.4 V"
+  ua[2]: "vrn: negative reference, vcm - 0.4 V"
+  ua[3]: "vcm: on-chip common-mode (replica output, about 0.68 V), measure only"
+  ua[4]: "clk: 1.024 MHz modulator clock, 1.8 V swing"
   ua[5]: "probe: integrator output (out)"
 
 # Do not change!

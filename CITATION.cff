@@ -4,7 +4,6 @@ title: "Delta-sigma ADC with CIC decimator on Sky130, built with open tools"
 authors:
   - family-names: "Abad"
     given-names: "Alexander Co"
-repository-code: "https://github.com/alexandercoabad/DeltaSigma_ADC"
+repository-code: "https://github.com/alexandercoabad/DeltaSigma_ADC_1v8"
 license: Apache-2.0
-doi: 10.5281/zenodo.25430670
 keywords: [delta-sigma, ADC, Sky130, Tiny Tapeout, open-source]
