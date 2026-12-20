@@ -1,0 +1,15 @@
+* NGSPICE file created from tg_1v8.ext - technology: sky130A
+
+.subckt sky130_fd_pr__nfet_01v8_7CGANN B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=0.145 pd=1.58 as=0.145 ps=1.58 w=0.5 l=0.15
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_LFWBWB B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=0.435 pd=3.58 as=0.435 ps=3.58 w=1.5 l=0.15
+.ends
+
+.subckt tg_1v8 a b en enb vss vdd
+Xmn vss a b en sky130_fd_pr__nfet_01v8_7CGANN
+Xmp vdd a b enb sky130_fd_pr__pfet_01v8_LFWBWB
+.ends
+

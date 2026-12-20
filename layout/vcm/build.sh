@@ -4,7 +4,8 @@ set -e; cd "$(dirname "$0")"
 export PDK=sky130A; : ${PDK_ROOT:=$HOME/openeda/pdk/share/pdk}; export PDK_ROOT
 MAGIC="magic -dnull -noconsole -rcfile $PDK_ROOT/sky130A/libs.tech/magic/sky130A.magicrc"
 rm -rf build; mkdir build
-python3 -I gen_sch.py > /dev/null
+eval "$(python3 ../../design/params.py vcm_env)"     # device family and finger geometry from design/params.json
+python3 ../../design/params.py vcm_sch > vcm_replica_sch.spice
 cp gen.tcl drc_vcm.tcl ext_vcm.tcl gds_vcm.tcl build/
 (cd build && timeout 120 $MAGIC gen.tcl < /dev/null > gen.log 2>&1)
 python3 -I gen_vcm.py > build/gen_vcm.log

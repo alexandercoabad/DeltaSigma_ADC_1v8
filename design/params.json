@@ -11,6 +11,14 @@
     "header_p": {"w_finger_um": 5.0, "fingers": 12},
     "footer_n": {"w_finger_um": 5.0, "fingers": 4}
   },
+  "vcm_replica": {
+    "_note": "1/4 of the OTA (ratio 4, same L): self-biased inverter whose output is the common-mode level of the modulator",
+    "ratio": 4,
+    "core_n": {"w_finger_um": 2.5, "fingers": 2},
+    "core_p": {"w_finger_um": 2.5, "fingers": 2},
+    "header_p": {"w_finger_um": 3.75, "fingers": 4},
+    "footer_n": {"w_finger_um": 2.5, "fingers": 2}
+  },
   "switch": {"wn_um": 0.5, "wp_um": 1.5, "L_um": 0.15},
   "caps": {"cs_F": 2e-12, "ci_F": 4e-12},
   "dac_ref_V": 0.4,

@@ -26,7 +26,7 @@ for t, f in DEV.items():
     xs = sorted((r[0] + r[2]) // 2 for r in L[dc]); ys = (min(r[1] for r in L[dc]), max(r[3] for r in L[dc]))
     ring = [k for k in L if 'subdiffcont' in k][0]; rr = mp.bbox({ring: L[ring]})
     m1 = [r for r in L['metal1'] if r[0] <= xs[0] and r[2] >= xs[0]]      # M1 of the first strip -> its y extent
-    info[t] = dict(f=f, bb=bb, xs=xs, ys=ys, ring=rr, m1y=(min(r[1] for r in m1), max(r[3] for r in m1)), L=L)
+    info[t] = dict(nf=len(xs) - 1, f=f, bb=bb, xs=xs, ys=ys, ring=rr, m1y=(min(r[1] for r in m1), max(r[3] for r in m1)), L=L)
 # vertical placement (centres), bottom to top: hn, mn, mp, hp
 cy = {}; y = 0
 for t in ('hn', 'mn', 'mp', 'hp'):
@@ -70,8 +70,8 @@ def pads(t):
     for r in L['polycont']: ys.append((r[1] + r[3]) // 2)
     return min(ys), max(ys)
 mp_lo, mp_hi = pads('mp'); mn_lo, mn_hi = pads('mn')
-gx = 0      # nf = 5 and nf = 1 both have a gate contact at x = 0
-rect('metal1', gx-30, cy['mn'] + mn_hi, gx+30, cy['mp'] + mp_lo)      # from the top gate pad of mn up to the bottom gate pad of mp
+gx = 0      # the gate pads of nf = 1, 2, 5 are symmetric about x = 0
+rect('metal1', gx-44, cy['mn'] + mn_hi, gx+44, cy['mp'] + mp_lo)   # +-44 = outer edges of the two gate-pad metals (a narrower strap leaves a 0.015 um notch, met1.2)
 LAB.append(('metal1', gx, (cy['mn'] + mn_hi + cy['mp'] + mp_lo) // 2, 'vcm', False))   # input pin on the M1 strap between the two gates (metal of this cell, so the label attaches)
 # diode connection, physical (before: only the two labels 'vcm' joined gate and drain, which LVS merges by name): via1 on the gate strap, M2 to an out strap
 ymid = (cy['mn'] + mn_hi + cy['mp'] + mp_lo) // 2
@@ -90,7 +90,7 @@ for t, hi, nm in (('hn', hn_hi, 'en'), ('hp', hp_hi, 'enb')):    # pin metal in 
 # rails and ring ties
 XL = min(info[t]['bb'][0] for t in info) - 1200; XR = max(info[t]['bb'][2] for t in info) + 1200
 def ring_tie(t):
-    rr = info[t]['ring']; cx = rr[0] + 40; yc = cy[t] + (rr[1] + 20 if t == 'mn' else rr[3] - 20)      # mn (one finger): its D strip is at the top-left, so its tie goes bottom-left
+    rr = info[t]['ring']; cx = rr[0] + 26; yc = cy[t] + (rr[1] + 20 if info[t]['nf'] == 1 else rr[3] - 20)      # mn (one finger): its D strip is at the top-left, so its tie goes bottom-left
     stack_m1_m2(cx, yc); return cx, yc
 ties = {t: ring_tie(t) for t in info}
 # P devices: wire ring tie to the S bar (top) of the same device; S bar extended left to the tie

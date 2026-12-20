@@ -1,5 +1,5 @@
 """DC check of the extracted vcm replica against the extracted (full-size) OTA core with its output tied to its input and the same header/footer enables:
-both are self-biased inverters, so the replica's vcm should sit at the OTA's trip point.  TT / SS / FF device corners, 27 C, 3.3 V.  Usage: python3 bias_check.py (needs PDK_ROOT, ngspice)"""
+both are self-biased inverters, so the replica's vcm should sit at the OTA's trip point.  TT / SS / FF device corners, 27 C, 1.8 V (01v8 devices).  Usage: python3 bias_check.py (needs PDK_ROOT, ngspice)"""
 import os, re, subprocess, tempfile
 PDK = os.environ.get('PDK_ROOT', os.path.expanduser('~/openeda/pdk/share/pdk')) + '/sky130A/libs.tech/ngspice/sky130.lib.spice'
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -7,7 +7,7 @@ def ports(f, name): return re.search(rf'^\.subckt {name} (.*)$', open(f).read(),
 def op(corner, f, name, nodemap):
     pl = ports(f, name)
     x = ' '.join(nodemap[p] for p in pl)
-    nl = f".lib {PDK} {corner}\n.include {f}\nVdd vdda 0 3.3\nVen en 0 3.3\nVenb enb 0 0\nXu {x} {name}\n.nodeset v(o)=1.6\n.options reltol=1e-4\n.control\nop\nprint v(o)\n.endc\n.end\n"
+    nl = f".lib {PDK} {corner}\n.include {f}\nVdd vdda 0 1.8\nVen en 0 1.8\nVenb enb 0 0\nXu {x} {name}\n.nodeset v(o)=0.7\n.options reltol=1e-4\n.control\nop\nprint v(o)\n.endc\n.end\n"
     d = tempfile.mkdtemp(); open(d + '/t.cir', 'w').write(nl)
     out = subprocess.run(['ngspice', '-b', d + '/t.cir'], capture_output=True, text=True).stdout
     return float(re.search(r'^v\(o\)\s*=\s*([-0-9.eE+]+)', out, re.M).group(1))

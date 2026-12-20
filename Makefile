@@ -90,6 +90,14 @@ ota-noise: pdk                               ## small-signal .noise of the integ
 check-ota:                              ## 1.8 V OTA core (sizes from design/params.json): build, Magic + KLayout DRC, LVS with negative tests, prints OTA CHECK: PASS/FAIL (about 10 s)
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/ota/check.sh
 
+check-tg:                               ## 1.8 V transmission gate (0.5/0.15 nfet, 1.5/0.15 pfet): build, DRC (Magic + KLayout), LVS, 4 fault injections, prints TG CHECK: PASS/FAIL (about 30 s)
+	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/tg_mf/check.sh
+
+check-vcm:                              ## 1.8 V vcm replica (1/4 OTA): build, DRC, LVS with 4 negative tests, DC self-bias vs the extracted OTA, prints VCM CHECK: PASS/FAIL (about 20 s)
+	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/vcm/check.sh
+
+check-cells: check-ota check-tg check-vcm  ## all ported 1.8 V layout cells
+
 gate-1v8: pdk                           ## 1.8 V schematic gate: params agree with the simulator, TT SNDR at bins 7 and 9 at least 50 dB (about 3 minutes)
 	bash tools/gate_1v8.sh
 
