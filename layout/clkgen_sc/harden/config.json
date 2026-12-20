@@ -1,0 +1,15 @@
+{
+  "DESIGN_NAME": "clkgen_sc",
+  "VERILOG_FILES": ["dir::clkgen_sc.v"],
+  "CLOCK_PORT": null,
+  "RUN_CTS": 0,
+  "DIE_AREA": "0 0 50 40",
+  "FP_SIZING": "absolute",
+  "PL_TARGET_DENSITY_PCT": 60,
+  "VDD_PIN": "VPWR",
+  "GND_PIN": "VGND",
+  "RT_MAX_LAYER": "met4",
+  "MAGIC_WRITE_LEF_PINONLY": 1,
+  "RUN_KLAYOUT_XOR": 0,
+  "RUN_KLAYOUT_DRC": 0
+}
