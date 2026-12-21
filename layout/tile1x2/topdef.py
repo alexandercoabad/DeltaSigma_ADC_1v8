@@ -14,26 +14,26 @@ BLOCKS = {
     'comp18':       ('comp18.gds', 'comp_sch.spice'),
     'vcm_replica':  ('vcm_replica.gds', 'vcm_replica_sch.spice'),
     'tg_1v8':       ('tg_1v8.gds', 'tg_1v8_sch.spice'),
-    'tt_um_cic2_decimator': ('tt_um_cic2_decimator.gds', None),       # decimator + standard-cell clock generator, hardened (layout/dec_clk)
+    'tt_um_cic2_decimator': ('tt_um_cic2_decimator_crop.gds', None),       # decimator + standard-cell clock generator, hardened (layout/dec_clk)
 }
 TOPLEVEL_LABELS = {'tt_um_cic2_decimator'}              # only the labels of the macro's own top cell are pins (the std cells inside carry hundreds of A/B/VPWR labels)
 
 # instance -> (cell, lower-left x, lower-left y) of the block bounding box, um.  The origin used for placement is derived (multiple of GRID).
 LL = {
-    'xdec': ('tt_um_cic2_decimator', 0.0, 109.5),        # the hardened macro is 161.0 x 111.52 um: it fills the die width and sits under the digital pins
-    'xcmp': ('comp18', 8.0, 3.0),
-    'xvcm': ('vcm_replica', 88.0, 3.0),
-    'xota': ('ota_core', 112.0, 3.0),
-    'xcap': ('cap_array', 8.0, 48.0),
-    'xsin': ('tg_1v8', 96.0, 60.0),
-    'xst1': ('tg_1v8', 110.0, 60.0),
-    'xst2': ('tg_1v8', 124.0, 60.0),
-    'xsb2': ('tg_1v8', 96.0, 74.0),
-    'xdp':  ('tg_1v8', 110.0, 74.0),
-    'xdn':  ('tg_1v8', 124.0, 74.0),
+    'xdec': ('tt_um_cic2_decimator', 0.0, 133.5),        # the cropped hardened macro is 161.0 x 87.04 um: it fills the die width and sits under the digital pins
+    'xcmp': ('comp18', 8.0, 4.0),
+    'xvcm': ('vcm_replica', 92.0, 4.0),
+    'xota': ('ota_core', 118.0, 4.0),
+    'xcap': ('cap_array', 8.0, 60.0),
+    'xsin': ('tg_1v8', 98.0, 72.0),
+    'xst1': ('tg_1v8', 112.0, 72.0),
+    'xst2': ('tg_1v8', 126.0, 72.0),
+    'xsb2': ('tg_1v8', 98.0, 88.0),
+    'xdp':  ('tg_1v8', 112.0, 88.0),
+    'xdn':  ('tg_1v8', 126.0, 88.0),
 }
-STRIPES = {'VGND': (158.4, 160.0), 'VDPWR': (155.6, 157.2)}      # x ranges, um; they run only over the analog area (the macro fills the width above y = 109.5); power pins need >= 1.2 um met4
-STRIPE_Y = (4.0, 105.0)
+STRIPES = {'VGND': (158.4, 160.0), 'VDPWR': (155.6, 157.2)}      # x ranges, um; they run only over the analog area (the macro fills the width above y = 133.5); power pins need >= 1.2 um met4
+STRIPE_Y = (4.0, 128.0)
 
 
 def block_bbox(cell):
