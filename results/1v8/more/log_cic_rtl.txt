@@ -1,0 +1,2 @@
+RTL words: 128  model words: 128  bit-exact: True   10-bit code bit-exact: True
+{"R": 128, "words": 128, "rtl_bit_exact": true, "code_bit_exact": true, "decimated_sndr_dB_hann": 42.9, "note": "SNDR over the full 0-4 kHz output band of 120 decimated samples; includes CIC aliasing and droop. Pre-layout, ideal modulator."}

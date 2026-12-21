@@ -1,0 +1,2 @@
+{"corner": "tt", "temp": 27.0, "vdd": 1.8, "N": 4096, "M": 9, "osr": 128, "fclk": 2000000.0, "fin": 4394.53125, "vref": 0.4, "vin_amp": 0.2, "ideal_clk": 0.0, "real_clk": 1.0, "real_comp": 1.0, "reltol": 0.0001, "SNDR_dB": 62.25994375001661, "ENOB": 10.049824543192129, "amp_dBFS": -6.056686930481997, "SFDR_dB": 65.82254952088138, "vcm": 0.684293574, "out_min": 0.376050765, "out_max": 0.977695956}
+fclkreal_2000_M9                         M=9   fclk 2.00 MHz  SNDR 62.26 dB  SFDR 65.82 dB  vcm 0.684 V
