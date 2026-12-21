@@ -66,7 +66,10 @@ Extracted 1x2 tile, 4096 samples, 0.2 V sine, clock generator as schematic, idea
 | case | SNDR |
 |---|---|
 | tt 27 C 1.8 V, bin 7 | 55.50 dB |
-| tt 27 C 1.8 V, bin 9 | 41.64 dB (unexplained, see 5) |
+| tt 27 C 1.8 V, bins 5 / 8 / 10 | 55.31 / 49.70 / 58.97 dB |
+| tt 27 C 1.8 V, bin 9 | 41.64 dB (reproduced exactly on a second run; unexplained, see 5) |
+| sf 27 C 1.8 V, bin 9 | 57.85 dB |
+| ff, bin 9 | no result (run limit) |
 | ss 125 C 1.62 V, bin 9 | 60.05 dB |
 | fs 27 C 1.8 V, bin 9 | 60.09 dB |
 
@@ -75,7 +78,7 @@ Extraction: summing node g couples 194 fF to out (4.8 % of Ci) and t to b 96 fF 
 For comparison, the 3.3 V half-size tile, extracted layout, single runs: tt bin 7 56.06 dB, ss 51.15 dB, ff 57.99 dB. The 3.3 V numbers also spread by several dB; sf 50.1, fs 51.7, tt 110 C 47.8 dB.
 
 ## 5. Known problems and open questions
-* **tt bin 9 at 41.64 dB.** 14 to 18 dB below the other extracted runs. The saved spectrum shows extra noise across the whole band, not a spur, which looks like a burst of error in the run (clipping, comparator glitch or solver event). Not resolved. Rerun with bit stream and solver record is set up (`pex-1x2`, default cases tt 9/8/10/5 and ff, sf at bin 9). Until resolved, the honest statement is a range, not a single figure.
+* **tt bin 9 at 41.64 dB.** 14 to 18 dB below the other extracted runs, and it reproduced exactly on a second run with the default solver (no Gear fallback), so it is not a random bad run. The bit stream shows no burst of errors: the extra in-band noise is spread over the whole run. Mechanism not identified; hypothesis is deterministic chaos of the first-order loop for this tone, not a layout fault, but that is unproven. Report a range over tones (tt: 41.6 to 59.0 dB over bins 5 to 10).
 * **Corners.** Some SS/SF/FS/-40 C points fall below the minimum of the ideal first-order loop at the schematic level; cause not found.
 * **Clock generator in the loop.** The real hardened clock generator's phase timing (dead time between phases, overlap) is not in the hardening reports, so the SNDR with it is not measured. The `std-clk-1v8` run (schematic standard-cell clock generator) hit the 5 h limit in all 8 cases with no result.
 * **Level -40 dBFS.** 31 dB on this tile against 8.2 dB on the 3.3 V tile; not investigated.
