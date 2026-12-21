@@ -30,5 +30,7 @@ Netlist content: 81 transistors and MIM capacitors (OTA 16, vcm replica 8, 6 TGs
 * Sources vin, vrp, vrn are ideal at the pin nets, `vcm` references come from the extracted replica.
 * No mismatch, noise or supply-bounce modelling beyond the corner.
 
+Results of the first four cases: `RESULTS.md`.
+
 ## How to run the SNDR
 Actions > `pex-1x2` > Run workflow; default cases `tt_7 tt_9 ss_9 ff_9 sf_9 fs_9` (`<corner>_<bin>` as in `extra-tests`). Results `layout/tile1x2/pex/sim/pex_<corner>_M<bin>.json` come back as the artifact `pex-<case>`. To compare, the schematic references are `results/1v8/extra/` (`corner_*`, `real_*`, `std_*`).

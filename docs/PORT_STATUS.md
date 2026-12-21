@@ -17,3 +17,8 @@ The layout generators were written for the 3.3 V thick-oxide devices and are por
 
 Order of work (remaining): Tiny Tapeout precheck and a CI job for the 1.8 V tile, then extracted closed-loop SNDR, corners, pin R/C and supply drop on the 1.8 V tile (none exist yet). The comparator and clock generator are not compacted.
 The 3.3 V workflows (`layout-signoff`, `tile` in `ci.yml`) are switched off in this repo because they still build the 3.3 V cells.
+
+## Update 21 Dec 2026: 1x2 tile, extracted SNDR
+* Precheck of the 1x2 tile: 19 of 19. Fixes: VAPWR removed from `src/project.v`; VDPWR/VGND met4 ports extended to y = 4 to 221.76 um.
+* `pex-1x2` workflow, four cases (capacitance-only extraction of the tile, schematic clock generator, ideal sources, single runs, 4096 samples): tt bin 7 55.50 dB, tt bin 9 41.64 dB, ss 125 C 1.62 V bin 9 60.05 dB, fs bin 9 60.09 dB. The 41.64 dB case is 14 to 18 dB below the others and is unexplained (bad single run or real, not decided). Files and caveats: `layout/tile1x2/pex/RESULTS.md`. Not run: ff, sf, -40 C, 110 C, more tones at tt, the hardened clock generator in the loop.
+* Still stale: the paper (2x2 tile, custom clock generator), `retest.yml` (unrun).

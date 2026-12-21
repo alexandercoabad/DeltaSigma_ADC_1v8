@@ -8,7 +8,7 @@ Apply 1.8 V to VDPWR (1x2 analog tile, 161 x 225.76 um; the template has no VAPW
 
 ## Status
 
-This is a work in progress: the 1x2 tile (cropped hardened decimator and clock generator macro in `layout/dec_clk`) passes DRC and LVS in local runs (`layout/tile1x2/check_tile.sh`); the Tiny Tapeout precheck of this 1x2 tile passes 19 of 19 (gds run #87; the power rails run up to y = 221.76 um because the pin check wants them within 10 um of the top edge), but extracted-netlist simulation and corners are not done for it, and neither is the modulator SNDR with the standard-cell clock generator in the loop. The 3.3 V tile of the sister repository is the checked baseline. See docs/PORT_STATUS.md.
+This is a work in progress. The 1x2 tile (cropped hardened decimator and clock generator macro in `layout/dec_clk`) passes DRC and LVS in local runs (`layout/tile1x2/check_tile.sh`) and the Tiny Tapeout precheck, 19 of 19 (the power rails run up to y = 221.76 um because the pin check wants them within 10 um of the top edge). Extracted-netlist simulation (capacitance only, clock generator as schematic, single runs): tt bin 7 55.5 dB, tt bin 9 41.6 dB (unexplained), ss 125 C 1.62 V 60.0 dB, fs 60.1 dB; see `layout/tile1x2/pex/RESULTS.md`. The SNDR with the hardened clock generator in the loop is not measured. The 3.3 V tile of the sister repository is the checked baseline. See docs/PORT_STATUS.md.
 
 ## External hardware
 
