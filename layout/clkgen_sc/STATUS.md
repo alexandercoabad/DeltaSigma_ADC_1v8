@@ -13,7 +13,7 @@ The ring (cross-coupled NOR core, early and late chains) is folded over both row
 | negative tests | phase short, cut chain, wrong driver size, one via removed from the layout: all detected |
 
 Ports (met3, label at x = -2.2 um on the left edge): clk p1a p1ab p1 p1b p2 p2b cc vdda gnd.
-Not done: no wire resistance in the extraction (capacitance only, no coupling); the tile integration (`layout/tile1v8/topdef.py`: block path, pin positions, std-cell power labels).
+Tile integration: done (`layout/tile1v8/topdef.py` uses `clkgen_sc`; tile check PASS, 6115 devices, 8 of 8 negatives). Not done: no wire resistance in the extraction (capacitance only, no coupling); the clock lines were not extracted in the tile, so the longer routes to the switches are not in the timing table; no loop SNDR with this clock generator.
 
 **Post-layout edge timing** (`lay/tb_pex.py`, extracted capacitance to substrate, 3 clock cycles, same bench as `tb_sc.py`): `lay/sim/pex_timing_table.txt`. Wiring lengthens the delays by about 30 %, all dead times stay positive (smallest 2.6 ns at ff).
 The old hardening files (`harden/`) are not needed any more for this macro.

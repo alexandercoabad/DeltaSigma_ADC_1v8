@@ -116,5 +116,5 @@ clean:
 tile1v8-route:                          ## route the 1.8 V tile (about 8 min), then repair slits; writes layout/tile1v8/tile.gds
 	bash layout/tile1v8/sync_blocks.sh && cd layout/tile1v8 && klayout -b -r top_route.py && GDS=$$PWD/tile.gds python3 fix_slits_tile.py && klayout -b -r gen_tile_sch.py && python3 make_neg_tile.py
 
-tile1v8-check:                          ## 1.8 V tile signoff: no met5, KLayout official deck, Magic DRC, flat LVS, 6 fault-injection negatives; prints TILE CHECK: PASS/FAIL (about 6 minutes)
+tile1v8-check:                          ## 1.8 V tile signoff: no met5, KLayout official deck, Magic DRC, flat LVS, 8 fault-injection negatives; prints TILE CHECK: PASS/FAIL (about 6 minutes)
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk sh -c 'cd layout/tile1v8 && bash check_tile.sh'

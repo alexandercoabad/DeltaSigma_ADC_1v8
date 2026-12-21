@@ -8,7 +8,7 @@ Apply 1.8 V to VDPWR (VAPWR is present on the template but not used, leave it op
 
 ## Status
 
-This is a work in progress: the tile passes DRC and LVS in local runs (`make tile1v8-check`) and the Tiny Tapeout precheck (19 of 19, gds run #65), but extracted-netlist simulation and corners are not done for it. The 3.3 V tile of the sister repository is the checked baseline. See docs/PORT_STATUS.md.
+This is a work in progress: the tile passes DRC and LVS in local runs (`make tile1v8-check`) and the Tiny Tapeout precheck (19 of 19, gds run #65, on the previous tile with the custom clock generator; the tile with the standard-cell clock generator `layout/clkgen_sc` has not been through the precheck yet), but extracted-netlist simulation and corners are not done for it. The 3.3 V tile of the sister repository is the checked baseline. See docs/PORT_STATUS.md.
 
 ## External hardware
 
