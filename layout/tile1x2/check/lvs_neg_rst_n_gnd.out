@@ -8,8 +8,8 @@ Flattening unmatched subcell tg_1v8 in circuit tt_um_alexandercoabad_dsm_adc (1)
 Cell tt_um_alexandercoabad_dsm_adc disconnected node: ena
 
 Cell tt_um_alexandercoabad_dsm_adc disconnected node: rst_n
-Class tt_um_alexandercoabad_dsm_adc:  Merged 6606 devices.
-Class tt_um_alexandercoabad_dsm_adc:  Merged 6580 devices.
+Class tt_um_alexandercoabad_dsm_adc:  Merged 4870 devices.
+Class tt_um_alexandercoabad_dsm_adc:  Merged 4844 devices.
 
 Cell tt_um_alexandercoabad_dsm_adc disconnected node: ena
 
