@@ -11,17 +11,15 @@ BLOCKS = {
     'ota_core':     ('ota_core.gds', 'ota_core_sch.spice'),
     'cap_array':    ('cap_array.gds', 'cap_array_sch.spice'),
     'comp18':       ('comp18.gds', 'comp_sch.spice'),
-    'clkgen':       ('clkgen.gds', 'clkgen_sch.spice'),
     'vcm_replica':  ('vcm_replica.gds', 'vcm_replica_sch.spice'),
     'tg_1v8':       ('tg_1v8.gds', 'tg_1v8_sch.spice'),
-    'tt_um_cic2_decimator': ('tt_um_cic2_decimator.gds', None),
+    'tt_um_cic2_decimator': ('tt_um_cic2_decimator.gds', None),       # decimator + standard-cell clock generator, hardened (layout/dec_clk)
 }
 TOPLEVEL_LABELS = {'tt_um_cic2_decimator'}              # only the labels of the macro's own top cell are pins (the std cells inside carry hundreds of A/B/VPWR labels)
 
 # instance -> (cell, lower-left x, lower-left y) of the block bounding box, um.  The origin used for placement is derived (multiple of GRID).
 LL = {
-    'xdec': ('tt_um_cic2_decimator', 0.0, 100.45),
-    'xclk': ('clkgen', 8.0, 38.0),
+    'xdec': ('tt_um_cic2_decimator', 0.7, 100.45),
     'xcmp': ('comp18', 217.0, 108.0),
     'xvcm': ('vcm_replica', 196.0, 108.0),
     'xota': ('ota_core', 170.0, 105.0),
@@ -73,16 +71,16 @@ for n, (x0, x1) in STRIPES.items(): TOP_PINS[n] = [(x0, STRIPE_Y[0], x1, STRIPE_
 
 N = {}
 tgs = ('xsin', 'xst1', 'xst2', 'xsb2', 'xdp', 'xdn')
-N['vdd'] = [('xclk', 'vdda'), ('xcmp', 'vdda'), ('xota', 'vdda'), ('xota', 'en'), ('xvcm', 'vdda'), ('xvcm', 'en')] + [(t, 'vdd') for t in tgs] + [('xdec', 'VPWR'), ('TOP', 'VDPWR')]
-N['gnd'] = [('xclk', 'gnd'), ('xcmp', 'gnd'), ('xota', 'gnd'), ('xota', 'enb'), ('xvcm', 'gnd'), ('xvcm', 'enb')] + [(t, 'vss') for t in tgs] + [('xdec', 'VGND'), ('TOP', 'VGND')] + [('TOP', p) for p in TIED]
-N['clk'] = [('xclk', 'clk'), ('xdec', 'clk'), ('TOP', 'ua[4]')]
-N['p1a'] = [('xclk', 'p1a'), ('xst1', 'en')]
-N['p1ab'] = [('xclk', 'p1ab'), ('xst1', 'enb')]
-N['p1'] = [('xclk', 'p1'), ('xsin', 'en')]
-N['p1b'] = [('xclk', 'p1b'), ('xsin', 'enb')]
-N['p2'] = [('xclk', 'p2'), ('xst2', 'en'), ('xsb2', 'en')]
-N['p2b'] = [('xclk', 'p2b'), ('xst2', 'enb'), ('xsb2', 'enb')]
-N['cc'] = [('xclk', 'cc'), ('xcmp', 'clk')]
+N['vdd'] = [('xcmp', 'vdda'), ('xota', 'vdda'), ('xota', 'en'), ('xvcm', 'vdda'), ('xvcm', 'en')] + [(t, 'vdd') for t in tgs] + [('xdec', 'VPWR'), ('TOP', 'VDPWR')]
+N['gnd'] = [('xcmp', 'gnd'), ('xota', 'gnd'), ('xota', 'enb'), ('xvcm', 'gnd'), ('xvcm', 'enb')] + [(t, 'vss') for t in tgs] + [('xdec', 'VGND'), ('TOP', 'VGND')] + [('TOP', p) for p in TIED]
+N['clk'] = [('xdec', 'clk'), ('xdec', 'ui_in[1]'), ('TOP', 'ua[4]')]     # ui_in[1] is the clock pin of the clock generator inside the hardened macro (same net as clk; see layout/dec_clk)
+N['p1a'] = [('xdec', 'uio_out[2]'), ('xst1', 'en')]
+N['p1ab'] = [('xdec', 'uio_out[3]'), ('xst1', 'enb')]
+N['p1'] = [('xdec', 'uio_out[4]'), ('xsin', 'en')]
+N['p1b'] = [('xdec', 'uio_out[5]'), ('xsin', 'enb')]
+N['p2'] = [('xdec', 'uio_out[6]'), ('xst2', 'en'), ('xsb2', 'en')]
+N['p2b'] = [('xdec', 'uio_out[7]'), ('xst2', 'enb'), ('xsb2', 'enb')]
+N['cc'] = [('xdec', 'uio_oe[7]'), ('xcmp', 'clk')]
 N['q'] = [('xcmp', 'q'), ('xdp', 'en'), ('xdn', 'enb'), ('xdec', 'ui_in[0]')]
 N['qb'] = [('xcmp', 'qb'), ('xdp', 'enb'), ('xdn', 'en')]
 N['vcm'] = [('xvcm', 'vcm'), ('xst1', 'a'), ('xcmp', 'inn'), ('TOP', 'ua[3]')]

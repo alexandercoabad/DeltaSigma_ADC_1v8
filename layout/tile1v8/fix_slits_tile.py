@@ -45,4 +45,23 @@ for name, (a, b) in {'met3': (70, 20), 'met4': (71, 20)}.items():
         if not (foreign & pya.Region(poly).sized(299)).is_empty(): ns += 1; continue
         top.shapes(li).insert(poly); nn += 1
     print('slit fill', name, n, 'notch close', nn, 'skipped', ns)
+    # width rule: a router pad that ends against a pin can overlap it by a sliver, leaving a neck narrower than 0.30 um.  For every violation try fill boxes whose sides lie 0-0.4 um outside the offending edges; take the smallest one that removes the violation without creating any width or spacing error in a window around it.
+    import itertools
+    R = pya.Region(top.begin_shapes_rec(li)).merged(); done = 0
+    for e in list(R.width_check(300, False, pya.Region.Euclidian).each()):
+        B = e.bbox(); win = pya.Box(B.left - 1500, B.bottom - 1500, B.right + 1500, B.top + 1500)
+        def bad(RR):
+            w = RR & pya.Region(win); return w.width_check(300, False, pya.Region.Euclidian).count() + w.space_check(300, False, pya.Region.Euclidian).count()
+        base = bad(R)
+        if base == 0: continue
+        best = None
+        K = (0, 100, 200, 300, 400)
+        for l, r, b, t in itertools.product(K, K, K, K):
+            c = pya.Box(((B.left - l) // 10) * 10, ((B.bottom - b) // 10) * 10, -((-(B.right + r)) // 10) * 10, -((-(B.top + t)) // 10) * 10)       # on the 10 nm grid
+            if c.area() <= 0: continue
+            RR = R + pya.Region(c)
+            if bad(RR.merged()) < base and (best is None or c.area() < best.area()): best = c
+        if best is not None:
+            top.shapes(li).insert(best); R = (R + pya.Region(best)).merged(); done += 1
+    print('width fill', name, 'fixed', done)
 ly.write(path)

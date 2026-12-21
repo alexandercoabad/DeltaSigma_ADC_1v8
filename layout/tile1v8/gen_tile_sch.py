@@ -1,10 +1,10 @@
 """Reference netlist of the tile (tile_sch.spice), composed from the block netlists and the router's own net table (topdef.NETS), not from the layout:
 standard cells + the decimator subckt come from SMACD's adc_top_sch.spice (decimator post-layout gate netlist, VPWR/VPB on VDPWR, VGND/VNB on VGND), the analog blocks from layout/blocks/*_sch.spice.
-usage: klayout -b -r gen_tile_sch.py   (topdef needs pya)   env DEC_SPICE = file with the standard cells and the decimator subckt (default ../blocks/dec_stdcells.spice)"""
+usage: klayout -b -r gen_tile_sch.py   (topdef needs pya)   env DEC_SPICE = file with the standard cells and the decimator subckt (default ../dec_clk/dec_clk_ref.spice)"""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import topdef as T
-dec = open(os.environ.get('DEC_SPICE', os.path.join(HERE, '..', 'blocks', 'dec_stdcells.spice'))).read()
+dec = open(os.environ.get('DEC_SPICE', os.path.join(HERE, '..', 'dec_clk', 'dec_clk_ref.spice'))).read()
 m = re.search(r'^\.subckt tt_um_cic2_decimator (.*)$', dec, re.M); dports = m.group(1).split(); assert dports[-2:] == ['vddl', 'gnd'], dports[-2:]
 label = {}                                                    # net -> pin label used as node name
 for net, pins in T.NETS.items():
