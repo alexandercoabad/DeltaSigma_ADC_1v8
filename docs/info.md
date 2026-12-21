@@ -4,11 +4,11 @@ A first-order, single-bit switched-capacitor delta-sigma modulator (one 1.8 V su
 
 ## How to test
 
-Apply 1.8 V to VDPWR (VAPWR is present on the template but not used, leave it open). Drive ua[4] with a 1.024 MHz clock of 1.8 V swing. ua[3] is the common-mode voltage made on the chip (a self-biased replica, about 0.68 V in simulation, 0.64 to 0.72 V over corners): measure it, do not drive it. Set ua[1] to vcm + 0.4 V and ua[2] to vcm - 0.4 V, and drive ua[0] with the input around vcm (0.2 V peak is -6 dBFS). Read the code on uo_out[7:0] and uio_out[1:0].
+Apply 1.8 V to VDPWR (1x2 analog tile, 161 x 225.76 um; the template has no VAPWR). Drive ua[4] with a 1.024 MHz clock of 1.8 V swing. ua[3] is the common-mode voltage made on the chip (a self-biased replica, about 0.68 V in simulation, 0.64 to 0.72 V over corners): measure it, do not drive it. Set ua[1] to vcm + 0.4 V and ua[2] to vcm - 0.4 V, and drive ua[0] with the input around vcm (0.2 V peak is -6 dBFS). Read the code on uo_out[7:0] and uio_out[1:0].
 
 ## Status
 
-This is a work in progress: the tile passes DRC and LVS in local runs (`make tile1v8-check`) and the Tiny Tapeout precheck (19 of 19, gds run #65, on the previous tile with the custom clock generator; the tile with the standard-cell clock generator `layout/clkgen_sc` has not been through the precheck yet), but extracted-netlist simulation and corners are not done for it. The 3.3 V tile of the sister repository is the checked baseline. See docs/PORT_STATUS.md.
+This is a work in progress: the 1x2 tile (cropped hardened decimator and clock generator macro in `layout/dec_clk`) passes DRC and LVS in local runs (`layout/tile1x2/check_tile.sh`); the Tiny Tapeout precheck of this 1x2 tile has not been run yet (the earlier 2x2 tile passed it, 19 of 19, gds run #65), and extracted-netlist simulation and corners are not done for it. The 3.3 V tile of the sister repository is the checked baseline. See docs/PORT_STATUS.md.
 
 ## External hardware
 
