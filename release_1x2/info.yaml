@@ -1,0 +1,60 @@
+# Tiny Tapeout project information
+project:
+  title:        "SD ADC: 1-bit delta-sigma modulator + CIC2 decimator"
+  author:       "Alexander Co Abad"
+  discord:      ""
+  description:  "First-order switched-capacitor delta-sigma modulator with a 2nd-order CIC decimator, one 1.8 V supply (core devices, no level shifters), OSR 128, 4 kHz band"
+  language:     "Analog"
+  clock_hz:     0
+
+  # 1x2 analog tile, 161 x 225.76 um (template tt_analog_1x2.def, VDPWR/VGND only).
+  tiles: "1x2"
+  analog_pins: 6
+  uses_vapwr: false
+
+  top_module:  "tt_um_alexandercoabad_dsm_adc"
+
+  source_files:
+    - "project.v"
+
+pinout:
+  # Inputs
+  ui[0]: ""
+  ui[1]: ""
+  ui[2]: ""
+  ui[3]: ""
+  ui[4]: ""
+  ui[5]: ""
+  ui[6]: ""
+  ui[7]: ""
+
+  # Outputs: decimated 10-bit code at 8 kS/s
+  uo[0]: "code[0]"
+  uo[1]: "code[1]"
+  uo[2]: "code[2]"
+  uo[3]: "code[3]"
+  uo[4]: "code[4]"
+  uo[5]: "code[5]"
+  uo[6]: "code[6]"
+  uo[7]: "code[7]"
+
+  # Bidirectional pins
+  uio[0]: "code[8] (output)"
+  uio[1]: "code[9] (output)"
+  uio[2]: "code_valid (output)"
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+  # Analog pins
+  ua[0]: "vin: analog input, centred on vcm"
+  ua[1]: "vrp: positive reference, vcm + 0.4 V"
+  ua[2]: "vrn: negative reference, vcm - 0.4 V"
+  ua[3]: "vcm: on-chip common-mode (replica output, about 0.68 V), measure only"
+  ua[4]: "clk: 1.024 MHz modulator clock, 1.8 V swing"
+  ua[5]: "probe: integrator output (out)"
+
+# Do not change!
+yaml_version: 6
