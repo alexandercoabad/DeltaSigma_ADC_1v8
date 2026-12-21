@@ -1,0 +1,36 @@
+Flattening unmatched subcell sky130_fd_sc_hd__inv_2 in circuit clkgen_sc (1)(1 instance)
+Flattening unmatched subcell sky130_fd_sc_hd__nor2_2 in circuit clkgen_sc (1)(2 instances)
+Flattening unmatched subcell sky130_fd_sc_hd__dlygate4sd3_1 in circuit clkgen_sc (1)(72 instances)
+Flattening unmatched subcell sky130_fd_sc_hd__inv_4 in circuit clkgen_sc (1)(4 instances)
+Flattening unmatched subcell sky130_fd_sc_hd__inv_16 in circuit clkgen_sc (1)(6 instances)
+Flattening unmatched subcell sky130_fd_sc_hd__nand2_2 in circuit clkgen_sc (1)(1 instance)
+Class clkgen_sc_flat:  Merged 218 devices.
+
+Subcircuit summary:
+Circuit 1: clkgen_sc_flat                  |Circuit 2: clkgen_sc                       
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (305)              |sky130_fd_pr__nfet_01v8 (305)              
+sky130_fd_pr__pfet_01v8_hvt (305)          |sky130_fd_pr__pfet_01v8_hvt (305)          
+Number of devices: 610                     |Number of devices: 610                     
+Number of nets: 308                        |Number of nets: 308                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: clkgen_sc_flat                  |Circuit 2: clkgen_sc                       
+-------------------------------------------|-------------------------------------------
+p2                                         |p2                                         
+p1                                         |p1                                         
+VPWR                                       |VPWR                                       
+p1a                                        |p1a                                        
+p1ab                                       |p1ab                                       
+p1b                                        |p1b                                        
+p2b                                        |p2b                                        
+cc                                         |cc                                         
+clk                                        |clk                                        
+VGND                                       |VGND                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes clkgen_sc_flat and clkgen_sc are equivalent.
+Circuits match uniquely.
