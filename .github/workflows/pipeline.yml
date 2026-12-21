@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
   push:
-    paths: ['design/**', 'layout/ota/**', 'layout/tile1v8/**', 'gds/**', 'common/**', 'dsm1/**', 'analog/**', 'tools/gate_1v8.sh', '.github/workflows/pipeline.yml']
+    paths: ['design/**', 'layout/ota/**', 'layout/tile1v8/**', 'layout/tile1x2/**', 'gds/**', 'common/**', 'dsm1/**', 'analog/**', 'tools/gate_1v8.sh', '.github/workflows/pipeline.yml']
 permissions:
   contents: write
 jobs:
@@ -53,7 +53,7 @@ jobs:
           path: ~/openeda
           key: openeda-${{ hashFiles('tools/setup_open_pdks.sh') }}
           fail-on-cache-miss: true
-      - run: sudo apt-get update && sudo apt-get install -y tcl-dev tk-dev libx11-dev libcairo2-dev libgl1-mesa-dev libglu1-mesa-dev m4 klayout netgen-lvs
+      - run: sudo apt-get update && sudo apt-get install -y tcl-dev tk-dev libx11-dev libcairo2-dev libgl1-mesa-dev libglu1-mesa-dev m4 klayout netgen-lvs ngspice python3-numpy
       - run: |
           export PATH=$HOME/openeda/magicinst/bin:$PATH PDK_ROOT=$HOME/openeda/pdk/share/pdk PDK=sky130A
           bash layout/${{ matrix.cell }}/check.sh | tee layout/${{ matrix.cell }}/check.txt
@@ -72,7 +72,7 @@ jobs:
             layout/${{ matrix.cell }}/*.out
             layout/${{ matrix.cell }}/*.lyrdb
             layout/${{ matrix.cell }}/check.txt
-  tile1v8:               # signoff of the committed 1.8 V tile GDS (DRC, KLayout deck, flat LVS, 8 negatives); it does not re-route
+  tile1v8:               # signoff of the committed 1.8 V 1x2 tile GDS (layout/tile1x2) (DRC, KLayout deck, flat LVS, 6 negatives); it does not re-route
     needs: eda
     runs-on: ubuntu-24.04
     steps:
@@ -85,18 +85,18 @@ jobs:
           fail-on-cache-miss: true
       - run: sudo apt-get update && sudo apt-get install -y tcl-dev tk-dev libx11-dev libcairo2-dev libgl1-mesa-dev libglu1-mesa-dev m4 klayout netgen-lvs python3-numpy
       - run: |
-          cmp gds/tt_um_alexandercoabad_dsm_adc.gds layout/tile1v8/tile.gds
+          cmp gds/tt_um_alexandercoabad_dsm_adc.gds layout/tile1x2/tile.gds
           export PATH=$HOME/openeda/magicinst/bin:$PATH PDK_ROOT=$HOME/openeda/pdk/share/pdk PDK=sky130A
-          bash layout/tile1v8/check_tile.sh | tee layout/tile1v8/check_ci.txt
+          cd layout/tile1x2 && bash check_tile.sh | tee check_ci.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: tile1v8
           path: |
-            layout/tile1v8/check/*.out
-            layout/tile1v8/check/*.log
-            layout/tile1v8/check/*.lyrdb
-            layout/tile1v8/check_ci.txt
+            layout/tile1x2/check/*.out
+            layout/tile1x2/check/*.log
+            layout/tile1x2/check/*.lyrdb
+            layout/tile1x2/check_ci.txt
   commit:
     if: github.event_name == 'workflow_dispatch' && inputs.commit_results
     needs: [sim, cell]
