@@ -5,8 +5,8 @@ on:
   workflow_dispatch:
     inputs:
       cases:
-        description: 'cases (JSON list of <corner>_<bin>; corner tt ss ff sf fs t110 tm40, bin 7 or 9)'
-        default: '["tt_7","tt_9","ss_9","ff_9","sf_9","fs_9"]'
+        description: 'cases (JSON list of <corner>_<bin>; corner tt ss ff sf fs t110 tm40, any coherent bin, e.g. 5 to 13)'
+        default: '["tt_9","tt_8","tt_10","tt_5","ff_9","sf_9"]'
 jobs:
   eda:
     runs-on: ubuntu-24.04
