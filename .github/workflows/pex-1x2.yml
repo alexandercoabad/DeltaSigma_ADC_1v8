@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       cases:
-        description: 'cases (JSON list of <corner>_<bin>; corner tt ss ff sf fs t110 tm40, any coherent bin, e.g. 5 to 13; optional _a<amplitude V> and _v<vref V>, e.g. tt_9_a0.199, tt_9_v0.401)'
+        description: 'cases (JSON list of <corner>_<bin>; corner tt ss ff sf fs t110 tm40, any coherent bin, e.g. 5 to 13; optional _a<amplitude V>, _v<vref V>, _n (no extracted parasitic capacitors), e.g. tt_9_a0.199, tt_9_v0.401, tt_9_n)'
         default: '["tt_9","tt_8","tt_10","tt_5","ff_9","sf_9"]'
 jobs:
   eda:
