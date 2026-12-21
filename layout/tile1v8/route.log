@@ -1,46 +1,46 @@
-reserved pins: 72
-net p1a    2 pins  8.7s
-net p1ab   2 pins  8.5s
-net p1     2 pins  9.8s
-net p1b    2 pins  10.0s
-net p2     3 pins  11.6s
-net p2b    3 pins  9.6s
-net qb     3 pins  2.6s
-net q      4 pins  6.4s
-net cc     2 pins  1.4s
-net vin    2 pins  7.1s
-net vrp    2 pins  10.3s
-net vrn    2 pins  11.7s
-net ena    2 pins  0.6s
-net rst_n  2 pins  0.5s
-net code0  2 pins  0.7s
-net code1  2 pins  0.6s
-net code2  2 pins  0.6s
-net code3  2 pins  0.6s
-net code4  2 pins  0.8s
-net code5  2 pins  0.6s
-net code6  2 pins  0.7s
-net code7  2 pins  0.7s
-net code8  2 pins  1.0s
-net oe0    2 pins  0.6s
-net code9  2 pins  0.8s
-net oe1    2 pins  0.6s
-net clk    3 pins  3.4s
-net t      3 pins  1.2s
-net g      3 pins  1.7s
-net b      3 pins  1.2s
-net dac    3 pins  1.3s
-net vcm    4 pins  5.1s
-net out    4 pins  5.4s
-net vdd   14 pins  65.3s
-net gnd   26 pins  53.4s
+reserved pins: 71
+net p1a    2 pins  3.1s
+net p1ab   2 pins  1.3s
+net p1     2 pins  1.3s
+net p1b    2 pins  1.0s
+net p2     3 pins  3.0s
+net p2b    3 pins  2.2s
+net qb     3 pins  1.2s
+net q      4 pins  2.8s
+net cc     2 pins  2.2s
+net vin    2 pins  6.3s
+net vrp    2 pins  7.9s
+net vrn    2 pins  10.3s
+net ena    2 pins  0.4s
+net rst_n  2 pins  0.4s
+net code0  2 pins  0.5s
+net code1  2 pins  0.4s
+net code2  2 pins  0.4s
+net code3  2 pins  0.4s
+net code4  2 pins  0.5s
+net code5  2 pins  0.3s
+net code6  2 pins  0.4s
+net code7  2 pins  0.4s
+net code8  2 pins  0.6s
+net oe0    2 pins  0.3s
+net code9  2 pins  0.5s
+net oe1    2 pins  0.3s
+net clk    3 pins  1.2s
+net t      3 pins  1.0s
+net g      3 pins  1.0s
+net b      3 pins  0.7s
+net dac    3 pins  1.2s
+net vcm    4 pins  5.3s
+net out    4 pins  3.4s
+net vdd   14 pins  63.6s
+net gnd   26 pins  71.6s
 pad spacing fix met3 fixed 0 unfixable 0
 pad spacing fix met4 fixed 2 unfixable 0
-min-area met3 lengthened 11 stuck 0
+min-area met3 lengthened 9 stuck 0
 min-area met4 lengthened 0 stuck 0
-notch fill met1 15 skipped 0
+notch fill met1 13 skipped 0
 notch fill met2 0 skipped 0
-notch fill met3 10 skipped 0
+notch fill met3 2 skipped 0
 notch fill met4 2 skipped 0
 failures: {}
-wrote /home/claude/W/layout/tile1v8/tile.gds
+wrote /home/claude/u3/DeltaSigma_ADC_1v8-main/layout/tile1v8/tile.gds

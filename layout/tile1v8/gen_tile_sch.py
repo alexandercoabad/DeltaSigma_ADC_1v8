@@ -27,7 +27,7 @@ for inst, (cell, x, y) in T.FLOORPLAN.items():
         conn = [pin_net.get((inst, p), 'nc_%s_%s' % (inst, re.sub(r'[^A-Za-z0-9_]', '_', p))) for p in dports[:-2]]
         conn += [pin_net[(inst, 'VPWR')], pin_net[(inst, 'VGND')]]
         out.append(f'X{inst} ' + ' '.join(conn) + ' tt_um_cic2_decimator'); continue
-    txt = used[cell]; mm = list(re.finditer(r'^\.subckt\s+(\S+)\s+(.*)$', txt, re.M | re.I))[-1]; sub, ports = mm.group(1), mm.group(2).split()      # the block is the last subckt of its file (clkgen_sc_sch.spice has its std-cell subckts before it)
+    txt = used[cell]; mm = re.search(r'^\.subckt\s+(\S+)\s+(.*)$', txt, re.M); sub, ports = mm.group(1), mm.group(2).split()
     out.append(f'X{inst} ' + ' '.join(pin_net[(inst, p)] for p in ports) + f' {sub}')
 out.append('.ends'); out.append('')
 open(os.path.join(HERE, 'lvs', 'tile_sch.spice'), 'w').write('\n'.join(out))
