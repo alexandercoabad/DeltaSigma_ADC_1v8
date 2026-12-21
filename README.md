@@ -20,9 +20,9 @@ Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um
 > Sections below the line are the SMACD README of the earlier floorplans (modulator-only and adc_top versions): their layout numbers (modulator 320.4 x 129.2 um, `adc_top` 532.9 x 172.8 um, SNDR 60.2 dB, 1599 fF) describe those floorplans, not the tile.
 
 ## Layout
-Link to 3D viewer: https://gds-viewer.tinytapeout.com/?model=https://alexandercoabad.github.io/dsm_adc/tinytapeout.oas&pdk=sky130A
+https://gds-viewer.tinytapeout.com/?model=https://alexandercoabad.github.io/DeltaSigma_ADC_1v8/tinytapeout.oas&pdk=sky130A
 
-![Tile layout in the Tiny Tapeout 3D viewer](figures/tt_viewer_layout.png)
+![Tile layout in the Tiny Tapeout 3D viewer](figures/tt_viewer_layout_1v8.png)
 
 
 
