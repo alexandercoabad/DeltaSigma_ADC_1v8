@@ -1,0 +1,56 @@
+Flattening unmatched subcell tt_um_cic2_decimator in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
+Flattening unmatched subcell comp in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
+Flattening unmatched subcell vcm_replica in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
+Flattening unmatched subcell ota_core in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
+Flattening unmatched subcell cap_array in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
+Flattening unmatched subcell tg_1v8 in circuit tt_um_alexandercoabad_dsm_adc (1)(6 instances)
+
+Cell tt_um_alexandercoabad_dsm_adc disconnected node: ena
+Class tt_um_alexandercoabad_dsm_adc:  Merged 6606 devices.
+Class tt_um_alexandercoabad_dsm_adc:  Merged 6580 devices.
+
+Cell tt_um_alexandercoabad_dsm_adc disconnected node: ena
+
+Subcircuit summary:
+Circuit 1: tt_um_alexandercoabad_dsm_adc   |Circuit 2: tt_um_alexandercoabad_dsm_adc   
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (3070)             |sky130_fd_pr__nfet_01v8 (3070)             
+sky130_fd_pr__pfet_01v8 (24)               |sky130_fd_pr__pfet_01v8 (24)               
+sky130_fd_pr__pfet_01v8_hvt (3027)         |sky130_fd_pr__pfet_01v8_hvt (3027)         
+sky130_fd_pr__res_generic_po (14)          |sky130_fd_pr__res_generic_po (14)          
+sky130_fd_pr__cap_mim_m3_1 (2)             |sky130_fd_pr__cap_mim_m3_1 (2)             
+Number of devices: 6137                    |Number of devices: 6137                    
+Number of nets: 3080                       |Number of nets: 3080                       
+---------------------------------------------------------------------------------------
+Netlists match with 34 symmetries.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: tt_um_alexandercoabad_dsm_adc   |Circuit 2: tt_um_alexandercoabad_dsm_adc   
+-------------------------------------------|-------------------------------------------
+uio_oe[1]                                  |uio_oe[1]                                  
+uio_oe[0]                                  |uio_oe[0]                                  
+rst_n                                      |rst_n                                      
+ua[0]                                      |ua[0]                                      
+ua[1]                                      |ua[1]                                      
+ua[2]                                      |ua[2]                                      
+ua[3]                                      |ua[3]                                      
+VDPWR                                      |VDPWR                                      
+VGND                                       |VGND                                       
+ua[4]                                      |ua[4]                                      
+uio_out[1]                                 |uio_out[1]                                 
+uo_out[0]                                  |uo_out[0]                                  
+uo_out[1]                                  |uo_out[1]                                  
+uo_out[3]                                  |uo_out[3]                                  
+uo_out[2]                                  |uo_out[2]                                  
+uo_out[5]                                  |uo_out[5]                                  
+uo_out[7]                                  |uo_out[7]                                  
+uo_out[6]                                  |uo_out[6]                                  
+uio_out[0]                                 |uio_out[0]                                 
+uo_out[4]                                  |uo_out[4]                                  
+ua[5]                                      |ua[5]                                      
+ena                                        |ena                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes tt_um_alexandercoabad_dsm_adc and tt_um_alexandercoabad_dsm_adc are equivalent.
+Circuits match uniquely.
