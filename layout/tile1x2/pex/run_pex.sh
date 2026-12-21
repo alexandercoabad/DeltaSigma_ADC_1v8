@@ -18,7 +18,7 @@ for c in "$@"; do
   if [ $c = extract ]; then extract || exit 1; continue; fi
   [ -f $HERE/tile_pex.spice ] || extract || exit 1
   k=${c%_*}; m=${c#*_}; cr=(${CR[$k]}); f=$HERE/sim/pex_${k}_M$m.json; [ -f $f ] && continue
-  (cd $ROOT/dsm1/sim; python3 $HERE/run_sndr_pex.py ${cr[0]} ${cr[1]} ${cr[2]} 4096 $f M=$m vref=0.4 vin_amp=0.2) ||
-  (cd $ROOT/dsm1/sim; SOLVEROPT='method=gear' python3 $HERE/run_sndr_pex.py ${cr[0]} ${cr[1]} ${cr[2]} 4096 $f M=$m vref=0.4 vin_amp=0.2) || echo "FAILED $c"
+  (cd $ROOT/dsm1/sim; python3 $HERE/run_sndr_pex.py ${cr[0]} ${cr[1]} ${cr[2]} 4096 $f M=$m vref=0.4 vin_amp=0.2 && echo default > ${f%.json}_solver.txt) ||
+  (cd $ROOT/dsm1/sim; echo "gear (the default solver aborted)" > ${f%.json}_solver.txt; SOLVEROPT='method=gear' python3 $HERE/run_sndr_pex.py ${cr[0]} ${cr[1]} ${cr[2]} 4096 $f M=$m vref=0.4 vin_amp=0.2) || echo "FAILED $c"
   [ -f $f ] && python3 -c "import json;r=json.load(open('$f'));print('%s: SNDR %.1f dB  SFDR %.1f dB  vcm %.3f V'%('$c',r['SNDR_dB'],r['SFDR_dB'],r['vcm']))"
 done

@@ -7,6 +7,13 @@ REPO = os.environ['REPO']; H = os.path.dirname(os.path.abspath(__file__)); SC = 
 os.environ.setdefault('DEVSET', '1v8')
 sys.path[:0] = [REPO + '/dsm1/sim', REPO + '/analog', REPO + '/common', SC]
 import mylib, cells, clkgen_sc, dsm1
+import numpy as np, analyze                                    # save the 4096-bit stream next to the json (sim/pex_<corner>_M<bin>_bits.npy)
+_bf = analyze.bits_from
+def _bits(*a, **k):
+    b = _bf(*a, **k)
+    if len(sys.argv) > 5: np.save(sys.argv[5].replace('.json', '_bits.npy'), np.asarray(b))
+    return b
+analyze.bits_from = _bits
 PEX = os.environ.get('PEX', os.path.join(H, 'tile_pex.spice'))
 _lib = mylib.lib
 def lib2(c, rc=None):
