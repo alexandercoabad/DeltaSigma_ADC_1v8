@@ -47,14 +47,8 @@ Flattening unmatched subcell sky130_fd_sc_hd__clkbuf_4 in circuit tt_um_cic2_dec
 Flattening unmatched subcell sky130_fd_sc_hd__clkdlybuf4s25_1 in circuit tt_um_cic2_decimator (1)(17 instances)
 Flattening unmatched subcell sky130_fd_sc_hd__dlygate4sd3_1 in circuit tt_um_cic2_decimator (1)(51 instances)
 Flattening unmatched subcell sky130_fd_sc_hd__conb_1 in circuit tt_um_cic2_decimator (1)(13 instances)
-Flattening unmatched subcell sky130_fd_sc_hd__inv_2 in circuit clkgen_sc (1)(1 instance)
-Flattening unmatched subcell sky130_fd_sc_hd__nor2_2 in circuit clkgen_sc (1)(2 instances)
-Flattening unmatched subcell sky130_fd_sc_hd__dlygate4sd3_1 in circuit clkgen_sc (1)(72 instances)
-Flattening unmatched subcell sky130_fd_sc_hd__inv_4 in circuit clkgen_sc (1)(4 instances)
-Flattening unmatched subcell sky130_fd_sc_hd__inv_16 in circuit clkgen_sc (1)(6 instances)
-Flattening unmatched subcell sky130_fd_sc_hd__nand2_2 in circuit clkgen_sc (1)(1 instance)
 Flattening unmatched subcell tt_um_cic2_decimator in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
-Flattening unmatched subcell clkgen_sc in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
+Flattening unmatched subcell clkgen in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
 Flattening unmatched subcell comp in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
 Flattening unmatched subcell vcm_replica in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
 Flattening unmatched subcell ota_core in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
@@ -65,8 +59,8 @@ Cell tt_um_alexandercoabad_dsm_adc disconnected node: ena
 Cell tt_um_alexandercoabad_dsm_adc disconnected node: VAPWR
 
 Cell tt_um_alexandercoabad_dsm_adc disconnected node: VAPWR
-Class tt_um_alexandercoabad_dsm_adc:  Merged 7144 devices.
-Class tt_um_alexandercoabad_dsm_adc:  Merged 6914 devices.
+Class tt_um_alexandercoabad_dsm_adc:  Merged 6932 devices.
+Class tt_um_alexandercoabad_dsm_adc:  Merged 6906 devices.
 
 Cell tt_um_alexandercoabad_dsm_adc disconnected node: ena
 Cell tt_um_alexandercoabad_dsm_adc disconnected node: VAPWR
@@ -76,13 +70,13 @@ Cell tt_um_alexandercoabad_dsm_adc disconnected node: VAPWR
 Subcircuit summary:
 Circuit 1: tt_um_alexandercoabad_dsm_adc   |Circuit 2: tt_um_alexandercoabad_dsm_adc   
 -------------------------------------------|-------------------------------------------
-sky130_fd_pr__nfet_01v8 (3058)             |sky130_fd_pr__nfet_01v8 (3058)             
-sky130_fd_pr__pfet_01v8 (24)               |sky130_fd_pr__pfet_01v8 (24)               
-sky130_fd_pr__pfet_01v8_hvt (3005)         |sky130_fd_pr__pfet_01v8_hvt (3005)         
+sky130_fd_pr__nfet_01v8 (2780)             |sky130_fd_pr__nfet_01v8 (2780)             
+sky130_fd_pr__pfet_01v8 (51)               |sky130_fd_pr__pfet_01v8 (51)               
+sky130_fd_pr__pfet_01v8_hvt (2700)         |sky130_fd_pr__pfet_01v8_hvt (2700)         
 sky130_fd_pr__res_generic_po (26)          |sky130_fd_pr__res_generic_po (26)          
-sky130_fd_pr__cap_mim_m3_1 (2)             |sky130_fd_pr__cap_mim_m3_1 (2)             
-Number of devices: 6115                    |Number of devices: 6115                    
-Number of nets: 3075                       |Number of nets: 3075                       
+sky130_fd_pr__cap_mim_m3_1 (12)            |sky130_fd_pr__cap_mim_m3_1 (12)            
+Number of devices: 5569                    |Number of devices: 5569                    
+Number of nets: 2797                       |Number of nets: 2797                       
 ---------------------------------------------------------------------------------------
 Netlists match with 49 symmetries.
 Circuits match correctly.
