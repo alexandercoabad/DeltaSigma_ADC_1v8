@@ -1,0 +1,70 @@
+name: all-tests
+# Every test that runs on a plain GitHub runner (ngspice + PDK models, no Magic/OpenLane), all in parallel as one matrix. Manual run: Actions > all-tests > Run workflow.
+# Entries are "<script>:<case>": extra = tools/extra_1v8.sh, more = tools/more_1v8.sh (case lists in the headers of those scripts). Results are artifacts "all-<script>-<case>".
+# Not in here: the extracted-tile PEX runs (workflow pex-1x2, about 2 h each), the 2.x-hour sensitivity run with the standard-cell clock (more:sens_std_tt9) and the hardening flows.
+# Free runners allow 20 concurrent jobs, the rest queue. Quick ones (seconds to 10 min) first; the long real-clock runs are last in the list.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'cases (JSON list of "script:case")'
+        default: >-
+          ["more:dec_pex","more:sfdr_pex","more:cic_rtl","more:sta_summary","extra:aux_spread","extra:aux_powerup0","extra:aux_powerup1.8","extra:analog",
+          "more:lin_twotone","more:lin_inlcode","more:lin_ampsweep","more:power_tt_ideal","more:power_ss_ideal","more:power_ff_ideal","more:power_t110_ideal","more:power_tm40_ideal",
+          "extra:aux_inl","extra:aux_idle","extra:aux_level","extra:aux_psrr","extra:aux_leak",
+          "extra:corner_ss","extra:corner_ff","extra:corner_sf","extra:corner_fs","extra:corner_t110","extra:corner_tm40",
+          "extra:vdd_lo","extra:vdd_hi","extra:amp_lo","extra:amp_hi","extra:retest_tones","extra:capmm",
+          "more:fclk_500","more:fclk_1000","more:fclk_1500","more:fclk_2000","more:fclk_2500","more:sens_tt9",
+          "extra:retest_fs","extra:retest_tm40",
+          "more:power_tt_real",
+          "extra:real_tt_9","extra:real_tt_7","extra:real_ss_9","extra:real_ff_9","extra:real_sf_9","extra:real_fs_9",
+          "extra:std_tt_9","extra:std_ss_9","extra:std_ff_9","extra:std_sf_9","extra:std_fs_9",
+          "more:fclkreal_1500","more:fclkreal_2000"]
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy python3-matplotlib iverilog
+      - run: make pdk
+      - id: c
+        run: echo "script=${CASE%%:*}" >> $GITHUB_OUTPUT; echo "name=${CASE#*:}" >> $GITHUB_OUTPUT
+        env: { CASE: '${{ matrix.case }}' }
+      - run: bash tools/${{ steps.c.outputs.script }}_1v8.sh ${{ steps.c.outputs.name }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: all-${{ steps.c.outputs.script }}-${{ steps.c.outputs.name }}
+          path: |
+            results/1v8/extra/*
+            results/1v8/more/*
+          if-no-files-found: warn
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: 'all-*' }
+      - run: |
+          pip install numpy >/dev/null 2>&1 || true
+          python3 - <<'P'
+          import glob, json, os
+          rows = []
+          for f in sorted(glob.glob('all/*/*_M*.json')):
+              try: r = json.load(open(f))
+              except Exception: continue
+              if 'SNDR_dB' in r: rows.append('| %s | %s | %.1f | %.1f |' % (os.path.basename(f)[:-5], r.get('M', ''), r['SNDR_dB'], r.get('SFDR_dB', float('nan'))))
+          for f in sorted(glob.glob('all/*/power_*.json')):
+              r = json.load(open(f)); rows.append('| %s | power | %.1f uA | %.1f uW |' % (os.path.basename(f)[:-5], r['I_avg_uA'], r['P_uW']))
+          out = '| run | M | SNDR dB (or I avg) | SFDR dB (or P) |\n|---|---|---|---|\n' + '\n'.join(rows)
+          open(os.environ['GITHUB_STEP_SUMMARY'], 'w').write(out); print(out)
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: all-collected, path: all }

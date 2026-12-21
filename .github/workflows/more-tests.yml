@@ -1,0 +1,30 @@
+name: more-tests
+# More schematic-level and bit-stream tests of the 1.8 V modulator and decimator (cases: tools/more_1v8.sh): clock-frequency sweep, sensitivity of tt bin 9 to a tiny change of the stimulus,
+# decimated SNDR of the extracted-tile bit streams, RTL against the bit-exact CIC2 model, setup/hold slack of the decimator macro.
+# Manual run only: Actions > more-tests > Run workflow. Results come back as artifacts (results/1v8/more/*). Only ngspice and the PDK models are needed.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'cases (JSON list)'
+        default: '["dec_pex","cic_rtl","sta_summary","fclk_500","fclk_1000","fclk_1500","fclk_2000","fclk_2500","sens_tt9","fclkreal_1500","fclkreal_2000"]'
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy python3-matplotlib
+      - run: make pdk
+      - run: bash tools/more_1v8.sh ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: more-${{ matrix.case }}
+          path: results/1v8/more/*
+          if-no-files-found: warn
