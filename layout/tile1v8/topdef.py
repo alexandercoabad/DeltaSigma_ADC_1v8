@@ -11,7 +11,7 @@ BLOCKS = {
     'ota_core':     ('ota_core.gds', 'ota_core_sch.spice'),
     'cap_array':    ('cap_array.gds', 'cap_array_sch.spice'),
     'comp18':       ('comp18.gds', 'comp_sch.spice'),
-    'clkgen':       ('clkgen.gds', 'clkgen_sch.spice'),
+    'clkgen_sc':    ('clkgen_sc.gds', 'clkgen_sc_sch.spice'),         # standard-cell clock generator (layout/clkgen_sc), replaces the custom clkgen (layout/clkgen18)
     'vcm_replica':  ('vcm_replica.gds', 'vcm_replica_sch.spice'),
     'tg_1v8':       ('tg_1v8.gds', 'tg_1v8_sch.spice'),
     'tt_um_cic2_decimator': ('tt_um_cic2_decimator.gds', None),
@@ -21,7 +21,7 @@ TOPLEVEL_LABELS = {'tt_um_cic2_decimator'}              # only the labels of the
 # instance -> (cell, lower-left x, lower-left y) of the block bounding box, um.  The origin used for placement is derived (multiple of GRID).
 LL = {
     'xdec': ('tt_um_cic2_decimator', 0.0, 100.45),
-    'xclk': ('clkgen', 8.0, 10.0),
+    'xclk': ('clkgen_sc', 8.0, 10.0),
     'xcmp': ('comp18', 206.0, 8.0),
     'xvcm': ('vcm_replica', 206.0, 58.0),
     'xota': ('ota_core', 170.0, 105.0),

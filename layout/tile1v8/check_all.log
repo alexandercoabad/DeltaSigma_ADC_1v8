@@ -5,10 +5,12 @@ layer 71/44 shapes: 0
 KLayout official deck items: 0
 Total DRC errors found: 0
 LVS: MATCH
-Number of devices: 5569                    |Number of devices: 5569                    
-Number of nets: 2797                       |Number of nets: 2797                       
+Number of devices: 6115                    |Number of devices: 6115                    
+Number of nets: 3075                       |Number of nets: 3075                       
 negative test neg_cap_nodes detected
 negative test neg_clk_dec detected
+negative test neg_clkgen_phase detected
+negative test neg_clkgen_supply detected
 negative test neg_dac_swap detected
 negative test neg_phase_swap detected
 negative test neg_rst_n_gnd detected

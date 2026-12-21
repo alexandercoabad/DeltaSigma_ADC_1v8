@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-check of the submitted tile (gds/tt_um_alexandercoabad_dsm_adc.gds): no met5/via4, KLayout official deck, Magic DRC, flat Magic extraction + Netgen LVS + 6 fault-injected references.
+# Re-check of the submitted tile (gds/tt_um_alexandercoabad_dsm_adc.gds): no met5/via4, KLayout official deck, Magic DRC, flat Magic extraction + Netgen LVS + 8 fault-injected references.
 # usage: layout/tile2x2/check_tile.sh [step]   steps: m5 klayout magic lvs (default: all).  needs tools/setup_open_pdks.sh, klayout, netgen-lvs.  results in layout/tile2x2/check/
 cd "$(dirname "$0")"; : ${PDK_ROOT:=$HOME/openeda/pdk/share/pdk}; export PDK_ROOT PDK=sky130A; export PATH=$HOME/openeda/magicinst/bin:$PATH
 G=$PWD/${TILE_GDS:-tile.gds}; TOP=tt_um_alexandercoabad_dsm_adc; mkdir -p check; S=${1:-all}
