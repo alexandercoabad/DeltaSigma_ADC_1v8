@@ -20,100 +20,92 @@ Loading "ext_tile.tcl" from command line.
 Warning: Calma reading is not undoable!  I hope that's OK.
 Library written using GDS-II Release 6.0
 Library name: LIB
-Reading "sky130_fd_pr__nfet_01v8_DBV6NN".
-Reading "sky130_fd_pr__pfet_01v8_M48LD6".
-Reading "sky130_fd_pr__pfet_01v8_H575D7".
-Reading "sky130_fd_pr__cap_mim_m3_1_JS2Y8Z".
-Reading "sky130_fd_pr__nfet_01v8_L3BYA3".
-Reading "sky130_fd_pr__nfet_01v8_34VMYE".
-Reading "sky130_fd_pr__nfet_01v8_JSF6K7".
-Reading "sky130_fd_pr__pfet_01v8_MWNBSP".
-Reading "sky130_fd_pr__pfet_01v8_WXVH9J".
-Reading "sky130_fd_pr__pfet_01v8_EA3B65".
-Reading "sky130_fd_pr__pfet_01v8_VJT448".
-Reading "sky130_fd_pr__cap_mim_m3_1_MHCNCU".
-Reading "sky130_fd_pr__nfet_01v8_JSF6K7$1".
-Reading "sky130_fd_pr__nfet_01v8_PCYQPL".
-Reading "sky130_fd_pr__cap_mim_m3_1_64QFDR".
-Reading "sky130_fd_pr__nfet_01v8_L3BYA3$1".
-Reading "sky130_fd_pr__nfet_01v8_NK2ZG9".
-Reading "sky130_fd_pr__pfet_01v8_MWNBSP$1".
-Reading "sky130_fd_pr__pfet_01v8_QKPZRQ".
-Reading "sky130_fd_pr__pfet_01v8_D5NSZ8".
-Reading "sky130_fd_pr__nfet_01v8_YCASZF".
-Reading "sky130_fd_pr__pfet_01v8_GZ57MB".
-Reading "sky130_fd_pr__pfet_01v8_S4D557".
-Reading "sky130_fd_pr__pfet_01v8_LFWBWB".
-Reading "sky130_fd_pr__nfet_01v8_7CGANN".
-Reading "sky130_fd_sc_hd__decap_3".
-Reading "sky130_fd_sc_hd__tapvpwrvgnd_1".
-Reading "sky130_fd_sc_hd__fill_1".
-Reading "sky130_fd_sc_hd__fill_2".
-Reading "sky130_fd_sc_hd__and2_2".
-Reading "sky130_fd_sc_hd__xor2_2".
-Reading "sky130_fd_sc_hd__and3_2".
-Reading "sky130_fd_sc_hd__dfxtp_2".
-Reading "sky130_fd_sc_hd__nor2_2".
-Reading "sky130_fd_sc_hd__a21oi_2".
-Reading "sky130_fd_sc_hd__dlygate4sd3_1".
-Reading "sky130_fd_sc_hd__xnor2_2".
-Reading "sky130_fd_sc_hd__a31o_2".
-Reading "sky130_fd_sc_hd__or2_2".
-Reading "sky130_fd_sc_hd__nand2_2".
-Reading "sky130_fd_sc_hd__and4_2".
-Reading "sky130_fd_sc_hd__o21ai_2".
-Reading "sky130_fd_sc_hd__and2b_2".
-Reading "sky130_fd_sc_hd__nand2b_2".
-Reading "sky130_fd_sc_hd__and3b_2".
-Reading "sky130_fd_sc_hd__inv_2".
-Reading "sky130_fd_sc_hd__a21o_2".
-Reading "sky130_fd_sc_hd__o31ai_2".
-Reading "sky130_fd_sc_hd__a22o_2".
-Reading "sky130_fd_sc_hd__o21ba_2".
-Reading "sky130_fd_sc_hd__nand4_2".
-Reading "sky130_fd_sc_hd__clkbuf_8".
-Reading "sky130_fd_sc_hd__or4b_2".
-Reading "sky130_fd_sc_hd__o32a_2".
-Reading "sky130_fd_sc_hd__a32o_2".
-Reading "sky130_fd_sc_hd__o21a_2".
-Reading "sky130_fd_sc_hd__nand3_2".
-Reading "sky130_fd_sc_hd__clkdlybuf4s25_1".
-Reading "sky130_fd_sc_hd__clkbuf_4".
-Reading "sky130_fd_sc_hd__a211o_2".
-Reading "sky130_fd_sc_hd__o2bb2ai_2".
-Reading "sky130_fd_sc_hd__a2bb2o_2".
-Reading "sky130_fd_sc_hd__clkbuf_16".
-Reading "sky130_fd_sc_hd__a21bo_2".
-Reading "sky130_fd_sc_hd__nand3b_2".
-Reading "sky130_fd_sc_hd__a221o_2".
-Reading "sky130_fd_sc_hd__o22a_2".
-Reading "sky130_fd_sc_hd__o22ai_2".
-Reading "sky130_fd_sc_hd__o211ai_2".
-Reading "sky130_fd_sc_hd__o21bai_2".
-Reading "sky130_fd_sc_hd__o221a_2".
-Reading "sky130_fd_sc_hd__or3_2".
 Reading "sky130_fd_sc_hd__conb_1".
 Reading "sky130_fd_sc_hd__buf_2".
-Reading "ota_core".
-Reading "cap_array".
-Reading "comp18".
-Reading "clkgen".
-Reading "vcm_replica".
-Reading "tg_1v8".
+Reading "sky130_fd_sc_hd__inv_16".
+Reading "sky130_fd_sc_hd__inv_4".
+Reading "sky130_fd_sc_hd__o22ai_2".
+Reading "sky130_fd_sc_hd__o22a_2".
+Reading "sky130_fd_sc_hd__o221a_2".
+Reading "sky130_fd_sc_hd__o211ai_2".
+Reading "sky130_fd_sc_hd__o31a_2".
+Reading "sky130_fd_sc_hd__a311o_2".
+Reading "sky130_fd_sc_hd__a2bb2o_2".
+Reading "sky130_fd_sc_hd__or3b_2".
+Reading "sky130_fd_sc_hd__clkbuf_16".
+Reading "sky130_fd_sc_hd__o21bai_2".
+Reading "sky130_fd_sc_hd__a21bo_2".
+Reading "sky130_fd_sc_hd__a211o_2".
+Reading "sky130_fd_sc_hd__a32o_2".
+Reading "sky130_fd_sc_hd__nor3_2".
+Reading "sky130_fd_sc_hd__a22o_2".
+Reading "sky130_fd_sc_hd__a221o_2".
+Reading "sky130_fd_sc_hd__o2bb2ai_2".
+Reading "sky130_fd_sc_hd__clkbuf_4".
+Reading "sky130_fd_sc_hd__nand3_2".
+Reading "sky130_fd_sc_hd__a41o_2".
+Reading "sky130_fd_sc_hd__nand2_2".
+Reading "sky130_fd_sc_hd__o21a_2".
+Reading "sky130_fd_sc_hd__clkbuf_8".
+Reading "sky130_fd_sc_hd__or2_2".
+Reading "sky130_fd_sc_hd__nand2b_2".
+Reading "sky130_fd_sc_hd__and2b_2".
+Reading "sky130_fd_sc_hd__nand4_2".
+Reading "sky130_fd_sc_hd__xnor2_2".
+Reading "sky130_fd_sc_hd__clkdlybuf4s25_1".
+Reading "sky130_fd_sc_hd__a31o_2".
+Reading "sky130_fd_sc_hd__and3b_2".
+Reading "sky130_fd_sc_hd__a21o_2".
+Reading "sky130_fd_sc_hd__inv_2".
+Reading "sky130_fd_sc_hd__nor2_2".
+Reading "sky130_fd_sc_hd__and4_2".
+Reading "sky130_fd_sc_hd__xor2_2".
+Reading "sky130_fd_sc_hd__and2_2".
+Reading "sky130_fd_sc_hd__and3_2".
+Reading "sky130_fd_sc_hd__o21ai_2".
+Reading "sky130_fd_sc_hd__a21oi_2".
+Reading "sky130_fd_sc_hd__dlygate4sd3_1".
+Reading "sky130_fd_sc_hd__dfxtp_2".
+Reading "sky130_fd_sc_hd__fill_2".
+Reading "sky130_fd_sc_hd__fill_1".
+Reading "sky130_fd_sc_hd__tapvpwrvgnd_1".
+Reading "sky130_fd_sc_hd__decap_3".
+Reading "sky130_fd_pr__nfet_01v8_7CGANN".
+Reading "sky130_fd_pr__pfet_01v8_LFWBWB".
+Reading "sky130_fd_pr__pfet_01v8_S4D557".
+Reading "sky130_fd_pr__pfet_01v8_GZ57MB".
+Reading "sky130_fd_pr__nfet_01v8_YCASZF".
+Reading "sky130_fd_pr__pfet_01v8_VJT448".
+Reading "sky130_fd_pr__pfet_01v8_EA3B65".
+Reading "sky130_fd_pr__pfet_01v8_WXVH9J".
+Reading "sky130_fd_pr__pfet_01v8_MWNBSP".
+Reading "sky130_fd_pr__nfet_01v8_JSF6K7".
+Reading "sky130_fd_pr__nfet_01v8_34VMYE".
+Reading "sky130_fd_pr__nfet_01v8_L3BYA3".
+Reading "sky130_fd_pr__cap_mim_m3_1_JS2Y8Z".
+Reading "sky130_fd_pr__pfet_01v8_H575D7".
+Reading "sky130_fd_pr__pfet_01v8_M48LD6".
+Reading "sky130_fd_pr__nfet_01v8_DBV6NN".
 Reading "tt_um_cic2_decimator".
+Reading "tg_1v8".
+Reading "vcm_replica".
+Reading "comp18".
+Reading "cap_array".
+Reading "ota_core".
 Reading "tt_um_alexandercoabad_dsm_adc".
 CIF file read warning: CIF style sky130(): units rescaled by factor of 5 / 1
 Warning:  Extract option "do unique" disabled because "extract unique" was run.
-Processing sky130_fd_pr__pfet_01v8_D5NSZ8
-Processing sky130_fd_pr__pfet_01v8_QKPZRQ
-Processing sky130_fd_pr__pfet_01v8_MWNBSP$1
-Processing sky130_fd_pr__nfet_01v8_NK2ZG9
-Processing sky130_fd_pr__nfet_01v8_L3BYA3$1
-Processing sky130_fd_pr__cap_mim_m3_1_64QFDR
-Processing sky130_fd_pr__nfet_01v8_PCYQPL
-Processing sky130_fd_pr__nfet_01v8_JSF6K7$1
-Processing sky130_fd_pr__cap_mim_m3_1_MHCNCU
-Processing clkgen
+Processing sky130_fd_pr__nfet_01v8_7CGANN
+Processing sky130_fd_pr__pfet_01v8_LFWBWB
+Processing tg_1v8
+Processing sky130_fd_pr__pfet_01v8_H575D7
+Processing sky130_fd_pr__pfet_01v8_M48LD6
+Processing sky130_fd_pr__nfet_01v8_DBV6NN
+Processing ota_core
+Processing sky130_fd_pr__pfet_01v8_S4D557
+Processing sky130_fd_pr__pfet_01v8_GZ57MB
+Processing sky130_fd_pr__nfet_01v8_YCASZF
+Processing vcm_replica
 Processing sky130_fd_pr__pfet_01v8_VJT448
 Processing sky130_fd_pr__pfet_01v8_EA3B65
 Processing sky130_fd_pr__pfet_01v8_WXVH9J
@@ -122,80 +114,71 @@ Processing sky130_fd_pr__nfet_01v8_JSF6K7
 Processing sky130_fd_pr__nfet_01v8_34VMYE
 Processing sky130_fd_pr__nfet_01v8_L3BYA3
 Processing comp18
-Processing sky130_fd_pr__pfet_01v8_S4D557
-Processing sky130_fd_pr__pfet_01v8_GZ57MB
-Processing sky130_fd_pr__nfet_01v8_YCASZF
-Processing vcm_replica
-Processing sky130_fd_pr__pfet_01v8_H575D7
-Processing sky130_fd_pr__pfet_01v8_M48LD6
-Processing sky130_fd_pr__nfet_01v8_DBV6NN
-Processing ota_core
 Processing sky130_fd_pr__cap_mim_m3_1_JS2Y8Z
 Processing cap_array
-Processing sky130_fd_pr__nfet_01v8_7CGANN
-Processing sky130_fd_pr__pfet_01v8_LFWBWB
-Processing tg_1v8
 Processing sky130_fd_sc_hd__decap_3
+Processing sky130_fd_sc_hd__fill_2
 Processing sky130_fd_sc_hd__fill_1
 Processing sky130_fd_sc_hd__tapvpwrvgnd_1
-Processing sky130_fd_sc_hd__fill_2
-Processing sky130_fd_sc_hd__and3_2
-Processing sky130_fd_sc_hd__nand2_2
-Processing sky130_fd_sc_hd__nor2_2
 Processing sky130_fd_sc_hd__and2_2
-Processing sky130_fd_sc_hd__nand2b_2
 Processing sky130_fd_sc_hd__dfxtp_2
-Processing sky130_fd_sc_hd__xor2_2
-Processing sky130_fd_sc_hd__or2_2
-Processing sky130_fd_sc_hd__a21oi_2
-Processing sky130_fd_sc_hd__and3b_2
-Processing sky130_fd_sc_hd__o21ai_2
-Processing sky130_fd_sc_hd__a31o_2
-Processing sky130_fd_sc_hd__dlygate4sd3_1
 Processing sky130_fd_sc_hd__and4_2
-Processing sky130_fd_sc_hd__inv_2
-Processing sky130_fd_sc_hd__xnor2_2
-Processing sky130_fd_sc_hd__and2b_2
-Processing sky130_fd_sc_hd__a22o_2
-Processing sky130_fd_sc_hd__clkdlybuf4s25_1
-Processing sky130_fd_sc_hd__clkbuf_4
+Processing sky130_fd_sc_hd__and3_2
+Processing sky130_fd_sc_hd__nor2_2
+Processing sky130_fd_sc_hd__or2_2
+Processing sky130_fd_sc_hd__nand2b_2
 Processing sky130_fd_sc_hd__a21o_2
-Processing sky130_fd_sc_hd__a2bb2o_2
-Processing sky130_fd_sc_hd__o2bb2ai_2
-Processing sky130_fd_sc_hd__a211o_2
+Processing sky130_fd_sc_hd__a41o_2
 Processing sky130_fd_sc_hd__clkbuf_8
-Processing sky130_fd_sc_hd__a21bo_2
-Processing sky130_fd_sc_hd__a32o_2
-Processing sky130_fd_sc_hd__a221o_2
-Processing sky130_fd_sc_hd__conb_1
-Processing sky130_fd_sc_hd__o221a_2
-Processing sky130_fd_sc_hd__o211ai_2
-Processing sky130_fd_sc_hd__o21a_2
-Processing sky130_fd_sc_hd__nand3b_2
-Processing sky130_fd_sc_hd__buf_2
+Processing sky130_fd_sc_hd__and2b_2
+Processing sky130_fd_sc_hd__a21oi_2
+Processing sky130_fd_sc_hd__xnor2_2
+Processing sky130_fd_sc_hd__a31o_2
+Processing sky130_fd_sc_hd__xor2_2
+Processing sky130_fd_sc_hd__o21ai_2
+Processing sky130_fd_sc_hd__dlygate4sd3_1
+Processing sky130_fd_sc_hd__and3b_2
+Processing sky130_fd_sc_hd__nand2_2
 Processing sky130_fd_sc_hd__nand3_2
-Processing sky130_fd_sc_hd__or4b_2
-Processing sky130_fd_sc_hd__o32a_2
-Processing sky130_fd_sc_hd__o22a_2
-Processing sky130_fd_sc_hd__o21bai_2
-Processing sky130_fd_sc_hd__o21ba_2
-Processing sky130_fd_sc_hd__o22ai_2
-Processing sky130_fd_sc_hd__or3_2
-Processing sky130_fd_sc_hd__clkbuf_16
+Processing sky130_fd_sc_hd__clkdlybuf4s25_1
+Processing sky130_fd_sc_hd__o21a_2
 Processing sky130_fd_sc_hd__nand4_2
-Processing sky130_fd_sc_hd__o31ai_2
+Processing sky130_fd_sc_hd__inv_2
+Processing sky130_fd_sc_hd__a211o_2
+Processing sky130_fd_sc_hd__a22o_2
+Processing sky130_fd_sc_hd__a2bb2o_2
+Processing sky130_fd_sc_hd__a32o_2
+Processing sky130_fd_sc_hd__o211ai_2
+Processing sky130_fd_sc_hd__a311o_2
+Processing sky130_fd_sc_hd__inv_16
+Processing sky130_fd_sc_hd__inv_4
+Processing sky130_fd_sc_hd__conb_1
+Processing sky130_fd_sc_hd__buf_2
+Processing sky130_fd_sc_hd__o221a_2
+Processing sky130_fd_sc_hd__o31a_2
+Processing sky130_fd_sc_hd__clkbuf_4
+Processing sky130_fd_sc_hd__a21bo_2
+Processing sky130_fd_sc_hd__or3b_2
+Processing sky130_fd_sc_hd__o21bai_2
+Processing sky130_fd_sc_hd__nor3_2
+Processing sky130_fd_sc_hd__clkbuf_16
+Processing sky130_fd_sc_hd__o22a_2
+Processing sky130_fd_sc_hd__o22ai_2
+Processing sky130_fd_sc_hd__a221o_2
+Processing sky130_fd_sc_hd__o2bb2ai_2
 Processing tt_um_cic2_decimator
 Processing tt_um_alexandercoabad_dsm_adc
-Extracting sky130_fd_pr__pfet_01v8_D5NSZ8 into sky130_fd_pr__pfet_01v8_D5NSZ8.ext:
-Extracting sky130_fd_pr__pfet_01v8_QKPZRQ into sky130_fd_pr__pfet_01v8_QKPZRQ.ext:
-Extracting sky130_fd_pr__pfet_01v8_MWNBSP$1 into sky130_fd_pr__pfet_01v8_MWNBSP$1.ext:
-Extracting sky130_fd_pr__nfet_01v8_NK2ZG9 into sky130_fd_pr__nfet_01v8_NK2ZG9.ext:
-Extracting sky130_fd_pr__nfet_01v8_L3BYA3$1 into sky130_fd_pr__nfet_01v8_L3BYA3$1.ext:
-Extracting sky130_fd_pr__cap_mim_m3_1_64QFDR into sky130_fd_pr__cap_mim_m3_1_64QFDR.ext:
-Extracting sky130_fd_pr__nfet_01v8_PCYQPL into sky130_fd_pr__nfet_01v8_PCYQPL.ext:
-Extracting sky130_fd_pr__nfet_01v8_JSF6K7$1 into sky130_fd_pr__nfet_01v8_JSF6K7$1.ext:
-Extracting sky130_fd_pr__cap_mim_m3_1_MHCNCU into sky130_fd_pr__cap_mim_m3_1_MHCNCU.ext:
-Extracting clkgen into clkgen.ext:
+Extracting sky130_fd_pr__nfet_01v8_7CGANN into sky130_fd_pr__nfet_01v8_7CGANN.ext:
+Extracting sky130_fd_pr__pfet_01v8_LFWBWB into sky130_fd_pr__pfet_01v8_LFWBWB.ext:
+Extracting tg_1v8 into tg_1v8.ext:
+Extracting sky130_fd_pr__pfet_01v8_H575D7 into sky130_fd_pr__pfet_01v8_H575D7.ext:
+Extracting sky130_fd_pr__pfet_01v8_M48LD6 into sky130_fd_pr__pfet_01v8_M48LD6.ext:
+Extracting sky130_fd_pr__nfet_01v8_DBV6NN into sky130_fd_pr__nfet_01v8_DBV6NN.ext:
+Extracting ota_core into ota_core.ext:
+Extracting sky130_fd_pr__pfet_01v8_S4D557 into sky130_fd_pr__pfet_01v8_S4D557.ext:
+Extracting sky130_fd_pr__pfet_01v8_GZ57MB into sky130_fd_pr__pfet_01v8_GZ57MB.ext:
+Extracting sky130_fd_pr__nfet_01v8_YCASZF into sky130_fd_pr__nfet_01v8_YCASZF.ext:
+Extracting vcm_replica into vcm_replica.ext:
 Extracting sky130_fd_pr__pfet_01v8_VJT448 into sky130_fd_pr__pfet_01v8_VJT448.ext:
 Extracting sky130_fd_pr__pfet_01v8_EA3B65 into sky130_fd_pr__pfet_01v8_EA3B65.ext:
 Extracting sky130_fd_pr__pfet_01v8_WXVH9J into sky130_fd_pr__pfet_01v8_WXVH9J.ext:
@@ -204,69 +187,59 @@ Extracting sky130_fd_pr__nfet_01v8_JSF6K7 into sky130_fd_pr__nfet_01v8_JSF6K7.ex
 Extracting sky130_fd_pr__nfet_01v8_34VMYE into sky130_fd_pr__nfet_01v8_34VMYE.ext:
 Extracting sky130_fd_pr__nfet_01v8_L3BYA3 into sky130_fd_pr__nfet_01v8_L3BYA3.ext:
 Extracting comp18 into comp18.ext:
-Extracting sky130_fd_pr__pfet_01v8_S4D557 into sky130_fd_pr__pfet_01v8_S4D557.ext:
-Extracting sky130_fd_pr__pfet_01v8_GZ57MB into sky130_fd_pr__pfet_01v8_GZ57MB.ext:
-Extracting sky130_fd_pr__nfet_01v8_YCASZF into sky130_fd_pr__nfet_01v8_YCASZF.ext:
-Extracting vcm_replica into vcm_replica.ext:
-Extracting sky130_fd_pr__pfet_01v8_H575D7 into sky130_fd_pr__pfet_01v8_H575D7.ext:
-Extracting sky130_fd_pr__pfet_01v8_M48LD6 into sky130_fd_pr__pfet_01v8_M48LD6.ext:
-Extracting sky130_fd_pr__nfet_01v8_DBV6NN into sky130_fd_pr__nfet_01v8_DBV6NN.ext:
-Extracting ota_core into ota_core.ext:
 Extracting sky130_fd_pr__cap_mim_m3_1_JS2Y8Z into sky130_fd_pr__cap_mim_m3_1_JS2Y8Z.ext:
 Extracting cap_array into cap_array.ext:
-Extracting sky130_fd_pr__nfet_01v8_7CGANN into sky130_fd_pr__nfet_01v8_7CGANN.ext:
-Extracting sky130_fd_pr__pfet_01v8_LFWBWB into sky130_fd_pr__pfet_01v8_LFWBWB.ext:
-Extracting tg_1v8 into tg_1v8.ext:
 Extracting sky130_fd_sc_hd__decap_3 into sky130_fd_sc_hd__decap_3.ext:
 sky130_fd_sc_hd__decap_3: 2 warnings
+Extracting sky130_fd_sc_hd__fill_2 into sky130_fd_sc_hd__fill_2.ext:
 Extracting sky130_fd_sc_hd__fill_1 into sky130_fd_sc_hd__fill_1.ext:
 Extracting sky130_fd_sc_hd__tapvpwrvgnd_1 into sky130_fd_sc_hd__tapvpwrvgnd_1.ext:
-Extracting sky130_fd_sc_hd__fill_2 into sky130_fd_sc_hd__fill_2.ext:
-Extracting sky130_fd_sc_hd__and3_2 into sky130_fd_sc_hd__and3_2.ext:
-Extracting sky130_fd_sc_hd__nand2_2 into sky130_fd_sc_hd__nand2_2.ext:
-Extracting sky130_fd_sc_hd__nor2_2 into sky130_fd_sc_hd__nor2_2.ext:
 Extracting sky130_fd_sc_hd__and2_2 into sky130_fd_sc_hd__and2_2.ext:
-Extracting sky130_fd_sc_hd__nand2b_2 into sky130_fd_sc_hd__nand2b_2.ext:
 Extracting sky130_fd_sc_hd__dfxtp_2 into sky130_fd_sc_hd__dfxtp_2.ext:
-Extracting sky130_fd_sc_hd__xor2_2 into sky130_fd_sc_hd__xor2_2.ext:
-Extracting sky130_fd_sc_hd__or2_2 into sky130_fd_sc_hd__or2_2.ext:
-Extracting sky130_fd_sc_hd__a21oi_2 into sky130_fd_sc_hd__a21oi_2.ext:
-Extracting sky130_fd_sc_hd__and3b_2 into sky130_fd_sc_hd__and3b_2.ext:
-Extracting sky130_fd_sc_hd__o21ai_2 into sky130_fd_sc_hd__o21ai_2.ext:
-Extracting sky130_fd_sc_hd__a31o_2 into sky130_fd_sc_hd__a31o_2.ext:
-Extracting sky130_fd_sc_hd__dlygate4sd3_1 into sky130_fd_sc_hd__dlygate4sd3_1.ext:
 Extracting sky130_fd_sc_hd__and4_2 into sky130_fd_sc_hd__and4_2.ext:
-Extracting sky130_fd_sc_hd__inv_2 into sky130_fd_sc_hd__inv_2.ext:
-Extracting sky130_fd_sc_hd__xnor2_2 into sky130_fd_sc_hd__xnor2_2.ext:
-Extracting sky130_fd_sc_hd__and2b_2 into sky130_fd_sc_hd__and2b_2.ext:
-Extracting sky130_fd_sc_hd__a22o_2 into sky130_fd_sc_hd__a22o_2.ext:
-Extracting sky130_fd_sc_hd__clkdlybuf4s25_1 into sky130_fd_sc_hd__clkdlybuf4s25_1.ext:
-Extracting sky130_fd_sc_hd__clkbuf_4 into sky130_fd_sc_hd__clkbuf_4.ext:
+Extracting sky130_fd_sc_hd__and3_2 into sky130_fd_sc_hd__and3_2.ext:
+Extracting sky130_fd_sc_hd__nor2_2 into sky130_fd_sc_hd__nor2_2.ext:
+Extracting sky130_fd_sc_hd__or2_2 into sky130_fd_sc_hd__or2_2.ext:
+Extracting sky130_fd_sc_hd__nand2b_2 into sky130_fd_sc_hd__nand2b_2.ext:
 Extracting sky130_fd_sc_hd__a21o_2 into sky130_fd_sc_hd__a21o_2.ext:
-Extracting sky130_fd_sc_hd__a2bb2o_2 into sky130_fd_sc_hd__a2bb2o_2.ext:
-Extracting sky130_fd_sc_hd__o2bb2ai_2 into sky130_fd_sc_hd__o2bb2ai_2.ext:
-Extracting sky130_fd_sc_hd__a211o_2 into sky130_fd_sc_hd__a211o_2.ext:
+Extracting sky130_fd_sc_hd__a41o_2 into sky130_fd_sc_hd__a41o_2.ext:
 Extracting sky130_fd_sc_hd__clkbuf_8 into sky130_fd_sc_hd__clkbuf_8.ext:
-Extracting sky130_fd_sc_hd__a21bo_2 into sky130_fd_sc_hd__a21bo_2.ext:
-Extracting sky130_fd_sc_hd__a32o_2 into sky130_fd_sc_hd__a32o_2.ext:
-Extracting sky130_fd_sc_hd__a221o_2 into sky130_fd_sc_hd__a221o_2.ext:
-Extracting sky130_fd_sc_hd__conb_1 into sky130_fd_sc_hd__conb_1.ext:
-Extracting sky130_fd_sc_hd__o221a_2 into sky130_fd_sc_hd__o221a_2.ext:
-Extracting sky130_fd_sc_hd__o211ai_2 into sky130_fd_sc_hd__o211ai_2.ext:
-Extracting sky130_fd_sc_hd__o21a_2 into sky130_fd_sc_hd__o21a_2.ext:
-Extracting sky130_fd_sc_hd__nand3b_2 into sky130_fd_sc_hd__nand3b_2.ext:
-Extracting sky130_fd_sc_hd__buf_2 into sky130_fd_sc_hd__buf_2.ext:
+Extracting sky130_fd_sc_hd__and2b_2 into sky130_fd_sc_hd__and2b_2.ext:
+Extracting sky130_fd_sc_hd__a21oi_2 into sky130_fd_sc_hd__a21oi_2.ext:
+Extracting sky130_fd_sc_hd__xnor2_2 into sky130_fd_sc_hd__xnor2_2.ext:
+Extracting sky130_fd_sc_hd__a31o_2 into sky130_fd_sc_hd__a31o_2.ext:
+Extracting sky130_fd_sc_hd__xor2_2 into sky130_fd_sc_hd__xor2_2.ext:
+Extracting sky130_fd_sc_hd__o21ai_2 into sky130_fd_sc_hd__o21ai_2.ext:
+Extracting sky130_fd_sc_hd__dlygate4sd3_1 into sky130_fd_sc_hd__dlygate4sd3_1.ext:
+Extracting sky130_fd_sc_hd__and3b_2 into sky130_fd_sc_hd__and3b_2.ext:
+Extracting sky130_fd_sc_hd__nand2_2 into sky130_fd_sc_hd__nand2_2.ext:
 Extracting sky130_fd_sc_hd__nand3_2 into sky130_fd_sc_hd__nand3_2.ext:
-Extracting sky130_fd_sc_hd__or4b_2 into sky130_fd_sc_hd__or4b_2.ext:
-Extracting sky130_fd_sc_hd__o32a_2 into sky130_fd_sc_hd__o32a_2.ext:
-Extracting sky130_fd_sc_hd__o22a_2 into sky130_fd_sc_hd__o22a_2.ext:
-Extracting sky130_fd_sc_hd__o21bai_2 into sky130_fd_sc_hd__o21bai_2.ext:
-Extracting sky130_fd_sc_hd__o21ba_2 into sky130_fd_sc_hd__o21ba_2.ext:
-Extracting sky130_fd_sc_hd__o22ai_2 into sky130_fd_sc_hd__o22ai_2.ext:
-Extracting sky130_fd_sc_hd__or3_2 into sky130_fd_sc_hd__or3_2.ext:
-Extracting sky130_fd_sc_hd__clkbuf_16 into sky130_fd_sc_hd__clkbuf_16.ext:
+Extracting sky130_fd_sc_hd__clkdlybuf4s25_1 into sky130_fd_sc_hd__clkdlybuf4s25_1.ext:
+Extracting sky130_fd_sc_hd__o21a_2 into sky130_fd_sc_hd__o21a_2.ext:
 Extracting sky130_fd_sc_hd__nand4_2 into sky130_fd_sc_hd__nand4_2.ext:
-Extracting sky130_fd_sc_hd__o31ai_2 into sky130_fd_sc_hd__o31ai_2.ext:
+Extracting sky130_fd_sc_hd__inv_2 into sky130_fd_sc_hd__inv_2.ext:
+Extracting sky130_fd_sc_hd__a211o_2 into sky130_fd_sc_hd__a211o_2.ext:
+Extracting sky130_fd_sc_hd__a22o_2 into sky130_fd_sc_hd__a22o_2.ext:
+Extracting sky130_fd_sc_hd__a2bb2o_2 into sky130_fd_sc_hd__a2bb2o_2.ext:
+Extracting sky130_fd_sc_hd__a32o_2 into sky130_fd_sc_hd__a32o_2.ext:
+Extracting sky130_fd_sc_hd__o211ai_2 into sky130_fd_sc_hd__o211ai_2.ext:
+Extracting sky130_fd_sc_hd__a311o_2 into sky130_fd_sc_hd__a311o_2.ext:
+Extracting sky130_fd_sc_hd__inv_16 into sky130_fd_sc_hd__inv_16.ext:
+Extracting sky130_fd_sc_hd__inv_4 into sky130_fd_sc_hd__inv_4.ext:
+Extracting sky130_fd_sc_hd__conb_1 into sky130_fd_sc_hd__conb_1.ext:
+Extracting sky130_fd_sc_hd__buf_2 into sky130_fd_sc_hd__buf_2.ext:
+Extracting sky130_fd_sc_hd__o221a_2 into sky130_fd_sc_hd__o221a_2.ext:
+Extracting sky130_fd_sc_hd__o31a_2 into sky130_fd_sc_hd__o31a_2.ext:
+Extracting sky130_fd_sc_hd__clkbuf_4 into sky130_fd_sc_hd__clkbuf_4.ext:
+Extracting sky130_fd_sc_hd__a21bo_2 into sky130_fd_sc_hd__a21bo_2.ext:
+Extracting sky130_fd_sc_hd__or3b_2 into sky130_fd_sc_hd__or3b_2.ext:
+Extracting sky130_fd_sc_hd__o21bai_2 into sky130_fd_sc_hd__o21bai_2.ext:
+Extracting sky130_fd_sc_hd__nor3_2 into sky130_fd_sc_hd__nor3_2.ext:
+Extracting sky130_fd_sc_hd__clkbuf_16 into sky130_fd_sc_hd__clkbuf_16.ext:
+Extracting sky130_fd_sc_hd__o22a_2 into sky130_fd_sc_hd__o22a_2.ext:
+Extracting sky130_fd_sc_hd__o22ai_2 into sky130_fd_sc_hd__o22ai_2.ext:
+Extracting sky130_fd_sc_hd__a221o_2 into sky130_fd_sc_hd__a221o_2.ext:
+Extracting sky130_fd_sc_hd__o2bb2ai_2 into sky130_fd_sc_hd__o2bb2ai_2.ext:
 Extracting tt_um_cic2_decimator into tt_um_cic2_decimator.ext:
 Extracting tt_um_alexandercoabad_dsm_adc into tt_um_alexandercoabad_dsm_adc.ext:
 Total of 2 warnings.
