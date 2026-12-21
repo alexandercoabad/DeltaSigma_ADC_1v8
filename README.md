@@ -16,6 +16,7 @@ This is the 1.8 V repository (no DOI yet). The 3.3 V versions are separate repos
 | Extracted-netlist SNDR, 1x2 tile (capacitance only, clock generator as schematic) | tt bins 5/7/8/9/10: 55.3 / 55.5 / 49.7 / **41.6** / 59.0 dB; bin 9 at ss 125 C 1.62 V / fs / sf: 60.1 / 60.1 / 57.9 dB; ff: no result. tt bin 9 reproduced exactly on a second run, cause not identified. Single runs; `layout/tile1x2/pex/RESULTS.md` |
 | SNDR with the real (hardened) clock generator in the loop | **not measured**. The `std-clk-1v8` run (schematic standard-cell clock generator) timed out at 5 h in all 8 cases with no result |
 | Schematic-level corner SNDR (custom clock generator) | e.g. bin 9 at tt/ss/ff/sf/fs: 60.4 / 61.4 / 58.8 / 57.6 / 61.2 dB (single runs, +-5 dB spread); some SS/SF/FS/-40 C points fall below the ideal-loop minimum, cause not found (`docs/SIZING_1V8.md`) |
+| Extracted-tile runs of the new tests (INL, two-tone, amplitude sweep, power, clock frequency, sensitivity) | **not run**: the scripts exist for the schematic (`more-tests`, `all-tests`) but their full runs are pending; on the extracted tile they need the `pex-1x2` workflow. Only `sfdr_pex` and `dec_pex` work from the saved extracted bit streams |
 | `retest.yml` cases, `tile1v8` CI job on the 1x2 tile | not run |
 | Silicon | nothing measured |
 
