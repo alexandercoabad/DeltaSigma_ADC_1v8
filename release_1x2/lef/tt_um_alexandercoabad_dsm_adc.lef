@@ -12,7 +12,7 @@ MACRO tt_um_alexandercoabad_dsm_adc
     USE GROUND ;
     PORT
       LAYER met4 ;
-        RECT 158.400 4.000 160.000 128.000 ;
+        RECT 158.400 4.000 160.000 221.760 ;
     END
   END VGND
   PIN VDPWR
@@ -20,7 +20,7 @@ MACRO tt_um_alexandercoabad_dsm_adc
     USE POWER ;
     PORT
       LAYER met4 ;
-        RECT 155.600 4.000 157.200 128.000 ;
+        RECT 155.600 4.000 157.200 221.760 ;
     END
   END VDPWR
   PIN clk
