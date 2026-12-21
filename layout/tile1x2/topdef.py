@@ -33,7 +33,7 @@ LL = {
     'xdn':  ('tg_1v8', 126.0, 88.0),
 }
 STRIPES = {'VGND': (158.4, 160.0), 'VDPWR': (155.6, 157.2)}      # x ranges, um; they run only over the analog area (the macro fills the width above y = 133.5); power pins need >= 1.2 um met4
-STRIPE_Y = (4.0, 128.0)
+STRIPE_Y = (4.0, 221.76)      # the pin check wants power pins within 10 um of the top edge (die height 225.76)
 
 
 def block_bbox(cell):

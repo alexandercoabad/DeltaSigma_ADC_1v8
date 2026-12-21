@@ -1,3 +1,17 @@
+wrote lvs/tile_sch.spice: 11 instances, ports 22
+6 negative references written
+notch fill met4 2 skipped 0
+failures: {}
+wrote /tmp/claude-0/-home-claude/318a3e76-7672-5f8b-ba26-845f3f4acbe9/scratchpad/r13/layout/tile1x2/tile.gds
+slit fill met3 5 notch close 0 skipped 0
+width fill met3 fixed 0
+slit fill met4 0 notch close 0 skipped 0
+width fill met4 fixed 0
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/318a3e76-7672-5f8b-ba26-845f3f4acbe9/scratchpad/r13/layout/tile1x2/make_lef.py", line 16, in <module>
+    open(sys.argv[1], 'w').write('\n'.join(o)); print('wrote', sys.argv[1], len(T.ALLPINS) + 2, 'pins')
+         ~~~~~~~~^^^
+IndexError: list index out of range
 layer 72/20 shapes: 0
 layer 72/16 shapes: 0
 layer 72/5 shapes: 0
