@@ -1,0 +1,15 @@
+{
+ "tone7_dBFS": -10.588355395687568,
+ "tone9_dBFS": -10.588384097953263,
+ "IM3_5_dBc": -72.14509533763025,
+ "IM3_11_dBc": -56.24671620245337,
+ "IM2_2_dBc": -69.82399920358739,
+ "IM2_16_dBc": -54.8708106705935,
+ "SNDR_dB": 52.34707864661024,
+ "note": "single coherent bins for the IM and tone readings",
+ "case": "twotone",
+ "corner": "tt",
+ "temp": 27.0,
+ "vdd": 1.8,
+ "N": 4096
+}
