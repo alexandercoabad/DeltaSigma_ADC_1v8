@@ -53,7 +53,7 @@ jobs:
           rows = ['| case | SNDR dB | SFDR dB | HD2 dBc | HD3 dBc | other |', '|---|---|---|---|---|---|']
           for f in sorted(glob.glob('all/*/ptest_*.json')):
               r = json.load(open(f)); n = os.path.basename(f)[6:-5]
-              if 'SNDR_dB' in r and 'inl' not in n: rows.append('| %s | %.2f | %s | %s | %s | %s |' % (n, r['SNDR_dB'], '%.2f' % r['SFDR_dB'] if 'SFDR_dB' in r else '', '%.1f' % r['HD2_dBc'] if r.get('HD2_dBc') is not None else '', '%.1f' % r['HD3_dBc'] if r.get('HD3_dBc') is not None else '', 'IM3 %.1f/%.1f dBc' % (r['IM3_5_dBc'], r['IM3_11_dBc']) if 'IM3_5_dBc' in r else ''))
+              if 'SNDR_dB' in r and 'inl' not in n: rows.append('| %s | %.2f | %s | %s | %s | %s |' % (n, r['SNDR_dB'], '%.2f' % r['SFDR_dB'] if 'SFDR_dB' in r else '', '%.1f' % r['HD2_dBc'] if r.get('HD2_dBc') is not None else '', '%.1f' % r['HD3_dBc'] if r.get('HD3_dBc') is not None else '', 'IM3 %.1f/%.1f dBc' % (r['IM3_5_dBc'], r['IM3_11_dBc']) if 'IM3_5_dBc' in r else ('speech: 1 to 3.5 kHz SNDR %.1f dB, crest %.1f dB' % (r['SNDR_voice_dB'], r['crest_dB']) if 'SNDR_voice_dB' in r else '')))
               elif 'P_uW' in r: rows.append('| %s | | | | | %.1f uA, %.1f uW |' % (n, r['I_avg_uA'], r['P_uW']))
               elif 'PSRR_dB' in r: rows.append('| %s | %.2f | | | | PSRR %.1f dB |' % (n, r['SNDR_dB_with_ripple'], r['PSRR_dB']))
               elif 'max_line_0_10kHz_dBFS' in r: rows.append('| %s | | | | | idle max line %.1f dBFS at bin %d, density %.3f |' % (n, r['max_line_0_10kHz_dBFS'], r['max_line_bin'], r['density']))
