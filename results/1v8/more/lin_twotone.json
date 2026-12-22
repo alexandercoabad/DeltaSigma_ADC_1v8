@@ -1,0 +1,10 @@
+{
+ "tone7_dBFS": -10.608018939117583,
+ "tone9_dBFS": -10.60410823661224,
+ "IM3_5_dBc": -71.36401105637302,
+ "IM3_11_dBc": -63.07694051678379,
+ "IM2_2_dBc": -63.63616221043174,
+ "IM2_16_dBc": -51.518724346001875,
+ "SNDR_dB": 51.795970322206166,
+ "note": "two tones 0.1 V each; IM and tone read on single coherent bins (a +-1 bin window would pick up the Hann skirt of the neighbouring tone); dBc relative to the tone"
+}
