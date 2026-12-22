@@ -1,0 +1,2 @@
+{"corner": "fs", "temp": 27.0, "vdd": 1.8, "N": 4096, "M": 9, "osr": 128, "fclk": 1024000.0, "fin": 2250.0, "vref": 0.4, "vin_amp": 0.2, "ideal_clk": 0.0, "real_clk": 1.0, "real_comp": 1.0, "reltol": 0.0001, "SNDR_dB": 61.17389273471562, "ENOB": 9.869417397793294, "amp_dBFS": -6.050886011054555, "SFDR_dB": 64.14890636188291, "vcm": 0.727851223, "out_min": 0.42421541, "out_max": 1.02755087}
+real_fs_9_M9                       M=9   SNDR 61.2 dB  SFDR 64.1 dB  vcm 0.728 V

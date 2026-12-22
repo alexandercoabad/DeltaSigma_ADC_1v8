@@ -1,0 +1,12 @@
+{"corner": "tt", "temp": 27.0, "vdd": 1.8, "N": 4096, "M": 4, "osr": 128, "fclk": 1024000.0, "fin": 1000.0, "vref": 0.4, "vin_amp": 0.2, "SNDR_dB": 56.99509116128225, "ENOB": 9.175264312505357, "amp_dBFS": -6.059932687511253, "SFDR_dB": 60.96703084501972, "vcm": 0.68429225, "out_min": 0.367398552, "out_max": 0.979371835}
+{"corner": "tt", "temp": 27.0, "vdd": 1.8, "N": 4096, "M": 6, "osr": 128, "fclk": 1024000.0, "fin": 1500.0, "vref": 0.4, "vin_amp": 0.2, "SNDR_dB": 61.63366309704351, "ENOB": 9.945791212133475, "amp_dBFS": -6.0599816721967095, "SFDR_dB": 66.56009208000728, "vcm": 0.68429225, "out_min": 0.370704385, "out_max": 0.97988907}
+{"corner": "tt", "temp": 27.0, "vdd": 1.8, "N": 4096, "M": 8, "osr": 128, "fclk": 1024000.0, "fin": 2000.0, "vref": 0.4, "vin_amp": 0.2, "SNDR_dB": 60.47474500558877, "ENOB": 9.753279901260594, "amp_dBFS": -6.0606396658341914, "SFDR_dB": 63.52368830877718, "vcm": 0.68429225, "out_min": 0.367648835, "out_max": 0.977222824}
+{"corner": "tt", "temp": 27.0, "vdd": 1.8, "N": 4096, "M": 10, "osr": 128, "fclk": 1024000.0, "fin": 2500.0, "vref": 0.4, "vin_amp": 0.2, "SNDR_dB": 61.39611006487458, "ENOB": 9.906330575560562, "amp_dBFS": -6.058745252166913, "SFDR_dB": 65.03967138156727, "vcm": 0.68429225, "out_min": 0.367609307, "out_max": 0.979649186}
+{"corner": "tt", "temp": 27.0, "vdd": 1.8, "N": 4096, "M": 12, "osr": 128, "fclk": 1024000.0, "fin": 3000.0, "vref": 0.4, "vin_amp": 0.2, "SNDR_dB": 63.53647098756245, "ENOB": 10.261872257070175, "amp_dBFS": -6.06284928817705, "SFDR_dB": 67.8381141788015, "vcm": 0.68429225, "out_min": 0.36798973, "out_max": 0.978820767}
+{"corner": "tt", "temp": 27.0, "vdd": 1.8, "N": 4096, "M": 13, "osr": 128, "fclk": 1024000.0, "fin": 3250.0, "vref": 0.4, "vin_amp": 0.2, "SNDR_dB": 50.59971829800509, "ENOB": 8.112910016279915, "amp_dBFS": -6.045835848969303, "SFDR_dB": 58.57386712031354, "vcm": 0.68429225, "out_min": 0.366563568, "out_max": 0.977517598}
+retest_tones_M10                   M=10  SNDR 61.4 dB  SFDR 65.0 dB  vcm 0.684 V
+retest_tones_M12                   M=12  SNDR 63.5 dB  SFDR 67.8 dB  vcm 0.684 V
+retest_tones_M13                   M=13  SNDR 50.6 dB  SFDR 58.6 dB  vcm 0.684 V
+retest_tones_M4                    M=4   SNDR 57.0 dB  SFDR 61.0 dB  vcm 0.684 V
+retest_tones_M6                    M=6   SNDR 61.6 dB  SFDR 66.6 dB  vcm 0.684 V
+retest_tones_M8                    M=8   SNDR 60.5 dB  SFDR 63.5 dB  vcm 0.684 V
