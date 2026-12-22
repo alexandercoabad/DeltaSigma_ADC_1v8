@@ -11,7 +11,7 @@ A first-order, single-bit switched-capacitor delta-sigma modulator (OSR 128, 1.0
 | Ideal first-order limit at -6 dBFS | about 60 dB (about 9.7 ENOB) | the loop's own quantization limit; ideal-loop runs 58 to 62 dB (`aux_spread`) |
 | SNDR, schematic, TT 27 C | about 60 dB at tones 5 to 11; some corners 42 to 54 dB (SS, SF, FS, -40 C) | `docs/ALL_TESTS_RESULTS.md` |
 | SNDR, extracted tile, TT | 40.8 to 65.1 dB depending on the tone, mean 51.2 dB (about 8.2 ENOB) | `layout/tile1x2/pex/RESULTS.md` |
-| DC accuracy, extracted | INL within -0.59 to +0.28 LSB (10 bit) at 16 of 17 levels; the 0 V point (1.93 LSB) is ripple-limited and is being re-measured; gain error -0.3 %; input offset about -11 mV | `layout/tile1x2/pex/TESTS_RESULTS.md` |
+| DC accuracy, extracted | INL within -0.59 to +0.28 LSB (10 bit) at 16 of 17 levels; the 0 V point (1.93 LSB) is possibly ripple-limited (not confirmed) and is to be re-measured; gain error -0.3 %; input offset about -11 mV | `layout/tile1x2/pex/TESTS_RESULTS.md` |
 | Supply current, schematic, OTA + bias + switches | 45 uA at TT 27 C (13 uA at -40 C, 101 uA at 110 C) | `all-tests`, `power_*` |
 | Supply current with comparator and clock generator | about 49.5 uA (89 uW), TT 27 C | `all-tests`, `power_tt_real` |
 | Input range | +-0.4 V around the common mode (about 0.68 to 0.70 V) | design |
@@ -34,4 +34,4 @@ Slowly varying signals where DC accuracy matters more than resolution, with gain
 - **Averaging or a longer decimation** in software if more than about 8 ENOB is needed; the loop's own limit at -6 dBFS is about 9.7 ENOB.
 
 ## Not yet known
-Whole-loop thermal noise, device mismatch, supply bounce, wire resistance, the hardened clock generator and its coupling in the loop, and, above all, which extracted capacitor makes the low tones low (`pex-capsearch`). The silicon may behave differently from every number above.
+Whole-loop thermal noise, device mismatch, supply bounce, wire resistance, the hardened clock generator and its coupling in the loop, and, above all, whether the extracted capacitance makes the low tones low and, if so, which capacitor (`pex-capsearch`; the with-capacitor bin-9 runs alone span 41.6 to 63.0 dB). The silicon may behave differently from every number above.
