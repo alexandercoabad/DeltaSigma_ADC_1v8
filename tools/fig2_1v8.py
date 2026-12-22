@@ -50,15 +50,15 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'layout/tile1x2/pex/results/*/pex_*
     j = json.load(open(f)); s = j['SNDR_dB']
     if s != s: s = 58.5            # tt_14: json NaN (band-edge bug), own bin sum
     runs.append((os.path.basename(os.path.dirname(f)), j['corner'], j['M'], s, os.path.basename(os.path.dirname(f)) == 'tt_14'))
-rng2 = {M: np.percentile(ideal(M, 0.2, 150), [5, 95]) for M in range(4, 14)}
+rng2 = {M: np.percentile(ideal(M, 0.2, 300), [5, 95]) for M in range(4, 14)}
 runs = [r for r in runs if r[0] != 'tt_9' and 4 <= r[2] <= 13]   # tt_9 = tt_9_rerun (same run twice); bins 3 and 14 are outside the 4..13 the SNDR script measures correctly
-tt = sorted([r for r in runs if r[1] == 'tt'], key=lambda r: r[2]); co = [r for r in runs if r[1] != 'tt']
+tt = sorted([r for r in runs if r[1] == 'tt'], key=lambda r: r[2]); co = sorted([r for r in runs if r[1] != 'tt'], key=lambda r: ['ss', 'sf', 'fs', 'ff'].index(r[1]))
 xt = list(range(len(tt))); xc = [len(tt) + i for i in range(len(co))]
 ax[3].fill_between(xt, [rng2[r[2]][0] for r in tt], [rng2[r[2]][1] for r in tt], color='0.85', step='mid', label='ideal loop, 5 to 95 % (per bin)')
 for x_ in xc: ax[3].plot([x_, x_], rng2[9], color='0.7', lw=3, solid_capstyle='butt')
-ax[3].plot(xt, [r[3] for r in tt], 'o-', color='C3', ms=3, label='extracted, TT')
+ax[3].plot(xt, [r[3] for r in tt], 'o', color='C3', ms=3.5, label='extracted, TT (one run per bin)')
 ax[3].plot(xc, [r[3] for r in co], 's', color='C2', ms=3.5, label='extracted, corners, bin 9')
 ax[3].set_xticks(xt + xc); ax[3].set_xticklabels([str(r[2]) for r in tt] + [r[1] for r in co], rotation=90, fontsize=5)
-ax[3].set_ylabel('SNDR (dB)'); ax[3].set_xlabel('tone bin (TT) / corner'); ax[3].set_title('(d) all tile runs, $-6$ dBFS', fontsize=6.5); ax[3].set_ylim(35, 92); ax[3].legend(fontsize=5, loc='upper left', frameon=False)
+ax[3].set_ylabel('SNDR (dB)'); ax[3].set_xlabel('tone bin (TT) / corner'); ax[3].set_title('(d) all tile runs, $-6$ dBFS', fontsize=6.5); ax[3].set_ylim(35, 95); ax[3].legend(fontsize=5, loc='upper left', frameon=False)
 for e in ('pdf', 'png'): fig.savefig(os.path.join(ROOT, 'figures/paper_1v8_fig2.' + e), dpi=300)
 print({M: [round(v,1) for v in r] for M, r in rng2.items()}); print('level ideal med', [round(x, 1) for x in med]); print('runs', [(r[0], round(r[3], 1)) for r in runs])
