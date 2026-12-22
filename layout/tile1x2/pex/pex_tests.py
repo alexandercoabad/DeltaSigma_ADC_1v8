@@ -2,6 +2,7 @@
 """More tests on the extracted 1x2 tile (same netlist as run_sndr_pex.py: tile_pex.spice, capacitance only, schematic standard-cell clock generator, ideal vin/vrp/vrn).
 usage: python3 pex_tests.py <case> [corner temp vdd]      (default tt 27 1.8; env NPTS = record length for smoke tests, default 4096; REPO, SKY130PR as in run_pex.sh)
 cases (about 1.8 s per clock cycle on a hosted runner: a 4096-point run takes about 2 h, 'power' about 6 min):
+  speech_<L>                 voice-band test: eight equal tones at bins 2 3 5 7 8 10 12 13 (500 to 3250 Hz), fixed random phases, total RMS L dB below a full-scale sine's RMS (L = 12 loud, 20 normal, 30 quiet speech; crest 7.7 dB). SNDR over 4 kHz and over 1 to 3.5 kHz by least-squares fit of the tones (speech_lib.py); distortion landing on a tone bin counts as signal
   twotone                    bins 7 and 9, 0.1 V each: tone levels, IM3 at bins 5/11, IM2 at bins 2/16
   ampsweep_<V>               bin 5, input amplitude V (0.025 0.05 0.1 0.283 0.35; 0.2 V is tt_5 of pex-1x2): SNDR, SFDR, HD2 (bin 10), HD3 (bin 15)
   level_<V>                  bin 7, amplitude V (0.283 0.04 0.004; 0.2 V is tt_7)
@@ -58,6 +59,10 @@ elif kind == 'level': fft_case(7, float(arg))
 elif kind == 'leak': fft_case(7, 0.2, rleak=float(arg))
 elif kind == 'fclk': fft_case(9, 0.2, fclk=float(arg) * 1e3)
 elif kind == 'sens': fft_case(9, float(arg[1:]) if arg[0] == 'a' else 0.2, vref=float(arg[1:]) if arg[0] == 'v' else 0.4)
+elif kind == 'speech':
+    import speech_lib as sl; L = float(arg); cr, pk = sl.crest_dB(L); assert pk < 0.39, 'peak above the input range'
+    dsm1.netlist = with_vin(sl.expr(L)); t, c, T = sim(N + SKIP + 2, vref=0.4); b = analyze.bits_from(t, c['q'], T, vdd, N, SKIP)
+    res = sl.metrics(b, N); res.update(level_rms_dB_below_fs_sine=L, crest_dB=cr, peak_V=pk, bins=sl.BINS, ones=float((b > 0).mean()), vcm=float(c['vcm'][-1])); save(res, b)
 elif case == 'twotone':
     a = 0.1; f1, f2 = 7 * FC0 / 4096, 9 * FC0 / 4096
     dsm1.netlist = with_vin(f"{a}*sin(2*3.14159265358979*{f1}*time) + {a}*sin(2*3.14159265358979*{f2}*time)")
