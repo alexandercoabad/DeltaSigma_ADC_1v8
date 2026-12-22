@@ -1,0 +1,12 @@
+{
+ "ripple_V": 0.05,
+ "ripple_Hz": 2750.0,
+ "input_referred_V": 0.00016120463224546008,
+ "PSRR_dB": 49.83184974307868,
+ "SNDR_dB_with_ripple": 57.303458217929695,
+ "case": "psrr",
+ "corner": "tt",
+ "temp": 27.0,
+ "vdd": 1.8,
+ "N": 4096
+}

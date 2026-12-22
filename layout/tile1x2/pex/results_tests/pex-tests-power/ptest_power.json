@@ -1,0 +1,13 @@
+{
+ "ncyc": 192,
+ "I_avg_uA": 48.583614218280104,
+ "P_uW": 87.45050559290418,
+ "I_max_uA": 2001.9701499999999,
+ "I_min_uA": -733.2305739999999,
+ "note": "whole extracted loop: OTA, vcm replica, comparator, switches and the schematic standard-cell clock generator",
+ "case": "power",
+ "corner": "tt",
+ "temp": 27.0,
+ "vdd": 1.8,
+ "N": 4096
+}

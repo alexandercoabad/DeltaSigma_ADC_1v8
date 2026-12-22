@@ -1,0 +1,12 @@
+{
+ "density": 0.485595703125,
+ "last16": "0010101010100110",
+ "max_line_0_10kHz_dBFS": -55.26625729468926,
+ "max_line_bin": 38,
+ "max_line_4kHz_band_dBFS": -55.52694751230622,
+ "case": "idle",
+ "corner": "tt",
+ "temp": 27.0,
+ "vdd": 1.8,
+ "N": 4096
+}

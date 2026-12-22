@@ -1,0 +1,2 @@
+default solver gave no result; Gear with 140 min left
+NO RESULT for hards_tm40_5_2048

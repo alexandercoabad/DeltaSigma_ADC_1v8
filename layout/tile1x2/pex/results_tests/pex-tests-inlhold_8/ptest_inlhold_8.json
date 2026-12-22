@@ -1,0 +1,22 @@
+{
+ "levels": [
+  {
+   "index": 8,
+   "level": 0.0,
+   "code_mean": 497.0,
+   "code_std": 2.174229226018436,
+   "code_sem": 0.46354722850843494,
+   "ncodes": 22,
+   "code_min": 489.0,
+   "code_max": 503.0,
+   "ones": 0.4854403409090909,
+   "method": "inlhold"
+  }
+ ],
+ "hold": 3072,
+ "case": "inlhold_8",
+ "corner": "tt",
+ "temp": 27.0,
+ "vdd": 1.8,
+ "N": 4096
+}

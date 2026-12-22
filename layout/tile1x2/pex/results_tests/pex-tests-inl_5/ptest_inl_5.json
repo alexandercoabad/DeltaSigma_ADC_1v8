@@ -1,0 +1,24 @@
+{
+ "levels": [
+  {
+   "index": 5,
+   "level": -0.14625,
+   "code_mean": 310.0,
+   "code_std": 0.0,
+   "ones": 0.302734375
+  },
+  {
+   "index": 11,
+   "level": 0.14625,
+   "code_mean": 683.5,
+   "code_std": 0.5,
+   "ones": 0.66796875
+  }
+ ],
+ "hold": 768,
+ "case": "inl_5",
+ "corner": "tt",
+ "temp": 27.0,
+ "vdd": 1.8,
+ "N": 4096
+}

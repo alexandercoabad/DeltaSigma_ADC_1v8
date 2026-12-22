@@ -1,0 +1,22 @@
+{
+ "levels": [
+  {
+   "index": 8,
+   "level": 0.0,
+   "code_mean": 497.0,
+   "code_std": 0.0,
+   "code_sem": 0.0,
+   "ncodes": 22,
+   "code_min": 497.0,
+   "code_max": 497.0,
+   "ones": 0.4854403409090909,
+   "method": "inldith"
+  }
+ ],
+ "hold": 3072,
+ "case": "inldith_8",
+ "corner": "tt",
+ "temp": 27.0,
+ "vdd": 1.8,
+ "N": 4096
+}
