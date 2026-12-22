@@ -3,6 +3,7 @@ name: pex-tests
 # Cases: see layout/tile1x2/pex/pex_tests.py. Manual run only. 'power' takes about 6 min, every other case about 2 h (inl_<i> about 1.2 h) on a hosted runner.
 # A case may carry a corner: <case>@<tt|ss|ff|sf|fs|t110|tm40>, e.g. ["power@tm40","power@t110","twotone@ss","inl_3@ff"] (default tt). Results are named ptest_<case>_<corner>_<T>_<VDD>.
 # No Magic is needed: tile_pex.spice is committed (run 'pex-1x2' or 'bash layout/tile1x2/pex/run_pex.sh extract' if tile.gds changes).
+# Voice-band test (8 tones 500 to 3250 Hz, speech-like level): ["speech_12","speech_20","speech_30"] (L = dB below a full-scale sine's RMS; about 2 h each). Ideal first-order loop for the same stimulus (median of 40 runs): 55.4 / 42.0 / 28.2 dB over 4 kHz.
 # Default list now: the long-hold / dithered re-measurement of the INL levels around 0 V (inlhold_<i>, inldith_<i>, about 1.5 h each; level index i = 0..16 of the +-0.39 V sweep, 8 = 0 V); the first 28-job list is in the comment below it. GitHub runs 20 at a time. Edit the list in the run dialog to trim it. Results: artifact pex-tests-<case> (layout/tile1x2/pex/sim/ptest_*), plus the merged INL in artifact pex-tests-collected.
 on:
   workflow_dispatch:
