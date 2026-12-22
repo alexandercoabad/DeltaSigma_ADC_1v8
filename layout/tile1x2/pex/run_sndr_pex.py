@@ -1,5 +1,5 @@
 """Closed-loop SNDR of the extracted 1x2 tile (analog part: OTA, Cs/Ci, 6 transmission gates, vcm replica, StrongARM comparator, all routing parasitics of tile.gds)
-with the standard-cell clock generator (schematic, layout/clkgen_sc) driving the phase nets p1a..p2b, cc, and ideal sources for vin, vrp, vrn.
+with the standard-cell clock generator (schematic, layout/clkgen_sc; env CLK=hard: the 94-cell generator as hardened in layout/dec_clk, hardened_clk.py) driving the phase nets p1a..p2b, cc, and ideal sources for vin, vrp, vrn.
 Same arguments as dsm1/sim/run_sndr.py.   env: REPO (repo root), SKY130PR, PEX (default: tile_pex.spice next to this file), CDEC (decimator load on q, F).
 Not in the loop: the decimator and the clock generator inside the hardened macro (their placement and wiring in the tile), wire resistance (capacitance-only extraction)."""
 import os, sys
@@ -7,6 +7,9 @@ REPO = os.environ['REPO']; H = os.path.dirname(os.path.abspath(__file__)); SC = 
 os.environ.setdefault('DEVSET', '1v8')
 sys.path[:0] = [REPO + '/dsm1/sim', REPO + '/analog', REPO + '/common', SC]
 import mylib, cells, clkgen_sc, dsm1
+if os.environ.get('CLK') == 'hard':                           # clock generator as hardened in layout/dec_clk (94 cells incl. the flow's buffers), see hardened_clk.py
+    sys.path.insert(0, H); import hardened_clk
+    clkgen_sc.clockgen_sc = lambda n, clk, vdd='vdda', **k: hardened_clk.clockgen_hard(n, clk, vdd)
 import numpy as np, analyze                                    # save the 4096-bit stream next to the json (sim/pex_<corner>_M<bin>_bits.npy)
 _bf = analyze.bits_from
 def _bits(*a, **k):

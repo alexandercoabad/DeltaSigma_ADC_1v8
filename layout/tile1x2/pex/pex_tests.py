@@ -5,6 +5,7 @@ cases (about 1.8 s per clock cycle on a hosted runner: a 4096-point run takes ab
   twotone                    bins 7 and 9, 0.1 V each: tone levels, IM3 at bins 5/11, IM2 at bins 2/16
   ampsweep_<V>               bin 5, input amplitude V (0.025 0.05 0.1 0.283 0.35; 0.2 V is tt_5 of pex-1x2): SNDR, SFDR, HD2 (bin 10), HD3 (bin 15)
   level_<V>                  bin 7, amplitude V (0.283 0.04 0.004; 0.2 V is tt_7)
+  inlhold_<i> | inldith_<i>  ONE DC level i (0..16) with a long hold (HOLD env, default 3072 clocks = 21 codes after the start-up codes, about 1.5 h): code mean, standard deviation and standard error. inldith adds a 5 mV peak dither at 0.1875 fclk (out of band, removed by the CIC2) that breaks up rational-density ripple. Merge with pex_merge.py (replaces the same level of the short sweep).
   inl_<i>                    DC levels i, i+6, i+12 of the 17-level sweep (+-0.39 V), 768 clocks each, through the CIC2 model; merge with pex_merge.py
   idle                       zero input: bit density and largest line below 10 kHz
   psrr                       50 mV supply ripple at bin 11, input 0.2 V at bin 7
@@ -85,6 +86,14 @@ elif kind == 'inl':
         k = np.array([code10(w) for w in cic2(b)], float)[2:]; out.append(dict(index=i, level=float(lev[i]), code_mean=float(k.mean()), code_std=float(k.std()), ones=float(np.mean(b[256:]))))
         print(out[-1], flush=True)
     save(dict(levels=out, hold=Hc))
+elif kind in ('inlhold', 'inldith'):
+    from cic_model import cic2, code10
+    i = int(arg); lev = np.linspace(-0.39, 0.39, 17); Hc = int(os.environ.get('HOLD', 3072))
+    ex = f"{lev[i]:.6f}" + (f" + 0.005*sin(2*3.14159265358979*{0.1875 * FC0:.6g}*time)" if kind == 'inldith' else '')
+    dsm1.netlist = with_vin(ex); t, c, T = sim(Hc, vref=0.4)
+    b = (np.interp((np.arange(Hc) + 0.4) * T, t, c['q']) > vdd / 2).astype(int).tolist()
+    k = np.array([code10(w) for w in cic2(b)], float)[2:]
+    save(dict(levels=[dict(index=i, level=float(lev[i]), code_mean=float(k.mean()), code_std=float(k.std()), code_sem=float(k.std() / np.sqrt(len(k))), ncodes=int(len(k)), code_min=float(k.min()), code_max=float(k.max()), ones=float(np.mean(b[256:])), method=kind)], hold=Hc))
 elif case == 'power':
     ncyc = int(os.environ.get('NCYC', 192)); T = 1 / FC0
     o = dsm1.netlist; dsm1.netlist = o
