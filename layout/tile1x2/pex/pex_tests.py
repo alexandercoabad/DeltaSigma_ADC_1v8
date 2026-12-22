@@ -62,7 +62,7 @@ elif kind == 'sens': fft_case(9, float(arg[1:]) if arg[0] == 'a' else 0.2, vref=
 elif kind == 'speech':
     import speech_lib as sl; L = float(arg); cr, pk = sl.crest_dB(L); assert pk < 0.39, 'peak above the input range'
     dsm1.netlist = with_vin(sl.expr(L)); t, c, T = sim(N + SKIP + 2, vref=0.4); b = analyze.bits_from(t, c['q'], T, vdd, N, SKIP)
-    res = sl.metrics(b, N); res.update(level_rms_dB_below_fs_sine=L, crest_dB=cr, peak_V=pk, bins=sl.BINS, ones=float((b > 0).mean()), vcm=float(c['vcm'][-1])); save(res, b)
+    res = sl.metrics(b, N); res['SNDR_dB'] = res['SNDR_4k_dB']; res.update(level_rms_dB_below_fs_sine=L, crest_dB=cr, peak_V=pk, bins=sl.BINS, ones=float((b > 0).mean()), vcm=float(c['vcm'][-1])); save(res, b)
 elif case == 'twotone':
     a = 0.1; f1, f2 = 7 * FC0 / 4096, 9 * FC0 / 4096
     dsm1.netlist = with_vin(f"{a}*sin(2*3.14159265358979*{f1}*time) + {a}*sin(2*3.14159265358979*{f2}*time)")
