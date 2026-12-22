@@ -1,17 +1,16 @@
 name: pex-tests
 # The new linearity / power / sensitivity tests on the EXTRACTED 1x2 tile (layout/tile1x2/pex/tile_pex.spice, capacitance only, schematic standard-cell clock generator, ideal vin/vrp/vrn).
 # Cases: see layout/tile1x2/pex/pex_tests.py. Manual run only. 'power' takes about 6 min, every other case about 2 h (inl_<i> about 1.2 h) on a hosted runner.
+# A case may carry a corner: <case>@<tt|ss|ff|sf|fs|t110|tm40>, e.g. ["power@tm40","power@t110","twotone@ss","inl_3@ff"] (default tt). Results are named ptest_<case>_<corner>_<T>_<VDD>.
 # No Magic is needed: tile_pex.spice is committed (run 'pex-1x2' or 'bash layout/tile1x2/pex/run_pex.sh extract' if tile.gds changes).
-# The default list is 28 jobs; GitHub runs 20 at a time. Edit the list in the run dialog to trim it. Results: artifact pex-tests-<case> (layout/tile1x2/pex/sim/ptest_*), plus the merged INL in artifact pex-tests-collected.
+# Default list now: the long-hold / dithered re-measurement of the INL levels around 0 V (inlhold_<i>, inldith_<i>, about 1.5 h each; level index i = 0..16 of the +-0.39 V sweep, 8 = 0 V); the first 28-job list is in the comment below it. GitHub runs 20 at a time. Edit the list in the run dialog to trim it. Results: artifact pex-tests-<case> (layout/tile1x2/pex/sim/ptest_*), plus the merged INL in artifact pex-tests-collected.
 on:
   workflow_dispatch:
     inputs:
       cases:
         description: 'cases (JSON list)'
-        default: >-
-          ["power","twotone","idle","psrr","ampsweep_0.025","ampsweep_0.05","ampsweep_0.1","ampsweep_0.283","ampsweep_0.35","level_0.283","level_0.04","level_0.004",
-          "inl_0","inl_1","inl_2","inl_3","inl_4","inl_5","leak_1e12","leak_1e14","fclk_500","fclk_1500","fclk_2000","fclk_2500",
-          "sens_a0.1995","sens_a0.2005","sens_v0.3990","sens_v0.4010"]
+        default: '["inlhold_7","inlhold_8","inlhold_9","inldith_7","inldith_8","inldith_9"]'
+        # first run (done): power twotone idle psrr ampsweep_{0.025,0.05,0.1,0.283,0.35} level_{0.283,0.04,0.004} inl_0..inl_5 leak_{1e12,1e14} fclk_{500,1500,2000,2500} sens_a{0.1995,0.2005} sens_v{0.3990,0.4010}
 jobs:
   run:
     runs-on: ubuntu-24.04
@@ -28,7 +27,9 @@ jobs:
         run: |
           export REPO=$PWD SKY130PR=$PWD/pdk/skywater-pdk-libs-sky130_fd_pr SIMTMP=$PWD/.simtmp DEVSET=1v8
           mkdir -p $SIMTMP layout/tile1x2/pex/sim
-          python3 layout/tile1x2/pex/pex_tests.py ${{ matrix.case }}
+          case='${{ matrix.case }}'; c=${case%@*}; k=${case#*@}; [ "$k" = "$case" ] && k=tt          # 'power@tm40' = case power at the corner tm40
+          declare -A CR=([tt]="tt 27 1.8" [ss]="ss 125 1.62" [ff]="ff -40 1.98" [sf]="sf 27 1.8" [fs]="fs 27 1.8" [t110]="tt 110 1.8" [tm40]="tt -40 1.8")
+          python3 layout/tile1x2/pex/pex_tests.py $c ${CR[$k]}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

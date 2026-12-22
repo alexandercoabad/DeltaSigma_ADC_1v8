@@ -1,0 +1,83 @@
+name: pex-capsearch
+# Which of the 303 extracted capacitors make the low tones low? (all 303: tt_9 41.64 dB, tt_11 40.76 dB; none: tt_9_n 56.87 dB, tt_11_n 62.21 dB.)  Variants of tile_pex.spice with groups of capacitors removed: layout/tile1x2/pex/capsearch.py.
+# A single extracted run at one tone is one draw from a wide distribution (bin 9: 41.6 to 63.0 dB for a 0.25 % stimulus change, SD 9 dB, TESTS_RESULTS.md), so a group only counts as "the cause" when it moves
+# every stimulus of the list; use amps with 2 or 3 entries for the groups that matter. Stage 1 (defaults): remove one group at a time at bin 9. Stage 2: re-run with groups = the halves of the best group (e.g. net_out.h1, net_out.h2; python3 layout/tile1x2/pex/capsearch.py tree net_out), bins 9 and 11, amps 0.1995, 0.2, 0.2005.
+# Inputs: mode rm (remove the group) | only (keep only the group, remove all others); groups, bins, amps (JSON lists); corner (tt ss ff sf fs t110 tm40); extra = more entries "mode|group|bin|amp|corner" appended to the product.
+# 2 h per job; GitHub runs 20 at a time. Results: artifacts capsearch-<entry> and a table in the run summary (sorted by SNDR).
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'rm or only', default: 'rm' }
+      groups: { description: 'groups (JSON list)', default: '["supply","sig","clock","unnamed","big10","mid","small","net_g","net_out","net_t","net_b","net_vcm","net_q","net_qb","pair_g_out","pair_t_b","blk_comp18_0","blk_ota_core_0"]' }
+      bins: { description: 'tone bins (JSON list)', default: '[9]' }
+      amps: { description: 'amplitudes in V (JSON list)', default: '[0.2]' }
+      corner: { description: 'corner', default: 'tt' }
+      extra: { description: 'extra entries (JSON list of "mode|group|bin|amp|corner")', default: '["rm|all|9|0.1995|tt","rm|all|9|0.2005|tt"]' }
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env: { MODE: '${{ inputs.mode }}', GROUPS_: '${{ inputs.groups }}', BINS: '${{ inputs.bins }}', AMPS: '${{ inputs.amps }}', CORNER: '${{ inputs.corner }}', EXTRA: '${{ inputs.extra }}' }
+        run: |
+          python3 - <<'P'
+          import os, json, subprocess, sys
+          sys.path.insert(0, 'layout/tile1x2/pex'); import capsearch
+          lines, caps = capsearch.load(); L = lambda k: json.loads(os.environ[k])
+          ent = ['%s|%s|%s|%s|%s' % (os.environ['MODE'], g, b, a, os.environ['CORNER']) for g in L('GROUPS_') for b in L('BINS') for a in L('AMPS')] + L('EXTRA')
+          for e in ent:                                           # fail early on a bad group name, and show what each variant removes
+              m, g = e.split('|')[:2]; n = len(capsearch.group(g, caps)); print('%-50s %d caps' % (e, n))
+              assert m in ('rm', 'only') and (n > 0 or g == 'none'), 'bad entry ' + e
+          open(os.environ['GITHUB_OUTPUT'], 'a').write('matrix=' + json.dumps(ent) + '\n')
+          P
+  run:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy
+      - run: make pdk
+      - name: run
+        run: |
+          IFS='|' read -r mode grp bin amp corner <<< "${{ matrix.entry }}"
+          bash layout/tile1x2/pex/capsearch_run.sh $mode $grp $bin $amp $corner
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capsearch-${{ strategy.job-index }}
+          path: |
+            layout/tile1x2/pex/sim/cs_*.json
+            layout/tile1x2/pex/sim/cs_*_bits.npy
+            layout/tile1x2/pex/sim/cs_*_solver.txt
+          if-no-files-found: warn
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: 'capsearch-*' }
+      - run: |
+          python3 - <<'P'
+          import glob, json, os, re
+          rows = []
+          for f in sorted(glob.glob('all/*/cs_*_M*.json')):
+              n = os.path.basename(f)
+              if n.endswith('_cap.json'): continue
+              r = json.load(open(f)); c = json.load(open(f[:-5] + '_cap.json')) if os.path.exists(f[:-5] + '_cap.json') else {}
+              rows.append((r['SNDR_dB'], '| %s | %s | %s | %s | %.2f | %.2f |' % (n[3:-5], c.get('caps_removed', ''), c.get('fF_removed', ''), c.get('fF_kept', ''), r['SNDR_dB'], r['SFDR_dB'])))
+          out = ['| variant | caps removed | fF removed | fF kept | SNDR dB | SFDR dB |', '|---|---|---|---|---|---|'] + [x[1] for x in sorted(rows, reverse=True)]
+          out.append('\nreferences (tt, bin 9): all 303 capacitors 41.64 dB (0.1995 V: 63.01, 0.2005 V: 50.90), none 56.87 dB.')
+          open(os.environ['GITHUB_STEP_SUMMARY'], 'w').write('\n'.join(out) + '\n'); print('\n'.join(out))
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: capsearch-collected, path: all }

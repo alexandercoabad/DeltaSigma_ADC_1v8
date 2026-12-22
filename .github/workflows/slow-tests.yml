@@ -1,0 +1,50 @@
+name: slow-tests
+# Long schematic-level cases that did not finish before (std_ss_9, std_sf_9, std_fs_9: empty logs, job limit) and the clock generator AS HARDENED in layout/dec_clk in the loop. Cases: tools/slow_1v8.sh (header).
+# std_* = standard-cell clock generator (86 cells), hards_* = hardened clock generator (94 cells, no wire parasitics), <...>_2048 = 2048-point record (half the run time, tone bin up to 7).
+# Each job has a 340 min budget: default solver for up to 200 min, then Gear. Manual run: Actions > slow-tests > Run workflow. Results: artifacts slow-<case> (results/1v8/slow/*) and one summary table.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'cases (JSON list)'
+        default: '["std_ss_9","std_sf_9","std_fs_9","std_ss_5_2048","std_sf_5_2048","std_fs_5_2048","std_tm40_5_2048","std_t110_9","hards_tt_9","hards_tt_7","hards_ss_9","hards_ff_9","hards_sf_9","hards_fs_9","hards_tm40_5_2048"]'
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy python3-matplotlib
+      - run: make pdk
+      - run: bash tools/slow_1v8.sh ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: slow-${{ matrix.case }}
+          path: results/1v8/slow/*
+          if-no-files-found: warn
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: 'slow-*' }
+      - run: |
+          python3 - <<'P'
+          import glob, json, os
+          rows = ['| run | tone bin | N | SNDR dB | SFDR dB | solver |', '|---|---|---|---|---|---|']
+          for f in sorted(glob.glob('all/*/*_M*.json')):
+              r = json.load(open(f)); sv = f[:-5] + '_solver.txt'
+              rows.append('| %s | %s | %s | %.2f | %.2f | %s |' % (os.path.basename(f)[:-5], r['M'], r['N'], r['SNDR_dB'], r['SFDR_dB'], open(sv).read().strip() if os.path.exists(sv) else ''))
+          for d in sorted(glob.glob('all/*')):
+              if not glob.glob(d + '/*_M*.json'): rows.append('| %s | NO RESULT | | | | |' % os.path.basename(d))
+          open(os.environ['GITHUB_STEP_SUMMARY'], 'w').write('\n'.join(rows) + '\n'); print('\n'.join(rows))
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: slow-collected, path: all }
