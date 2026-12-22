@@ -22,7 +22,8 @@ expect = 512 + droop*512*(A/Vref)*np.sin(2*np.pi*fin*tin)
 err = code[2:] - expect[2:]; rms = float(np.sqrt(np.mean(err**2)))
 os.makedirs(os.path.join(ROOT, 'figures/demo'), exist_ok=True)
 np.savetxt(os.path.join(ROOT, 'figures/demo/demo_data_1v8_M%d.csv' % M), np.c_[kk, code, expect], delimiter=',', header='output_index,rtl_code10,ideal_code', fmt=['%d', '%d', '%.2f'], comments='')
-P = int(round(1/fin/T)); n0 = P; kb = np.arange(n0, n0+P); tb = (kb-n0)*T*1e6
+P = int(round(1/fin/T)); n0 = int(round(2/fin/T - start - 0.4));  # window starts where the input sine crosses zero going up, so panel (a) shows a sine
+kb = np.arange(n0, n0+P); tb = (kb-n0)*T*1e6
 x = A*np.sin(2*np.pi*fin*(start + kb + 0.4)*T)
 plt.rcParams.update({'font.size': 7, 'axes.linewidth': 0.6})
 fig, ax = plt.subplots(2, 1, figsize=(3.45, 3.9), constrained_layout=True, gridspec_kw=dict(height_ratios=[1, 1.1]))
