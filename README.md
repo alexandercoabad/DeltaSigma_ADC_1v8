@@ -29,7 +29,7 @@ Modulator (OTA = self-biased inverter, WN/WP 20/20 um, L 0.5 um; Cs 2 pF, Ci 4 p
 | `layout/dec_clk/` | hardened decimator + clock generator macro and its crop for the tile |
 | `layout/ota`, `vcm`, `comparator`, `tg`, `mim` | analog blocks, each with DRC/LVS |
 | `docs/` | `info.md` (Tiny Tapeout page), `SIZING_1V8.md`, `PORT_STATUS.md`, `TT_PORT_NOTES.md` |
-| `paper/` | the SMACD paper (4 pages). It still describes the 2x2 tile with the custom clock generator and has not been updated for the 1x2 tile |
+| `paper/` | the SMACD paper (4 pages), updated 22 Dec 2026 for the 1.8 V 1x2 tile, the hardened macro and the extracted results (single runs; the open questions are stated in it). The PDF is built from `paper_main.tex`; check the page count after any edit |
 | `.github/workflows/` | `gds` (precheck), `ci`/`pipeline` (checks), `pex-1x2` (extracted SNDR, manual, about 2 h per case), `std-clk`, `retest`, `extra-tests` (manual) |
 
 ## Reproduce

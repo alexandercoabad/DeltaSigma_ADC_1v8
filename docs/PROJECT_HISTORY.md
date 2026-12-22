@@ -102,4 +102,4 @@ See `docs/MORE_TESTS_RESULTS.md`. Headlines: a 0.5 % change of the input amplitu
 * Keep failed attempts in the record (the hand-routed standard-cell clock generator, the timed-out runs): they explain why the final structure is what it is.
 
 ## 8. Where things are
-`README.md` (status), `docs/info.md` (Tiny Tapeout page), `docs/SIZING_1V8.md` and `docs/OTA_SIZING.md` (sizing evidence), `docs/PORT_STATUS.md` and `docs/TT_PORT_NOTES.md` (porting notes), `docs/README_3v3_history.md` (previous README with the 3.3 V results), `layout/tile1x2/` (tile, checks, extraction), `layout/dec_clk/` (hardened macro), `paper/` (4-page paper, not yet updated for the 1x2 tile).
+`README.md` (status), `docs/info.md` (Tiny Tapeout page), `docs/SIZING_1V8.md` and `docs/OTA_SIZING.md` (sizing evidence), `docs/PORT_STATUS.md` and `docs/TT_PORT_NOTES.md` (porting notes), `docs/README_3v3_history.md` (previous README with the 3.3 V results), `layout/tile1x2/` (tile, checks, extraction), `layout/dec_clk/` (hardened macro), `paper/` (4-page paper, updated 22 Dec 2026 for the 1x2 tile; later runs are not in it).
