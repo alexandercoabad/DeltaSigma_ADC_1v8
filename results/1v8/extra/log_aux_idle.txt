@@ -1,0 +1,1 @@
+idle {"density": 0.48828125, "last16": "0101010101010101", "max_line_0_10kHz_dBFS": -65.43375848230215, "max_line_bin": 38, "max_line_4kHz_band_dBFS": -69.17591105681089}

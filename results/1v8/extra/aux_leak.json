@@ -1,0 +1,17 @@
+{
+ "1e+10": {
+  "SNDR_dB": 58.15087031328025,
+  "identical_bits": 4096,
+  "first400_identical": true
+ },
+ "1e+12": {
+  "SNDR_dB": 62.11563654717523,
+  "identical_bits": 3328,
+  "first400_identical": false
+ },
+ "1e+14": {
+  "SNDR_dB": 57.870136460074576,
+  "identical_bits": 2960,
+  "first400_identical": false
+ }
+}
