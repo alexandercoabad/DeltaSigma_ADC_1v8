@@ -1,4 +1,4 @@
-# Extracted 1x2 tile: closed-loop SNDR (GitHub Actions `pex-1x2`, 4 cases)
+# Extracted 1x2 tile: closed-loop SNDR (GitHub Actions `pex-1x2`, 15 results and 1 case without result)
 
 What was simulated: `tile.gds` of the 1x2 tile without the hardened decimator macro, Magic flat extraction with substrate and coupling capacitance (303 capacitors, no wire resistance), the standard-cell clock generator as a **schematic** on the phase nets, ideal vin/vrp/vrn, 10 GOhm out-g leak, 4096 samples, 0.2 V sine (-6 dBFS), OSR 128, 1.024 MHz. See `README.md` in this folder for the exact setup and what is not modelled. Raw files: `results/<case>/` (json, spectrum `_P.npy`, 120-cycle sanity log, cap report).
 
@@ -14,18 +14,18 @@ What was simulated: `tile.gds` of the 1x2 tile without the hardened decimator ma
 | tt_11 | tt / 27 C / 1.8 V | 11 (2750) | 40.76 | 49.09 | broadband, highest at bins 13 to 16 |
 | tt_12 | tt / 27 C / 1.8 V | 12 (3000) | 48.97 | 57.49 | |
 | tt_13 | tt / 27 C / 1.8 V | 13 (3250) | 65.05 | 66.83 | cleanest run so far |
-| tt_14 | tt / 27 C / 1.8 V | 14 (3500) | json: NaN (script bug at the band edge), 58.5 from my own bin sum | 67.54 | see note below |
+| tt_14 | tt / 27 C / 1.8 V | 14 (3500) | 62.23 (recomputed, see note; the json says NaN) | 67.54 | band-edge tone, see note below |
 | ss_9 | ss / 125 C / 1.62 V | 9 (2250) | 60.05 | 65.08 | |
 | fs_9 | fs / 27 C / 1.8 V | 9 (2250) | 60.09 | 65.02 | |
 | sf_9 | sf / 27 C / 1.8 V | 9 (2250) | 57.85 | 61.23 | |
-| ff_9 | ff / 27 C / 1.8 V | 9 (2250) | no result | | hit the run limit; only the 120-cycle sanity log exists |
+| ff_9 | ff / -40 C / 1.98 V | 9 (2250) | 58.59 | 62.22 | second run (artifacts `pex-ff_9`, two identical copies; the first attempt had hit the run limit, `results/ff_9_noresult`) |
 
-The loop runs in all four cases: bit density 0.66 over the first 120 cycles (the input is on the rising part of the tone, expected 0.5 + 0.25 sin), `out` 0.22 to 1.13 V, vcm 0.66 to 0.74 V over these corners.
+The loop ran in the first four cases: bit density 0.66 over the first 120 cycles (the input is on the rising part of the tone, expected 0.5 + 0.25 sin), `out` 0.22 to 1.13 V, vcm 0.66 to 0.74 V over these corners.
 
 ## Read this before quoting the numbers
-* **tt SNDR depends strongly on the tone: 11 tones from bin 3 to 14 give 40.8 to 65.1 dB (median 49.7, mean 51.1).** Bins 9 (41.64, reproduced exactly on a second run), 11 (40.76), 3 (43.14) and 6 (44.89) are all low, bins 13 (65.05), 10 (58.97) and 14 (about 58.5) are high. So bin 9 is **not an isolated outlier**: the extracted tile's tt SNDR is, at this level of testing, a wide distribution over tones and not a single number. All runs used the default solver. The low cases show extra noise spread over the band, not a single spur, and I have not found the mechanism. For comparison, the schematic of the same loop at a 1 MHz clock gives 59.9 / 59.1 / 60.6 / 62.5 dB at bins 5 / 7 / 9 / 11 (`docs/MORE_TESTS_RESULTS.md`), against 55.3 / 55.5 / 41.6 / 40.8 on the extracted tile, so at some tones the extracted tile is 5 to 20 dB worse than its schematic. The schematic's own sensitivity to a 0.5 % change of the stimulus (SD 2.6 dB) is far smaller than this tone-to-tone spread of the extracted tile (SD about 8 dB), so chaos alone, as measured at the schematic, does not explain it. Candidate causes (none tested): the clock coupling into vcm (cc to vcm 4.3 fF), the 194 fF g-to-out coupling, the 10 GOhm leak and a start-up transient of the extracted netlist. The amplitude-perturbation cases (`tt_9_a0.199` and so on) are the next test.
-* **tt_14's json SNDR is NaN.** A bug in the SNDR calculation when the tone is near the band edge; the SFDR (67.54 dB) is valid, and my own bin sum gives about 58.5 dB. The script should be fixed before this number is quoted.
-* Single runs. Several dB of run-to-run spread is normal for this loop in the earlier work, so do not rank 60.05 against 60.09 dB, and do not read the ss/fs results as a corner guarantee. ff (no result: run limit), -40 C and 110 C were not usable or not run.
+* **tt SNDR depends strongly on the tone: 11 tones from bin 3 to 14 give 40.8 to 65.1 dB (median 49.7, mean 51.5).** Bins 9 (41.64, reproduced exactly on a second run), 11 (40.76), 3 (43.14) and 6 (44.89) are all low, bins 13 (65.05), 14 (62.2, band edge), 10 (58.97) and 5/7 (55.3/55.5) are high or moderate. So bin 9 is **not an isolated outlier**: the extracted tile's tt SNDR is, at this level of testing, a wide distribution over tones and not a single number. All runs used the default solver. The low cases show extra noise spread over the band, not a single spur, and I have not found the mechanism. For comparison, the schematic of the same loop at a 1 MHz clock gives 59.9 / 59.1 / 60.6 / 62.5 dB at bins 5 / 7 / 9 / 11 (`docs/MORE_TESTS_RESULTS.md`), against 55.3 / 55.5 / 41.6 / 40.8 on the extracted tile, so at some tones the extracted tile is 5 to 20 dB worse than its schematic. The schematic's own sensitivity to a 0.5 % change of the stimulus (SD 2.6 dB) is far smaller than this tone-to-tone spread of the extracted tile (SD about 8 dB), so chaos alone, as measured at the schematic, does not explain it. Candidate causes (none tested): the clock coupling into vcm (cc to vcm 4.3 fF), the 194 fF g-to-out coupling, the 10 GOhm leak and a start-up transient of the extracted netlist. The amplitude-perturbation cases (`tt_9_a0.199` and so on) are the next test.
+* **tt_14's json SNDR is NaN.** `analyze.sndr` subtracted the full 7-bin tone window from the in-band power, but for a tone at bin 14 the window reaches bin 17, above the 16-bin band, so the noise came out negative. Fixed in `dsm1/sim/analyze.py` (the tone window is cut at the band edge for the noise sum); results for tones up to bin 13 are unchanged (tt_13 still 65.05 dB). Recomputed from the saved bits: tt_14 = 62.23 dB, SFDR 67.54 dB. A tone at the band edge loses the part of its Hann skirt above the band, so treat this value as less reliable than the others (my earlier hand bin sum gave 58.5 dB, with another window convention).
+* Single runs. Several dB of run-to-run spread is normal for this loop in the earlier work, so do not rank 60.05 against 60.09 dB, and do not read the ss/fs results as a corner guarantee. -40 C and 110 C were not run.
 * Capacitance only: no wire resistance, no mismatch, no noise, no supply bounce. The decimator and the clock generator's own layout are not in the extracted loop (clock generator = schematic).
 * Nothing here is silicon.
 
@@ -34,5 +34,21 @@ The loop runs in all four cases: bit density 0.66 over the first 120 cycles (the
 * t to b (Cs = 2 pF): 96 fF (+4.8 %), the same percentage, so Cs/Ci is unchanged to first order.
 * out: 67 fF to substrate; b 28 fF; t 12 fF; vcm 12 fF; the largest clock-to-signal coupling is cc to vcm, 4.3 fF.
 
+## Extracted tile against the schematic, tone by tone (tt, 27 C, 1.8 V)
+| tone bin | extracted tile (`pex-1x2`) | schematic, ideal comparator and clock |
+|---|---|---|
+| 5 | 55.31 | 59.9 (1.0 MHz clock, `fclk_1000`) |
+| 6 | 44.89 | 61.6 (`retest_tones`, Gear) |
+| 7 | 55.50 | 59.1 (1.0 MHz clock) |
+| 8 | 49.70 | 60.5 (`retest_tones`) |
+| 9 | 41.64 | 60.6 (1.0 MHz clock) |
+| 10 | 58.97 | 61.4 (`retest_tones`) |
+| 11 | 40.76 | 62.5 (1.0 MHz clock) |
+| 12 | 48.97 | 63.5 (`retest_tones`) |
+| 13 | 65.05 | 50.6 (`retest_tones`) |
+| mean of these nine | 51.2 | 60.0 |
+
+The extracted tile is lower on average by about 9 dB and lower at 8 of the 9 tones (bin 13 is the exception, and 10, 5 and 7 are within 2 to 4.6 dB). The schematic column mixes a 1.0 MHz clock (not the 1.024 MHz of the tile runs) and the Gear solver, so it is indicative. The ideal first-order loop alone spreads by SD 2.2 to 3.4 dB over 300 random starts (`aux_spread`), and the schematic's tt bin 9 moves by 6.9 dB for a 0.5 % stimulus change (`sens_tt9`); neither comes near a 20 dB difference at bins 9 and 11. Candidate causes that would need a test (none has been run): the extracted wiring capacitance (4.8 % more on g/out and on Cs), the phase-to-signal coupling, the standard-cell clock generator's timing against the schematic custom clock (the schematic with the standard-cell clock gives 58.5 dB at tt bin 9, `std_tt_9`, so the clock alone is not it). `layout/tile1x2/pex/pex_tests.py` has a `sens_*` and a 4-case `fclk_*` set for the extracted tile to look at this.
+
 ## Not yet run on the extracted tile
-The new tests (`more-tests`, results in `docs/MORE_TESTS_RESULTS.md`) ran on the schematic, except `dec_pex` which uses the bit streams above. INL, two-tone, amplitude sweep, power and the stimulus-sensitivity test (amplitude 0.1990 to 0.2010 V at tt bin 9) have not been run on the extracted tile; that needs the `pex-1x2` workflow extended with these stimuli.
+Prepared but not run: workflow `pex-tests` (`layout/tile1x2/pex/pex_tests.py`): power, two-tone, idle, PSRR, amplitude sweep (HD2/HD3), level, INL (6 parallel jobs, merged by `pex_merge.py`), leak, clock frequency and the stimulus-sensitivity runs on the extracted netlist. Until its results exist, no INL, IM3, HD or power figure applies to the layout. Schematic-level results of the same tests: `docs/ALL_TESTS_RESULTS.md`.

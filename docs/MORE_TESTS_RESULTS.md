@@ -51,5 +51,5 @@ The RTL (Icarus) and the CIC2 model agree exactly on all 128 output words and on
 
 No setup or hold violation at any of the nine corners; total negative slack 0. The smallest margin is hold at ff, 0.117 ns. These are the flow's pre-silicon estimates with its own extraction, for the macro including its clock generator; they say nothing about the analog tile, and the dead time between clock phases is still not reported.
 
-## 6. Not yet run (cases exist in `more-tests`, no result received)
-`lin_twotone`, `lin_ampsweep`, `lin_inlcode` (two-tone IM, HD2/HD3 against amplitude, INL), `power_*`, `sens_std_tt9`, `sfdr_pex` (seconds, no ngspice). None of these has been run on the extracted tile either: the new tests so far ran on the schematic, and running them on the extracted tile needs the `pex-1x2` workflow extended with the stimuli.
+## 6. Results that arrived later (workflow `all-tests`, 22 Dec 2026)
+`lin_twotone`, `lin_ampsweep`, `lin_inlcode`, `power_*` and `sfdr_pex` have run; the numbers are in `docs/ALL_TESTS_RESULTS.md`, together with the corner, supply, amplitude, mismatch and `aux_*` tests. Still not run: `sens_std_tt9`, and `std_ss_9`, `std_sf_9`, `std_fs_9` (no result: the jobs did not finish). None of the new tests has been run on the extracted tile; the workflow `pex-tests` (`layout/tile1x2/pex/pex_tests.py`) is prepared for that.

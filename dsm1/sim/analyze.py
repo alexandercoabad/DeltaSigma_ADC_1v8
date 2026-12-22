@@ -8,11 +8,11 @@ def sndr(bits, M, N, osr, nsig=3):
     sig = P[M-nsig:M+nsig+1].sum()
     band = P[1:nb+1].copy()
     inband = band.sum()
-    noise = inband - sig
+    noise = inband - P[M-nsig:min(M+nsig, nb)+1].sum()      # tone bins inside the band only: for M > nb-nsig (13) part of the window lies above the band edge and 'inband - sig' went negative (NaN)
     # tone amplitude relative to full scale (bit amplitude 1), by Parseval over the tone's window bins
     A = 2*np.sqrt(sig/(N*np.sum(w**2)))
     # worst spur in band (excluding tone), for SFDR
-    mask = np.ones(nb+1, bool); mask[0]=False; mask[max(M-nsig,0):M+nsig+1]=False
+    mask = np.ones(nb+1, bool); mask[0]=False; mask[max(M-nsig,0):min(M+nsig, nb)+1]=False
     spur = P[:nb+1][mask].max()
     return dict(SNDR=10*np.log10(sig/noise), amp_dBFS=20*np.log10(A), SFDR=10*np.log10(sig/spur),
                 ENOB=(10*np.log10(sig/noise)-1.76)/6.02, nb=nb, P=P)
