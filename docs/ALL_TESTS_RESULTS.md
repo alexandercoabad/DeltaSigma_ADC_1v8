@@ -136,7 +136,7 @@ The OTA is self-biased, so the current follows temperature strongly (13 uA at -4
 
 ## What this run did not cover
 
-* The extracted tile (workflow `pex-tests`, `layout/tile1x2/pex/pex_tests.py`): INL, two-tone, amplitude sweep, power and the sensitivity runs for the extracted netlist are prepared but not run.
+* The extracted tile: these tests have since run (workflow `pex-tests`), see `layout/tile1x2/pex/TESTS_RESULTS.md`.
 * `std_ss_9`, `std_sf_9`, `std_fs_9` (no result), the standard-cell clock generator at -40 C and 110 C, `sens_std_tt9`.
 * Mismatch Monte Carlo (not supported by this PDK model set; `capmm` is the substitute), noise, supply bounce, wire resistance.
 

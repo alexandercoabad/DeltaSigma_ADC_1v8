@@ -67,10 +67,11 @@ Extracted 1x2 tile, 4096 samples, 0.2 V sine, clock generator as schematic, idea
 |---|---|
 | tt 27 C 1.8 V, bin 7 | 55.50 dB |
 | tt 27 C 1.8 V, bins 3 / 5 / 6 / 8 / 10 / 11 / 12 / 13 | 43.14 / 55.31 / 44.89 / 49.70 / 58.97 / 40.76 / 48.97 / 65.05 dB |
-| tt 27 C 1.8 V, bin 14 | SNDR NaN in the json (script bug); about 58.5 dB by my own bin sum |
+| tt 27 C 1.8 V, bin 14 | json NaN (script bug at the band edge, fixed); recomputed 62.23 dB, less reliable at the band edge |
+| tt 27 C 1.8 V, bins 9 / 11 without the 303 parasitic capacitors | 56.87 / 62.21 dB |
 | tt 27 C 1.8 V, bin 9 | 41.64 dB (reproduced exactly on a second run; unexplained, see 5) |
 | sf 27 C 1.8 V, bin 9 | 57.85 dB |
-| ff, bin 9 | no result (run limit) |
+| ff -40 C 1.98 V, bin 9 | 58.59 dB (the first attempt hit the run limit) |
 | ss 125 C 1.62 V, bin 9 | 60.05 dB |
 | fs 27 C 1.8 V, bin 9 | 60.09 dB |
 
@@ -79,10 +80,10 @@ Extraction: summing node g couples 194 fF to out (4.8 % of Ci) and t to b 96 fF 
 For comparison, the 3.3 V half-size tile, extracted layout, single runs: tt bin 7 56.06 dB, ss 51.15 dB, ff 57.99 dB. The 3.3 V numbers also spread by several dB; sf 50.1, fs 51.7, tt 110 C 47.8 dB.
 
 ## 5. Known problems and open questions
-* **Tone dependence of the extracted tile (tt).** 11 tones from bin 3 to 14 give 40.8 to 65.1 dB (median 49.7, mean 51.1). Bin 9 (41.64 dB, reproduced exactly) is one of several low tones (3, 6, 9, 11), so it is not an outlier. The schematic at 1 MHz gives about 60 dB at bins 5 to 11, so at some tones the extracted tile is 5 to 20 dB worse. The schematic's sensitivity to a tiny stimulus change (SD 2.6 dB) does not explain a spread this large, so chaos alone is not a sufficient explanation. The low runs show extra noise over the band, not a spur. Mechanism not identified; candidates (untested): clock coupling into vcm (4.3 fF), 194 fF g-to-out coupling, the 10 GOhm leak, start-up transient. Any SNDR claim for this tile must be a range over tones. Next test: amplitude perturbation on the extracted tile.
+* **Tone dependence of the extracted tile (tt).** 11 tones from bin 3 to 14 give 40.8 to 65.1 dB (median 49.7, mean 51.5; mean 51.2 over bins 5 to 13). Bin 9 (41.64 dB, reproduced exactly) is one of several low tones (3, 6, 9, 11), so it is not an outlier. The schematic at 1 MHz gives about 60 dB at bins 5 to 11, so at some tones the extracted tile is 5 to 20 dB worse. The schematic's sensitivity to a tiny stimulus change (SD 2.6 dB) is much smaller than the extracted tile's (bin 9, +-0.25 % amplitude or vref: 63.0/50.9/42.1/44.3 dB, SD 9.0). **Removing the 303 parasitic capacitors from the same netlist gives 56.9 dB at bin 9 and 62.2 dB at bin 11 (41.6 and 40.8 with them)**, so the extracted capacitance causes the low tones, not the comparator, the clock generator netlist (58.5 dB in a schematic loop at bin 9), the solver or the 10 GOhm leak (bin 7: 53.3 and 51.6 dB with 1 and 100 TOhm). The capacitor responsible is not identified (candidates, untested: 194 fF g-to-out, cc-to-vcm 4.3 fF). The low runs show extra noise over the band, not a spur. Any SNDR claim for this tile must be a range over tones. Details: `layout/tile1x2/pex/TESTS_RESULTS.md`.
 * **Corners.** Some SS/SF/FS/-40 C points fall below the minimum of the ideal first-order loop at the schematic level; cause not found.
-* **Clock generator in the loop.** The real hardened clock generator's phase timing (dead time between phases, overlap) is not in the hardening reports, so the SNDR with it is not measured. The `std-clk-1v8` run (schematic standard-cell clock generator) hit the 5 h limit in all 8 cases with no result.
-* **Tests not yet run, and none yet on the extracted tile.** The `more-tests` results of 22 Dec (sensitivity, clock sweep, decimated SNDR, RTL check, setup/hold; `docs/MORE_TESTS_RESULTS.md`) are schematic-level except the decimated SNDR of the extracted bit streams. INL, two-tone, amplitude sweep and power have not been run at all, and running any of these on the extracted tile needs the `pex-1x2` workflow extended with the stimuli.
+* **Clock generator in the loop.** The real hardened clock generator's phase timing (dead time between phases, overlap) is not in the hardening reports, so the SNDR with it is not measured. The schematic standard-cell clock generator in the loop finished for tt and ff at bin 9 (58.49 and 60.37 dB); std_ss, std_sf and std_fs have no result.
+* **Tests on the extracted tile (22 Dec, workflow `pex-tests`).** INL (max 1.93 LSB at 0 V, gain -0.28 %), two-tone (IM3 -72/-56 dBc), amplitude sweep (flat near 50 dB above -12 dBFS where the schematic reaches 67 dB), level (-40 dBFS: 14 dB, like the ideal loop), clock sweep, power (48.6 uA, 87.5 uW), PSRR (49.8 dB) and idle are in `layout/tile1x2/pex/TESTS_RESULTS.md`; the schematic versions are in `docs/ALL_TESTS_RESULTS.md`. Still not run: the hardened clock generator in the loop, std_ss/sf/fs, extracted-tile tests at other corners.
 * **Level -40 dBFS.** 31 dB on this tile against 8.2 dB on the 3.3 V tile; not investigated.
 * **Not modelled anywhere:** wire resistance in the 1.8 V runs, mismatch, thermal noise of the whole loop, supply bounce, ESD, power-up of the real supplies. No silicon.
 * **Single runs.** This loop is chaotic: the same design gives several dB of spread with tone, start phase, solver and junction-area handling. Differences of a few dB are not rankable.
