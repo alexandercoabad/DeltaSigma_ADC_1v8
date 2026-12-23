@@ -1,6 +1,6 @@
 # Project history and design rationale: Sky130 delta-sigma ADC (SMACD 2027 entry)
 
-Author: Alexander Co Abad, Department of Electronics, Computer and Electrical Engineering, De La Salle University, Manila. Written 21 Dec 2026 as long-form documentation that the 4-page paper cannot hold. Every number below comes from a file in one of the three repositories (paths given); nothing here is a silicon result. Where something is not measured, it says so.
+Author: Alexander Co Abad, Department of Electronics, Computer and Electrical Engineering, De La Salle University, Manila. Written 21 Dec 2026, updated 23 Dec 2026, as long-form documentation that the 4-page paper cannot hold. Every number below comes from a file in one of the three repositories (paths given); nothing here is a silicon result. Where something is not measured, it says so.
 
 ## 1. What the project is
 
@@ -58,6 +58,8 @@ Schematic-level go/no-go (`docs/SIZING_1V8.md`, single runs): the SNDR is the sa
 4. **Hardened macro.** The CIC2 decimator and the standard-cell clock generator were hardened together by the Tiny Tapeout flow (`layout/dec_clk`, 3473 instances, 45 % utilization): precheck 19/19, gate-level test 4/4, all 72 delay cells survived, hold buffers only in the decimator, clock-to-comparator arrival 58.5 ns at ss.
 5. **1x2 tile.** The 87 um high cropped macro sits on the top of the tile, the analog blocks below. The precheck first failed 17/19 on the power pins: the Verilog still declared VAPWR, and the VDPWR/VGND met4 ports did not reach within 10 um of the top edge. After fixing both (rails y = 4 to 221.76 um), the precheck passed 19/19.
 6. **Extraction and loop simulation.** Magic extraction of the analog part of the tile (capacitance only, 303 capacitors) and closed-loop SNDR runs through GitHub Actions (`layout/tile1x2/pex/`).
+7. **Further tests on the extracted tile (22 to 23 Dec).** `pex-tests` (INL, two-tone, amplitude, level, clock, power, PSRR), `pex-corners`, `pex-capsearch` (18 capacitor groups removed one at a time) and `pex-hardclk` (the hardened clock generator's gate-level netlist in the loop). Their findings are in section 5.
+8. **Sign-off on the final commit (23 Dec, 03c9833).** Precheck 19/19 (`gds` #153), `ci` #152 green, `pipeline` #43 green including the `tile1v8` job (flat LVS 6137 devices, 3080 nets, 6 of 6 negatives detected, TILE CHECK PASS). The paper (4 pages) was rebuilt with IEEEtran.
 
 ## 4. Results so far (all simulation, single runs)
 
@@ -75,15 +77,27 @@ Extracted 1x2 tile, 4096 samples, 0.2 V sine, clock generator as schematic, idea
 | ss 125 C 1.62 V, bin 9 | 60.05 dB |
 | fs 27 C 1.8 V, bin 9 | 60.09 dB |
 
+Same extracted tile with the gate-level netlist of the hardened clock generator in the loop (`layout/tile1x2/pex/RESULTS_RUN3.md`, no macro wiring):
+
+| case | SNDR |
+|---|---|
+| tt, bins 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 | 57.32 / 51.78 / 55.96 / 54.70 / 60.33 / 43.23 / 57.87 / 63.47 / 68.35 dB (mean 57.0, SD 7.1) |
+| bin 9 at ss 125 C / 110 C / -40 C | 62.39 / 56.01 / 58.63 dB |
+| bins 9 / 11 without the 303 capacitors | 58.1 / 63.8 dB |
+| bin 9, amplitude 0.1995 / 0.2005 V | 43.29 / 61.63 dB |
+| bin 11, amplitude 0.1995 / 0.2005 V | 57.00 / 58.61 dB |
+
+Twelve runs with the capacitors: 43.2 to 68.4 dB, mean 57.5, SD 6.3 (ideal first-order loop: SD 2.2 to 3.4).
+
 Extraction: summing node g couples 194 fF to out (4.8 % of Ci) and t to b 96 fF (4.8 % of Cs), so Cs/Ci is unchanged to first order. Largest clock-to-signal coupling: 4.3 fF.
 
 For comparison, the 3.3 V half-size tile, extracted layout, single runs: tt bin 7 56.06 dB, ss 51.15 dB, ff 57.99 dB. The 3.3 V numbers also spread by several dB; sf 50.1, fs 51.7, tt 110 C 47.8 dB.
 
 ## 5. Known problems and open questions
-* **Tone dependence of the extracted tile (tt).** 11 tones from bin 3 to 14 give 40.8 to 65.1 dB (median 49.7, mean 51.5; mean 51.2 over bins 5 to 13). Bin 9 (41.64 dB, reproduced exactly) is one of several low tones (3, 6, 9, 11), so it is not an outlier. The schematic at 1 MHz gives about 60 dB at bins 5 to 11, so at some tones the extracted tile is 5 to 20 dB worse. The schematic's sensitivity to a tiny stimulus change (SD 2.6 dB) is much smaller than the extracted tile's (bin 9, +-0.25 % amplitude or vref: 63.0/50.9/42.1/44.3 dB, SD 9.0). **Removing the 303 parasitic capacitors from the same netlist gives 56.9 dB at bin 9 and 62.2 dB at bin 11 (41.6 and 40.8 with them)**, so the extracted capacitance causes the low tones, not the comparator, the clock generator netlist (58.5 dB in a schematic loop at bin 9), the solver or the 10 GOhm leak (bin 7: 53.3 and 51.6 dB with 1 and 100 TOhm). The capacitor responsible is not identified (candidates, untested: 194 fF g-to-out, cc-to-vcm 4.3 fF). The low runs show extra noise over the band, not a spur. Any SNDR claim for this tile must be a range over tones. Details: `layout/tile1x2/pex/TESTS_RESULTS.md`.
+* **Tone dependence of the extracted tile (tt).** 11 tones from bin 3 to 14 give 40.8 to 65.1 dB (median 49.7, mean 51.5; mean 51.2 over bins 5 to 13). Bin 9 (41.64 dB, reproduced exactly) is one of several low tones (3, 6, 9, 11), so it is not an outlier. The schematic at 1 MHz gives about 60 dB at bins 5 to 11, so at some tones the extracted tile is 5 to 20 dB worse. The schematic's sensitivity to a tiny stimulus change (SD 2.6 dB) is much smaller than the extracted tile's (bin 9, +-0.25 % amplitude or vref: 63.0/50.9/42.1/44.3 dB, SD 9.0). **Removing the 303 parasitic capacitors from the same netlist gives 56.9 dB at bin 9 and 62.2 dB at bin 11 (41.6 and 40.8 with them)**, so the extracted capacitance is implicated, but not the comparator, the clock generator netlist (58.5 dB in a schematic loop at bin 9), the solver or the 10 GOhm leak (bin 7: 53.3 and 51.6 dB with 1 and 100 TOhm). **Later evidence weakens a single-cause reading:** removing 18 groups of capacitors one at a time (1 to 219 of the 303) gives 36.9 to 65.6 dB (mean 55.9, SD 9.4), the same spread as five unchanged runs (mean 48.4, SD 9.0), and 12 of 18 removals give 57.9 to 65.6 dB; removing the 194 fF alone gave 64.0 dB, the 96 fF across Cs alone 39.3 dB. One run per group cannot be told from the spread, so no capacitor is identified, and with the hardened clock generator the spread remains (see below). The low runs show extra noise over the band, not a spur. Any SNDR claim for this tile must be a range over tones. Details: `layout/tile1x2/pex/TESTS_RESULTS.md`.
 * **Corners.** Some SS/SF/FS/-40 C points fall below the minimum of the ideal first-order loop at the schematic level; cause not found.
 * **Clock generator in the loop.** The hardened clock generator's gate-level netlist (94 cells, no macro wiring) has been put in the extracted loop (`pex-hardclk`): nine TT tones 43.2 to 68.4 dB, mean 57.0, SD 7.1; with the schematic stand-in 40.8 to 65.1, mean 51.2. The low tones move (bin 10 is low with the hardened clock, bins 6, 9, 11 with the stand-in), so no clock model removes the spread. Its wiring is still not in the loop. The schematic standard-cell clock generator in the loop finished for tt and ff at bin 9 (58.49 and 60.37 dB); std_ss, std_sf and std_fs have no result.
-* **Tests on the extracted tile (22 Dec, workflow `pex-tests`).** INL (max 1.93 LSB at 0 V, gain -0.28 %), two-tone (IM3 -72/-56 dBc), amplitude sweep (flat near 50 dB above -12 dBFS where the schematic reaches 67 dB), level (-40 dBFS: 14 dB, like the ideal loop), clock sweep, power (48.6 uA, 87.5 uW), PSRR (49.8 dB) and idle are in `layout/tile1x2/pex/TESTS_RESULTS.md`; the schematic versions are in `docs/ALL_TESTS_RESULTS.md`. Later runs (corners, hardened clock, capacitor groups) are in `layout/tile1x2/pex/RESULTS_RUN3.md`; std_ss/sf/fs and the hardened clock in a schematic loop did not finish in 345 min.
+* **Tests on the extracted tile (22 Dec, workflow `pex-tests`).** INL (the first sweep gave 1.93 LSB at 0 V, which a long-hold and dithered re-measurement showed to be a short-record artifact: code 497.0, INL -0.03 LSB; max 0.99 LSB at +0.05 V, where the ripple limits it; gain -0.28 %), two-tone (IM3 -72/-56 dBc), amplitude sweep (flat near 50 dB above -12 dBFS where the schematic reaches 67 dB), level (-40 dBFS: 14 dB, like the ideal loop), clock sweep, power (48.6 uA, 87.5 uW), PSRR (49.8 dB) and idle are in `layout/tile1x2/pex/TESTS_RESULTS.md`; the schematic versions are in `docs/ALL_TESTS_RESULTS.md`. Later runs (corners, hardened clock, capacitor groups) are in `layout/tile1x2/pex/RESULTS_RUN3.md`; std_ss/sf/fs and the hardened clock in a schematic loop did not finish in 345 min.
 * **Level -40 dBFS.** 31 dB on this tile against 8.2 dB on the 3.3 V tile; not investigated.
 * **Not modelled anywhere:** wire resistance in the 1.8 V runs, mismatch, thermal noise of the whole loop, supply bounce, ESD, power-up of the real supplies. No silicon.
 * **Single runs.** This loop is chaotic: the same design gives several dB of spread with tone, start phase, solver and junction-area handling. Differences of a few dB are not rankable.
@@ -93,14 +107,22 @@ See `docs/MORE_TESTS_RESULTS.md`. Headlines: a 0.5 % change of the input amplitu
 
 ## 6. How the claims are checked
 * Layout: `bash layout/tile1x2/check_tile.sh` prints "TILE CHECK: PASS" only if Magic DRC = 0, KLayout official deck = 0, flat Netgen LVS matches, and all six injected faults are detected. The decimator macro's own LVS is a reference extracted from its GDS and was checked by the hardening flow.
-* Submission: the Tiny Tapeout precheck, 19 tests, run by GitHub Actions (`gds` workflow), is the authority; local checks do not replace it.
+* Submission: the Tiny Tapeout precheck, 19 tests, run by GitHub Actions (`gds` workflow), is the authority; local checks do not replace it. The 1.8 V layout checks run in `pipeline.yml` (cells and the `tile1v8` job); the `layout-signoff` and `tile` jobs of `ci.yml` are the old 3.3 V ones and are disabled with `if: false`.
 * Simulation: GitHub Actions workflows (`pex-1x2`, `retest`, `std-clk`, `extra-tests`), each with its caveats in `RESULTS.md` or `docs/`.
 
 ## 7. Lessons that may help the next person
 * A passing local check is not a passing precheck: the pin check wants power pins within 10 um of the top and bottom edges of the die and no VAPWR in the Verilog if the template has none.
 * `uses_vapwr` selects the template; with the wrong value several checks fail at once.
 * A first-order 1-bit loop gives chaotic single runs; use several tones and say "range".
+* A result that is identical when the input changed means the input was not applied: the four amplitude cases of 23 Dec gave exactly the nominal SNDR because a comment in `run_pex.sh` had swallowed the `a*)`/`v*)` branches. Compare reruns against the nominal case before trusting them.
+* A workflow `collect` job that uses numpy must install it (`python3-numpy`); the failure of two such jobs on 23 Dec lost no data, because the artifacts were uploaded by the run jobs.
 * Keep failed attempts in the record (the hand-routed standard-cell clock generator, the timed-out runs): they explain why the final structure is what it is.
 
 ## 8. Where things are
 `README.md` (status), `docs/info.md` (Tiny Tapeout page), `docs/SIZING_1V8.md` and `docs/OTA_SIZING.md` (sizing evidence), `docs/PORT_STATUS.md` and `docs/TT_PORT_NOTES.md` (porting notes), `docs/README_3v3_history.md` (previous README with the 3.3 V results), `layout/tile1x2/` (tile, checks, extraction), `layout/dec_clk/` (hardened macro), `paper/` (4-page paper, updated 22 Dec 2026 for the 1x2 tile; later runs are not in it).
+
+## 9. Log
+* 21 Dec 2026: 1x2 tile precheck fixed (VAPWR removed, power rails extended), 19/19; first extracted runs.
+* 22 Dec: tone sweep, `more-tests`, `all-tests`, `pex-tests`; no-capacitor runs; paper updated with the schematic and extracted tests.
+* 23 Dec: hardened clock generator in the extracted loop (tt bins 5 to 13, corners, amplitude), capacitor search stage 1, `run_pex.sh` and `collect` fixes, paper rebuilt (4 pages), CI on commit 03c9833 all green.
+* Open: FF, FS, SF with the hardened clock, the macro's wiring in the loop, several runs per capacitor group, the 1.8 V repository DOI (due before the 19 Feb 2027 submission), the 3.3 V baseline run IDs.
