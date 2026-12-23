@@ -6,6 +6,12 @@ Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um
 
 This is the 1.8 V repository (no DOI yet). The 3.3 V versions are separate repositories: half-size OTA `alexandercoabad/DeltaSigma_ADC` (DOI 10.5281/zenodo.25430670, the checked baseline) and full-size `dsm_adc` (DOI 10.5281/zenodo.25172428). The previous README of this repository (2x2 tile, 3.3 V text) is `docs/README_3v3_history.md`.
 
+## Layout
+Link to 3D viewer: https://gds-viewer.tinytapeout.com/?model=https://alexandercoabad.github.io/DeltaSigma_ADC_1v8/tinytapeout.oas&pdk=sky130A
+
+![Tile layout in the Tiny Tapeout 3D viewer](figures/tt_viewer_layout_1v8.png)
+
+
 ## Status (22 Dec 2026)
 
 | item | state |
