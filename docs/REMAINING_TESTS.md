@@ -1,6 +1,6 @@
 # Remaining tests and how to run them on GitHub Actions
 
-All workflows are manual (Actions > name > Run workflow). They need `layout/` next to the rest of the repo (the repo was split: put `layout/` back, or adjust the paths). Status 23 Dec: `pex-hardclk` (tt bins 5 to 13, ss/t110/tm40 at bin 9, without capacitors, amplitude +-0.25 % at bins 9 and 11), `pex-corners`, `pex-capsearch` stage 1 and `slow-tests` (14 of 15 cases hit the time limit) have run; their results are in `layout/tile1x2/pex/results_*` and summarised in `layout/tile1x2/pex/RESULTS_RUN3.md`. Still without a result: `ff_9_h` (345 minute limit), hardened clock at fs and sf, `std_ss/sf/fs`, the `hards_*` schematic cases. The table below is the original plan.
+All workflows are manual (Actions > name > Run workflow). They need `layout/` next to the rest of the repo (the repo was split: put `layout/` back, or adjust the paths). Status 23 Dec: `pex-hardclk` (tt bins 5 to 13, ss/t110/tm40 at bin 9, without capacitors, amplitude +-0.25 % at bins 9 and 11, and amplitude/Vref +-0.25 % and amplitude +-0.5 % at bins 6 and 10), `pex-corners`, `pex-capsearch` stage 1 and `slow-tests` (14 of 15 cases hit the time limit) have run; their results are in `layout/tile1x2/pex/results_*` and summarised in `layout/tile1x2/pex/RESULTS_RUN3.md`. Still without a result: `ff_9_h` (345 minute limit), hardened clock at fs and sf, `std_ss/sf/fs`, the `hards_*` schematic cases. The table below is the original plan.
 
 | Open item | Workflow (file) | Default cases | Time per job |
 |---|---|---|---|

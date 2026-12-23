@@ -8,7 +8,7 @@ Raw files: `results/tests/ptest_*.json` (29 files) in this folder. Same extracte
 | 9 | 41.64 dB | **56.87 dB** | 60.56 |
 | 11 | 40.76 dB | **62.21 dB** | 67.03 |
 
-Both low bins recover by 15 and 21 dB (default solver, deterministic). Both values lie inside the schematic's range. So the **extracted capacitance** makes the two low tones low; the comparator, the clock generator netlist and the solver are not the cause at these tones. Which capacitor is not known (candidates, untested: 194 fF g-to-out = +4.8 % of Ci; cc-to-vcm coupling 4.3 fF). Two single runs; chaos limits how far they can be pushed (next table).
+Both low bins recover by 15 and 21 dB (default solver, deterministic). Both values lie inside the schematic's range. This points to the **extracted capacitance** (the comparator, the clock generator netlist and the solver are not the cause at these two runs). It is not proof: repeats on 23 Dec showed that a 0.25 % change of amplitude or Vref moves a run by up to 24 dB (`RESULTS_RUN3.md`). Which capacitor is not known (candidates, untested: 194 fF g-to-out = +4.8 % of Ci; cc-to-vcm coupling 4.3 fF). Two single runs; chaos limits how far they can be pushed (next table).
 
 ## Sensitivity of bin 9 to a 0.25 % stimulus change (extracted)
 | change | SNDR (dB) | SFDR (dB) |

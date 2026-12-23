@@ -10,7 +10,7 @@ A first-order, single-bit switched-capacitor delta-sigma modulator (OSR 128, 1.0
 |---|---|---|
 | Ideal first-order limit at -6 dBFS | about 60 dB (about 9.7 ENOB) | the loop's own quantization limit; ideal-loop runs 58 to 62 dB (`aux_spread`) |
 | SNDR, schematic, TT 27 C | about 60 dB at tones 5 to 11; some corners 42 to 54 dB (SS, SF, FS, -40 C) | `docs/ALL_TESTS_RESULTS.md` |
-| SNDR, extracted tile, TT | with the standard-cell clock stand-in: 40.8 to 65.1 dB depending on the tone, mean 51.2 dB (about 8.2 ENOB); with the hardened clock generator's gate-level netlist (nine tones, no macro wiring): 43.2 to 68.4 dB, mean 57.0 dB, SD 7.1 (about 9.2 ENOB); the low tone moves to bin 10 | `layout/tile1x2/pex/RESULTS.md` |
+| SNDR, extracted tile, TT | with the standard-cell clock stand-in: 40.8 to 65.1 dB depending on the tone, mean 51.2 dB (about 8.2 ENOB); with the hardened clock generator's gate-level netlist (nine tones, no macro wiring): 43.2 to 68.4 dB, mean 57.0 dB, SD 7.1 (about 9.2 ENOB); the low tone moves to bin 10; 28 hardened-clock runs incl. repeats with amplitude or Vref changed by 0.25 %: 40.6 to 68.4 dB, median 56.8, SD 7.8 (a 0.25 % change moves a run by up to 24 dB) | `layout/tile1x2/pex/RESULTS.md` |
 | DC accuracy, extracted | max INL 0.99 LSB (10 bit) at +0.05 V, which is ripple-limited (SEM 0.5 LSB); all others within +-0.53 LSB; the first sweep's 1.93 LSB at 0 V was a short-record artifact (long hold and dither: code 497.0, INL -0.03); gain error -0.3 %; input offset about -11 mV | `layout/tile1x2/pex/TESTS_RESULTS.md` |
 | Supply current, schematic, OTA + bias + switches | 45 uA at TT 27 C (13 uA at -40 C, 101 uA at 110 C) | `all-tests`, `power_*` |
 | Supply current with comparator and clock generator | about 49.5 uA (89 uW), TT 27 C | `all-tests`, `power_tt_real` |
@@ -45,4 +45,4 @@ The extracted tile is 8 to 11 dB below the ideal loop at every level. Normal spe
 - **Averaging or a longer decimation** in software if more than about 8 ENOB is needed; the loop's own limit at -6 dBFS is about 9.7 ENOB.
 
 ## Not yet known
-Whole-loop thermal noise, device mismatch, supply bounce, wire resistance, the hardened clock generator and its coupling in the loop, and, above all, whether the extracted capacitance makes the low tones low and, if so, which capacitor (`pex-capsearch`; the with-capacitor bin-9 runs alone span 41.6 to 63.0 dB). The silicon may behave differently from every number above.
+Whole-loop thermal noise, device mismatch, supply bounce, wire resistance, the hardened clock generator and its coupling in the loop, and, above all, whether the extracted capacitance causes the low runs (the runs without it lie at 56.9 to 63.8 dB, but each is a single chaotic run) and, if so, which capacitor (`pex-capsearch`; the with-capacitor bin-9 runs alone span 41.6 to 63.0 dB). The silicon may behave differently from every number above.

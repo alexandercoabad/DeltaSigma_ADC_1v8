@@ -81,11 +81,13 @@ for _a in ('0.1995', '0.2005'):
 ax[3].plot([x9 - 0.18, x11 - 0.18], [json.load(open(os.path.join(ROOT, 'layout/tile1x2/pex/results/%s/pex_tt_M%d_n.json' % (c_, m_))))['SNDR_dB'] for c_, m_ in (('tt_9_n', 9), ('tt_11_n', 11))], 'D', color='C4', ms=3, label='no extracted caps')
 ax[3].plot([x9 - 0.18] * 2, [json.load(open(os.path.join(ROOT, 'layout/tile1x2/pex/results_capsearch/capsearch-%d/cs_rm-all_M9_a%s.json' % (i_, a_))))['SNDR_dB'] for i_, a_ in CSN], 'D', color='C4', ms=3)
 hx = {M: json.load(open(os.path.join(ROOT, 'layout/tile1x2/pex/results_hardclk/pex-hardclk-tt_%d_h/pex_tt_M%d_h.json' % (M, M))))['SNDR_dB'] for M in (5, 6, 7, 8, 9, 10, 11, 12, 13)}
-ax[3].plot([[i for i, r in enumerate(tt) if r[2] == M][0] + (0.36 if M in (9, 11) else 0.18) for M in hx], list(hx.values()), 'X', color='k', ms=3.5, label='hardened clk, TT')
+ax[3].plot([[i for i, r in enumerate(tt) if r[2] == M][0] + (0.36 if M in (6, 9, 10, 11) else 0.18) for M in hx], list(hx.values()), 'X', color='k', ms=3.5, label='hardened clk, TT')
 HRP = os.path.join(ROOT, 'layout/tile1x2/pex/results_hardclk')
-for M_ in (9, 11):
+for M_ in (6, 9, 10, 11):   # hardened clock, input amplitude or Vref changed by 0.25 % (bins 6, 10 also 0.5 %)
     xx_ = [i for i, r in enumerate(tt) if r[2] == M_][0] + 0.36
-    ax[3].plot([xx_] * 2, [json.load(open(glob.glob(os.path.join(HRP, 'pex-hardclk-tt_%d_h_a%s/pex_*.json' % (M_, a_)))[0]))['SNDR_dB'] for a_ in ('0.1995', '0.2005')], 'X', mfc='none', mec='k', ms=3.5, mew=0.7, label='hardened clk, amplitude $\\pm$0.25 %' if M_ == 9 else None)
+    tags_ = ['a0.1995', 'a0.2005'] + (['a0.1990', 'a0.2010', 'v0.3990', 'v0.4010'] if M_ in (6, 10) else [])
+    ys_ = [json.load(open(glob.glob(os.path.join(HRP, 'pex-hardclk-tt_%d_h_%s/pex_*.json' % (M_, t_)))[0]))['SNDR_dB'] for t_ in tags_]
+    ax[3].plot([xx_] * len(ys_), ys_, 'X', mfc='none', mec='k', ms=3.5, mew=0.7, label='hardened, amp. / $V_{ref}$ changed' if M_ == 6 else None)
 ax[3].plot([xc[[r[1] for r in co].index(k_)] + 0.2 for k_ in hc], list(hc.values()), 'X', color='k', ms=3.5)
 ax[3].set_xticks(xt + xc); ax[3].set_xticklabels([str(r[2]) for r in tt] + [r[1] for r in co], rotation=90, fontsize=5)
 ax[3].set_ylabel('SNDR (dB)'); ax[3].set_xlabel('tone bin (TT) / corner'); ax[3].set_title('(d) all tile runs, $-6$ dBFS', fontsize=6.5); ax[3].set_ylim(35, 132); ax[3].legend(fontsize=4.8, loc='upper left', frameon=False, ncol=1, columnspacing=0.6, handlelength=1.0)
