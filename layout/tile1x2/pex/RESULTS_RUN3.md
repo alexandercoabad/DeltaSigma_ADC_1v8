@@ -5,13 +5,16 @@ Raw files: `results_hardclk/`, `results_corners/`, `results_capsearch/`, `result
 ## Hardened clock generator in the loop (`pex-hardclk`; gate-level netlist of the macro, 94 cells, no wire parasitics)
 | case | SNDR (dB) |
 |---|---|
-| tt bin 5 / 7 / 9 / 11 | 57.32 / 55.96 / 60.33 / 57.87 |
+| tt bin 5 / 6 / 7 / 8 / 9 | 57.32 / 51.78 / 55.96 / 54.70 / 60.33 |
+| tt bin 10 / 11 / 12 / 13 | **43.23** / 57.87 / 63.47 / 68.35 |
 | ss (125 C, 1.62 V) bin 9 | 62.39 |
 | 110 C bin 9 | 56.01 |
 | -40 C bin 9 | 58.63 |
 | no extracted caps, bin 9 / 11 | 58.05 / 63.82 |
 
-Seven runs with the capacitors: 55.96 to 62.39 dB, mean 58.4, SD 2.3 (ideal first-order loop: SD 2.2 to 3.4). With the schematic clock generator the same bin-9 conditions gave 41.6 (tt), 60.1 (ss), 45.2 (110 C), 45.7 (-40 C). ff, fs, sf were not run with the hardened clock. The netlist has no wire parasitics (dead time 3.17 ns at tt in the bench test, 4.67 ns in the macro's SDF).
+Bins 6, 8, 10, 12, 13 were added on 23 Dec. Nine TT tones: 43.23 to 68.35 dB, median 57.3, mean 57.0, SD 7.1 (schematic clock generator, same bins: 40.8 to 65.1, mean 51.2, SD 8.2). All twelve runs with the capacitors (nine tones plus ss, 110 C, -40 C at bin 9): mean 57.5, SD 6.3 (ideal first-order loop: SD 2.2 to 3.4). So the earlier statement that the spread disappears with the hardened clock does not hold: the mean is higher (57.0 against 51.2), but bin 10 is now low (43.2, against 59.0 with the stand-in) and bin 13 high (68.4). Which tones are low depends on the clock model; why is not shown.
+
+The cases `tt_9_h_a0.1995`, `tt_9_h_a0.2005`, `tt_11_h_a0.1995` and `tt_11_h_a0.2005` ran at the nominal 0.2 V, not at the stated amplitude (a bug in `run_pex.sh`, fixed 23 Dec: the `a*)` and `v*)` branches had been commented out), and gave exactly the nominal `tt_9_h` (60.33) and `tt_11_h` (57.87) results, which confirms the runs are deterministic. They are not amplitude tests; rerun them with the fixed script. With the schematic clock generator the same bin-9 conditions gave 41.6 (tt), 60.1 (ss), 45.2 (110 C), 45.7 (-40 C). ff, fs, sf were not run with the hardened clock. The netlist has no wire parasitics (dead time 3.17 ns at tt in the bench test, 4.67 ns in the macro's SDF).
 
 ## Extracted tile, schematic clock generator, other conditions (`pex-corners`, bins 5/7/9/11)
 ss 48.7/49.1/(60.05)/61.8; fs 53.2/43.9/(60.09)/46.7; sf 45.6/48.6/(57.85)/60.7; 110 C 56.6/57.5/45.2/61.6; -40 C 48.4/47.2/45.7/59.6 (bin 9 of ss/fs/sf from `pex-1x2`). 20 runs: 43.9 to 61.8 dB, mean 52.9.

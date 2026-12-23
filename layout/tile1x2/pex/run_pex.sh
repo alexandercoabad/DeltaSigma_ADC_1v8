@@ -21,7 +21,10 @@ for c in "$@"; do
   IFS=_ read -r k m x1 x2 x3 <<< "$c"; unset CLK; cr=(${CR[$k]}); amp=0.2; vref=0.4; tag=""
   pexf=$HERE/tile_pex.spice
   for x in $x1 $x2 $x3; do case $x in
-    h) tag=${tag}_h; export CLK=hard;;                                    # h = clock generator as hardened in layout/dec_clk (hardened_clk.py) a*) amp=${x#a}; tag=${tag}_$x;; v*) vref=${x#v}; tag=${tag}_$x;;
+    # h = clock generator as hardened in layout/dec_clk (hardened_clk.py)
+    h) tag=${tag}_h; export CLK=hard;;
+    a*) amp=${x#a}; tag=${tag}_$x;;
+    v*) vref=${x#v}; tag=${tag}_$x;;
     n) tag=${tag}_n; grep -v '^C' $HERE/tile_pex.spice > $HERE/sim/tile_pex_nocap.spice; pexf=$HERE/sim/tile_pex_nocap.spice;; esac; done   # n = same netlist without the 303 extracted parasitic capacitors (MIM capacitors, devices and the clock generator stay)
   export PEX=$pexf
   f=$HERE/sim/pex_${k}_M$m$tag.json; [ -f $f ] && continue
