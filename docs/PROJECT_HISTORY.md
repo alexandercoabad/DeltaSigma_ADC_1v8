@@ -87,7 +87,7 @@ Same extracted tile with the gate-level netlist of the hardened clock generator 
 | bin 9, amplitude 0.1995 / 0.2005 V | 43.29 / 61.63 dB |
 | bin 11, amplitude 0.1995 / 0.2005 V | 57.00 / 58.61 dB |
 
-Twelve runs with the capacitors: 43.2 to 68.4 dB, mean 57.5, SD 6.3 (ideal first-order loop: SD 2.2 to 3.4).
+All 16 runs with the capacitors (nine tones, three corners at bin 9, four amplitude cases): 43.2 to 68.4 dB, median 57.6, mean 56.9, SD 6.6 (ideal first-order loop: SD 2.2 to 3.4).
 
 Extraction: summing node g couples 194 fF to out (4.8 % of Ci) and t to b 96 fF (4.8 % of Cs), so Cs/Ci is unchanged to first order. Largest clock-to-signal coupling: 4.3 fF.
 
@@ -122,6 +122,7 @@ See `docs/MORE_TESTS_RESULTS.md`. Headlines: a 0.5 % change of the input amplitu
 `README.md` (status), `docs/info.md` (Tiny Tapeout page), `docs/SIZING_1V8.md` and `docs/OTA_SIZING.md` (sizing evidence), `docs/PORT_STATUS.md` and `docs/TT_PORT_NOTES.md` (porting notes), `docs/README_3v3_history.md` (previous README with the 3.3 V results), `layout/tile1x2/` (tile, checks, extraction), `layout/dec_clk/` (hardened macro), `paper/` (4-page paper, updated 22 Dec 2026 for the 1x2 tile; later runs are not in it).
 
 ## 9. Log
+* 23 Dec (later): DNL of the ideal first-order loop plus bit-exact CIC2, ramp histogram (`docs/DNL_IDEAL.md`): DNL +1.2 to +1.4 / -0.6 to -0.8 LSB, no missing codes, INL max about 1.0 LSB; the large DNL is structural (codes at rational bit densities 1/2, 1/3, 2/3, ...). Not measured on the schematic or the extracted tile (about 8 million clocks needed).
 * 21 Dec 2026: 1x2 tile precheck fixed (VAPWR removed, power rails extended), 19/19; first extracted runs.
 * 22 Dec: tone sweep, `more-tests`, `all-tests`, `pex-tests`; no-capacitor runs; paper updated with the schematic and extracted tests.
 * 23 Dec: hardened clock generator in the extracted loop (tt bins 5 to 13, corners, amplitude), capacitor search stage 1, `run_pex.sh` and `collect` fixes, paper rebuilt (4 pages), CI on commit 03c9833 all green.
