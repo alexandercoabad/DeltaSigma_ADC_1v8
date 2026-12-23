@@ -25,10 +25,10 @@ d = json.load(open(os.path.join(ROOT, 'results/1v8/extra/aux_inl.json')))
 ax[0].axhspan(-1, 1, color='0.9', label='$\\pm$1 LSB')
 ex = json.load(open(os.path.join(ROOT, 'layout/tile1x2/pex/results_tests/ptest_inl_merged.json')))
 ax[0].plot(d['levels'], d['inl_lsb10'], '.-', ms=3, lw=0.6, color='0.55', label='schematic')
-ax[0].plot(ex['level'], ex['inl'], 'o-', ms=2.5, color='C0', label='extracted'); ax[0].set_ylim(-3, 3); ax[0].set_xlabel('DC input relative to $V_{cm}$ (V)'); ax[0].set_ylabel('INL (LSB$_{10}$)')
+ax[0].plot(ex['level'], ex['inl'], 'o-', ms=2.5, color='C0', label='extracted'); ax[0].set_ylim(-2, 2); ax[0].set_xlabel('DC input relative to $V_{cm}$ (V)'); ax[0].set_ylabel('INL (LSB$_{10}$)')
 ax[0].set_title('(a) INL, 17 points', fontsize=6.5); ax[0].legend(fontsize=4.4, loc='upper left', frameon=False, ncol=3, columnspacing=0.5, handlelength=0.9, borderaxespad=0.2)
 ax[0].text(0.03, 0.04, 'gain error %.2f %%, offset 11.7 mV' % ex['gain_error_pct'], transform=ax[0].transAxes, fontsize=5.2)
-ax[0].annotate('ripple-limited', (ex['level'][9], ex['inl'][9]), (0.12, 1.75), fontsize=5, arrowprops=dict(arrowstyle='-', lw=0.4))
+ax[0].annotate('long hold, SEM 0.5', (ex['level'][9], ex['inl'][9]), (-0.12, 1.38), fontsize=5, arrowprops=dict(arrowstyle='-', lw=0.4))
 # (b) spectra, extracted
 for case, col, lab in (('tt_10', 'C0', 'bin 10, 58.97 dB'), ('tt_9_rerun', 'C3', 'bin 9, 41.64 dB')):
     f = glob.glob(os.path.join(ROOT, 'layout/tile1x2/pex/results', case, 'pex_tt_M*_P.npy'))[0]; P = np.load(f); k = np.arange(len(P))[1:]
@@ -59,11 +59,17 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'layout/tile1x2/pex/results/*/pex_*
 rng2 = {M: np.percentile(ideal(M, 0.2, 300), [5, 95]) for M in range(4, 14)}
 runs = [r for r in runs if r[0] != 'tt_9' and not r[0].endswith('_n') and 4 <= r[2] <= 13]   # tt_9 = tt_9_rerun (same run twice); bins 3 and 14 are outside the 4..13 the SNDR script measures correctly
 tt = sorted([r for r in runs if r[1] == 'tt'], key=lambda r: r[2]); co = sorted([r for r in runs if r[1] != 'tt'], key=lambda r: ['ss', 'sf', 'fs', 'ff'].index(r[1]))
+CR = os.path.join(ROOT, 'layout/tile1x2/pex/results_corners'); HR = os.path.join(ROOT, 'layout/tile1x2/pex/results_hardclk')
+for lab_, d_ in (('110C', 'pex-corners-t110_9'), ('-40C', 'pex-corners-tm40_9')):
+    j_ = json.load(open(glob.glob(os.path.join(CR, d_, 'pex_*_M9.json'))[0])); co.append((lab_, lab_, 9, j_['SNDR_dB'], False))
 xt = list(range(len(tt))); xc = [len(tt) + i for i in range(len(co))]
+hc = {}
+for lab_, d_ in (('ss', 'pex-hardclk-ss_9_h'), ('110C', 'pex-hardclk-t110_9_h'), ('-40C', 'pex-hardclk-tm40_9_h')):
+    hc[lab_] = json.load(open(glob.glob(os.path.join(HR, d_, 'pex_*_M9_h.json'))[0]))['SNDR_dB']
 ax[3].fill_between(xt, [rng2[r[2]][0] for r in tt], [rng2[r[2]][1] for r in tt], color='0.85', step='mid', label='ideal loop, 5 to 95 %')
 for x_ in xc: ax[3].plot([x_, x_], rng2[9], color='0.7', lw=3, solid_capstyle='butt')
 ax[3].plot(xt, [r[3] for r in tt], 'o', color='C3', ms=3.5, label='extracted, TT')
-ax[3].plot(xc, [r[3] for r in co], 's', color='C2', ms=3.5, label='extracted, corners, bin 9')
+ax[3].plot(xc, [r[3] for r in co], 's', color='C2', ms=3.5, label='extracted, other conditions, bin 9')
 x9 = [i for i, r in enumerate(tt) if r[2] == 9][0]; x11 = [i for i, r in enumerate(tt) if r[2] == 11][0]
 sv = [json.load(open(os.path.join(ROOT, 'layout/tile1x2/pex/results_tests/pex-tests-sens_%s/ptest_sens_%s.json' % (c_, c_))))['SNDR_dB'] for c_ in ('a0.1995', 'a0.2005', 'v0.3990', 'v0.4010')]
 ax[3].plot([x9 + 0.18]*4, sv, '^', mfc='none', mec='C1', ms=3.5, mew=0.8, label='bin 9, stimulus changed')
@@ -76,7 +82,8 @@ ax[3].plot([x9 - 0.18, x11 - 0.18], [json.load(open(os.path.join(ROOT, 'layout/t
 ax[3].plot([x9 - 0.18] * 2, [json.load(open(os.path.join(ROOT, 'layout/tile1x2/pex/results_capsearch/capsearch-%d/cs_rm-all_M9_a%s.json' % (i_, a_))))['SNDR_dB'] for i_, a_ in CSN], 'D', color='C4', ms=3)
 hx = {M: json.load(open(os.path.join(ROOT, 'layout/tile1x2/pex/results_hardclk/pex-hardclk-tt_%d_h/pex_tt_M%d_h.json' % (M, M))))['SNDR_dB'] for M in (5, 7, 9, 11)}
 ax[3].plot([[i for i, r in enumerate(tt) if r[2] == M][0] + (0.36 if M == 9 else 0.18) for M in hx], list(hx.values()), 'X', color='k', ms=3.5, label='hardened clk, TT')
+ax[3].plot([xc[[r[1] for r in co].index(k_)] + 0.2 for k_ in hc], list(hc.values()), 'X', color='k', ms=3.5)
 ax[3].set_xticks(xt + xc); ax[3].set_xticklabels([str(r[2]) for r in tt] + [r[1] for r in co], rotation=90, fontsize=5)
-ax[3].set_ylabel('SNDR (dB)'); ax[3].set_xlabel('tone bin (TT) / corner'); ax[3].set_title('(d) all tile runs, $-6$ dBFS', fontsize=6.5); ax[3].set_ylim(35, 90); ax[3].legend(fontsize=4.8, loc='upper left', frameon=False, ncol=1, columnspacing=0.6, handlelength=1.0)
+ax[3].set_ylabel('SNDR (dB)'); ax[3].set_xlabel('tone bin (TT) / corner'); ax[3].set_title('(d) all tile runs, $-6$ dBFS', fontsize=6.5); ax[3].set_ylim(35, 108); ax[3].legend(fontsize=4.8, loc='upper left', frameon=False, ncol=1, columnspacing=0.6, handlelength=1.0)
 for e in ('pdf', 'png'): fig.savefig(os.path.join(ROOT, 'figures/paper_1v8_fig2.' + e), dpi=300)
 print({M: [round(v,1) for v in r] for M, r in rng2.items()}); print('level ideal med', [round(x, 1) for x in med]); print('runs', [(r[0], round(r[3], 1)) for r in runs])
