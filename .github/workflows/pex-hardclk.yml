@@ -33,6 +33,7 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     steps:
+      - run: sudo apt-get install -y python3-numpy
       - uses: actions/download-artifact@v4
         with: { path: all, pattern: 'pex-hardclk-*' }
       - run: |
