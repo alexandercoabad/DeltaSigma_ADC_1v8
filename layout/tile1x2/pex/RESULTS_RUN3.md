@@ -5,23 +5,14 @@ Raw files: `results_hardclk/`, `results_corners/`, `results_capsearch/`, `result
 ## Hardened clock generator in the loop (`pex-hardclk`; gate-level netlist of the macro, 94 cells, no wire parasitics)
 | case | SNDR (dB) |
 |---|---|
-| tt bin 5 / 6 / 7 / 8 / 9 | 57.32 / 51.78 / 55.96 / 54.70 / 60.33 |
-| tt bin 10 / 11 / 12 / 13 | **43.23** / 57.87 / 63.47 / 68.35 |
-| ss (125 C, 1.62 V) bin 9 | 62.39 |
-| 110 C bin 9 | 56.01 |
-| -40 C bin 9 | 58.63 |
+| tt bins 5 / 6 / 7 / 8 / 9 | 57.32 / 51.78 / 55.96 / 54.70 / 60.33 |
+| tt bins 10 / 11 / 12 / 13 | 43.23 / 57.87 / 63.47 / 68.35 |
+| bin 9, amplitude 0.1995 / 0.2005 V | 43.29 / 61.63 |
+| bin 11, amplitude 0.1995 / 0.2005 V | 57.00 / 58.61 |
+| ss (125 C, 1.62 V) / 110 C / -40 C, bin 9 | 62.39 / 56.01 / 58.63 |
 | no extracted caps, bin 9 / 11 | 58.05 / 63.82 |
 
-Bins 6, 8, 10, 12, 13 were added on 23 Dec. Nine TT tones: 43.23 to 68.35 dB, median 57.3, mean 57.0, SD 7.1 (schematic clock generator, same bins: 40.8 to 65.1, mean 51.2, SD 8.2). All twelve runs with the capacitors (nine tones plus ss, 110 C, -40 C at bin 9): mean 57.5, SD 6.3 (ideal first-order loop: SD 2.2 to 3.4). So the earlier statement that the spread disappears with the hardened clock does not hold: the mean is higher (57.0 against 51.2), but bin 10 is now low (43.2, against 59.0 with the stand-in) and bin 13 high (68.4). Which tones are low depends on the clock model; why is not shown.
-
-The first attempt at amplitude cases (`tt_9_h_a0.1995` and three more) ran at the nominal 0.2 V because of a bug in `run_pex.sh` (the `a*)` and `v*)` branches had been commented out; fixed 23 Dec) and gave exactly the nominal results, which confirms the runs are deterministic. **Rerun with the fixed script (23 Dec, hardened clock, tt):**
-
-| bin | amplitude 0.1995 V (-0.25 %) | nominal 0.2 V | amplitude 0.2005 V (+0.25 %) |
-|---|---|---|---|
-| 9 | 43.29 dB (SFDR 51.33) | 60.33 | 61.63 (SFDR 64.32) |
-| 11 | 57.00 dB (SFDR 59.79) | 57.87 | 58.61 (SFDR 61.95) |
-
-With the hardened clock generator bin 9 is still sensitive (a 0.25 % amplitude change moves it by 17 dB) while bin 11 is not (under 1 dB). The `collect` job of `pex-hardclk` and `pex-corners` failed because it used numpy without installing it; fixed. The result artifacts were fine. With the schematic clock generator the same bin-9 conditions gave 41.6 (tt), 60.1 (ss), 45.2 (110 C), 45.7 (-40 C). ff, fs, sf were not run with the hardened clock. The netlist has no wire parasitics (dead time 3.17 ns at tt in the bench test, 4.67 ns in the macro's SDF).
+Nine TT tones: 43.2 to 68.4 dB, median 57.3, mean 57.0, SD 7.1 (schematic clock generator: 40.8 to 65.1, mean 51.2, SD 8.2); 7 of 9 tones are above 52 dB (the ideal loop's minimum), against 4 of 9. All 16 runs with the capacitors: 43.2 to 68.4 dB, median 57.6, mean 56.9, SD 6.6; 3 below 52 dB (bin 10, bin 6, bin 9 at -0.25 %). The bin-9 repeats (60.3 / 43.3 / 61.6, SD 10.2) show the 60.3 dB was partly a favourable draw; bin 11 is tight (57.9 / 57.0 / 58.6, SD 0.8). The ideal loop's SD is 2.2 to 3.4. Earlier text in this file that said the spread "largely disappears" (7 runs, SD 2.3) was wrong once the other tones and the repeats arrived. All six no-capacitor runs (both clock models) lie at 56.9 to 63.8 dB; every run at or below 45 dB has the capacitors, with either clock model. FF, FS and SF were not run with the hardened clock; `ff_9_h` hit the time limit. The netlist has no wire parasitics (dead time 3.17 ns at tt in the bench test, 4.67 ns in the macro's SDF).
 
 ## Extracted tile, schematic clock generator, other conditions (`pex-corners`, bins 5/7/9/11)
 ss 48.7/49.1/(60.05)/61.8; fs 53.2/43.9/(60.09)/46.7; sf 45.6/48.6/(57.85)/60.7; 110 C 56.6/57.5/45.2/61.6; -40 C 48.4/47.2/45.7/59.6 (bin 9 of ss/fs/sf from `pex-1x2`). 20 runs: 43.9 to 61.8 dB, mean 52.9.

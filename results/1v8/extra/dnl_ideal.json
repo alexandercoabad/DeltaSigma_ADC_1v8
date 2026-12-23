@@ -1,0 +1,89 @@
+{
+ "ideal": [
+  {
+   "seed": 1,
+   "mean_hits": 65.6,
+   "dnl_max": 1.33,
+   "dnl_min": -0.7,
+   "dnl_sd": 0.098,
+   "missing": 0,
+   "inl_max": 0.98
+  },
+  {
+   "seed": 2,
+   "mean_hits": 65.6,
+   "dnl_max": 1.18,
+   "dnl_min": -0.77,
+   "dnl_sd": 0.092,
+   "missing": 0,
+   "inl_max": 0.95
+  },
+  {
+   "seed": 3,
+   "mean_hits": 65.6,
+   "dnl_max": 1.42,
+   "dnl_min": -0.63,
+   "dnl_sd": 0.102,
+   "missing": 0,
+   "inl_max": 0.98
+  }
+ ],
+ "offset6.25mV": [
+  {
+   "seed": 1,
+   "mean_hits": 65.6,
+   "dnl_max": 1.27,
+   "dnl_min": -0.7,
+   "dnl_sd": 0.098,
+   "missing": 0,
+   "inl_max": 0.96
+  },
+  {
+   "seed": 2,
+   "mean_hits": 65.6,
+   "dnl_max": 1.26,
+   "dnl_min": -0.74,
+   "dnl_sd": 0.095,
+   "missing": 0,
+   "inl_max": 0.96
+  },
+  {
+   "seed": 3,
+   "mean_hits": 65.6,
+   "dnl_max": 1.44,
+   "dnl_min": -0.62,
+   "dnl_sd": 0.103,
+   "missing": 0,
+   "inl_max": 1.01
+  }
+ ],
+ "offset6.25mV+dither5mV": [
+  {
+   "seed": 1,
+   "mean_hits": 65.6,
+   "dnl_max": 1.26,
+   "dnl_min": -0.66,
+   "dnl_sd": 0.095,
+   "missing": 0,
+   "inl_max": 0.95
+  },
+  {
+   "seed": 2,
+   "mean_hits": 65.6,
+   "dnl_max": 1.18,
+   "dnl_min": -0.68,
+   "dnl_sd": 0.091,
+   "missing": 0,
+   "inl_max": 0.89
+  },
+  {
+   "seed": 3,
+   "mean_hits": 65.6,
+   "dnl_max": 1.39,
+   "dnl_min": -0.62,
+   "dnl_sd": 0.101,
+   "missing": 0,
+   "inl_max": 0.96
+  }
+ ]
+}

@@ -44,7 +44,7 @@ P = int(round(1/fin/T)); n0 = int(round(2/fin/T - start - 0.4));  # window start
 kb = np.arange(n0, n0+P); tb = (kb-n0)*T*1e6
 x = A*np.sin(2*np.pi*fin*(start + kb + 0.4)*T)
 plt.rcParams.update({'font.size': 7.5, 'axes.linewidth': 0.6})
-fig, ax = plt.subplots(3, 1, figsize=(3.45, 3.3), constrained_layout=True, gridspec_kw=dict(height_ratios=[1, 1.1, 0.8]))
+fig, ax = plt.subplots(3, 1, figsize=(3.45, 2.9), constrained_layout=True, gridspec_kw=dict(height_ratios=[1, 1.1, 0.8]))
 ax[0].step(tb, 2*bits[n0:n0+P]-1, where='post', color='C0', lw=0.5, label='bitstream q')
 ax[0].plot(tb, x/Vref, color='C3', lw=1.4, label='input sine / $V_{ref}$')
 ax[0].set_ylim(-1.15, 1.15); ax[0].set_xlim(0, P*T*1e6); ax[0].set_yticks([-1, 0, 1]); ax[0].grid(True, ls=':', alpha=0.5)
