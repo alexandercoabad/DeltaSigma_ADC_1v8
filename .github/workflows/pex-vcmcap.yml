@@ -1,0 +1,53 @@
+name: pex-vcmcap
+# Does a decoupling capacitor on the vcm net help the 1.8 V first-order loop? Found in the 2nd-order project: the replica-biased vcm node had no capacitor, charge from the sampling
+# capacitors bounced it every cycle, and 50 pF on that node (with wider switches) took a transistor-level loop from 53.5 to 84 dB. Here the same capacitor is added IN THE NETLIST (case suffix c50p,
+# e.g. tt_9_c50p; it is not in the layout) to the extracted tile, same protocol as pex-corners (schematic clock generator, N = 4096, capacitance-only extraction).
+# Compare with the same case without the suffix (results_corners/ and RESULTS.md: tt 7/9/11 = 55.50 / 41.64 / 40.76 dB; tm40 47.2 / 45.7 / 59.6; t110 57.5 / 45.2 / 61.6; ss 49.1 / 60.05 / 61.8).
+# Single runs vary by 10 to 20 dB from tone to tone in this loop (RESULTS_RUN3.md), so judge the mean over the twelve cases and the minimum, not one tone. About 2 h per case. Manual run only.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'cases (JSON list)'
+        default: '["tt_7_c50p","tt_9_c50p","tt_11_c50p","tm40_7_c50p","tm40_9_c50p","tm40_11_c50p","t110_7_c50p","t110_9_c50p","t110_11_c50p","ss_7_c50p","ss_9_c50p","ss_11_c50p"]'
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy
+      - run: make pdk
+      - run: bash layout/tile1x2/pex/run_pex.sh ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pex-vcmcap-${{ matrix.case }}
+          path: layout/tile1x2/pex/sim/pex_*
+          if-no-files-found: warn
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: sudo apt-get install -y python3-numpy
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: 'pex-vcmcap-*' }
+      - run: |
+          python3 - <<'P'
+          import glob, json, os, numpy as np
+          rows = ['| case | SNDR dB | SFDR dB | fraction of ones | solver |', '|---|---|---|---|---|']
+          for f in sorted(glob.glob('all/*/pex_*_M*.json')):
+              r = json.load(open(f)); n = os.path.basename(f)[4:-5]; b = f[:-5] + '_bits.npy'; sv = f[:-5] + '_solver.txt'
+              rows.append('| %s | %.2f | %.2f | %s | %s |' % (n, r['SNDR_dB'], r['SFDR_dB'], '%.3f' % (np.load(b) > 0).mean() if os.path.exists(b) else '', open(sv).read().strip()[:20] if os.path.exists(sv) else ''))
+          for d in sorted(glob.glob('all/*')):
+              if not glob.glob(d + '/pex_*_M*.json'): rows.append('| %s | NO RESULT | | | |' % os.path.basename(d))
+          open(os.environ['GITHUB_STEP_SUMMARY'], 'w').write('\n'.join(rows) + '\n'); print('\n'.join(rows))
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: pex-vcmcap-collected, path: all }
