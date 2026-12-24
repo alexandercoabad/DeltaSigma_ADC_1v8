@@ -29,6 +29,7 @@ def netlist(fclk=1.024e6, vdd=1.8, vref=0.4, vin_amp=0.2, fin=1.9375e3, hold_cyc
     s += f"Vclk clk 0 PULSE(0 {vdd} 0 {T/400:.3g} {T/400:.3g} {T/2 - T/400:.6g} {T:.6g})\n" + clkgen_sc.clockgen_sc('g', 'clk')
     s += f'.include "{PEX}"\n'
     s += f"Rleak out g {rleak}\nCdec q 0 {os.environ.get('CDEC', '5e-15')}\n"
+    if os.environ.get('CVCM'): s += f"Cvcmx vcm 0 {os.environ['CVCM']}\n"      # optional decoupling capacitor on the vcm net (case suffix c<value>, e.g. c50p); not in the extracted layout
     s += f"Bvin vin 0 V = v(vcm) + {vin_amp}*sin(2*3.14159265358979*{fin}*time)\n"
     s += f"Bvrp vrp 0 V = v(vcm) + {vref}\nBvrn vrn 0 V = v(vcm) - {vref}\n"
     return s
