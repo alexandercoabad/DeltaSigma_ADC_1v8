@@ -1,0 +1,52 @@
+name: pex-vcmlayout
+# The vcm decoupling capacitor is now IN THE LAYOUT (layout/vcm_cap, three MOS-capacitor cells, about 19.6 pF of gate area, wired to vcm and VGND by the tile router; see docs/VCMCAP_LAYOUT_PLAN.md).
+# layout/tile1x2/pex/tile_pex.spice was re-extracted from the new tile.gds, so these are the same twelve plain cases as pex-corners (no c* suffix: the capacitor is in the extracted netlist now).
+# Compare with the baseline without capacitor (RESULTS.md / results_corners: tt 7/9/11 = 55.50 / 41.64 / 40.76 dB; tm40 47.2 / 45.7 / 59.6; t110 57.5 / 45.2 / 61.6; ss 49.1 / 60.05 / 61.8; mean 52.1, lowest 40.8)
+# and with the 20 pF capacitor added in the netlist (pex-vcmcap, c20p: mean 59.0, lowest 50.7). Single runs vary by 10 to 20 dB from tone to tone, so judge the mean over the twelve cases and the minimum. About 2 h per case. Manual run only.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'cases (JSON list)'
+        default: '["tt_7","tt_9","tt_11","tm40_7","tm40_9","tm40_11","t110_7","t110_9","t110_11","ss_7","ss_9","ss_11"]'
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy
+      - run: make pdk
+      - run: bash layout/tile1x2/pex/run_pex.sh ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pex-vcmlayout-${{ matrix.case }}
+          path: layout/tile1x2/pex/sim/pex_*
+          if-no-files-found: warn
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: sudo apt-get install -y python3-numpy
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: 'pex-vcmlayout-*' }
+      - run: |
+          python3 - <<'P'
+          import glob, json, os, numpy as np
+          rows = ['| case | SNDR dB | SFDR dB | fraction of ones | solver |', '|---|---|---|---|---|']
+          for f in sorted(glob.glob('all/*/pex_*_M*.json')):
+              r = json.load(open(f)); n = os.path.basename(f)[4:-5]; b = f[:-5] + '_bits.npy'; sv = f[:-5] + '_solver.txt'
+              rows.append('| %s | %.2f | %.2f | %s | %s |' % (n, r['SNDR_dB'], r['SFDR_dB'], '%.3f' % (np.load(b) > 0).mean() if os.path.exists(b) else '', open(sv).read().strip()[:20] if os.path.exists(sv) else ''))
+          for d in sorted(glob.glob('all/*')):
+              if not glob.glob(d + '/pex_*_M*.json'): rows.append('| %s | NO RESULT | | | |' % os.path.basename(d))
+          open(os.environ['GITHUB_STEP_SUMMARY'], 'w').write('\n'.join(rows) + '\n'); print('\n'.join(rows))
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: pex-vcmlayout-collected, path: all }
