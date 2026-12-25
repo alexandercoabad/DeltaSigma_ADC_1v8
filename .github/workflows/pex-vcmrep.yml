@@ -1,0 +1,82 @@
+name: pex-vcmrep
+# Replicates of the extracted tile WITH the vcm capacitor in the layout (run after pex-vcmlayout).
+# Why: a single extracted run is one draw from a wide distribution (bin 9: 41.6 to 63.0 dB for a 0.25 % stimulus change, SD about 9 dB, TESTS_RESULTS.md).
+# The twelve plain cases of pex-vcmlayout give one draw per case. This workflow adds draws with the tone amplitude moved by +-0.25 % (a0.1995, a0.2005) so the
+# per-case median and the minimum mean something. Default: the five cases that were lowest without the capacitor, two extra amplitudes each = 10 jobs, about 2 h each.
+# The collect step re-evaluates every saved bit stream with the window-weighted mean (the bin-1 fix) next to the old plain-mean number, so old and new are measured the same way.
+# Manual run only. Results: table in the run summary, artifact pex-vcmrep-collected.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'corner_bin list (JSON)'
+        default: '["tt_9","tt_11","t110_9","tm40_7","tm40_9"]'
+      amps:
+        description: 'tone amplitudes in V (JSON list)'
+        default: '["0.1995","0.2005"]'
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env: { CASES: '${{ inputs.cases }}', AMPS: '${{ inputs.amps }}' }
+        run: |
+          python3 - <<'P'
+          import os, json
+          ent = ['%s_a%s' % (c, a) for c in json.loads(os.environ['CASES']) for a in json.loads(os.environ['AMPS'])]
+          print(ent); open(os.environ['GITHUB_OUTPUT'], 'a').write('matrix=' + json.dumps(ent) + '\n')
+          P
+  run:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy
+      - run: make pdk
+      - run: bash layout/tile1x2/pex/run_pex.sh ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pex-vcmrep-${{ matrix.case }}
+          path: layout/tile1x2/pex/sim/pex_*
+          if-no-files-found: warn
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: sudo apt-get install -y python3-numpy
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: 'pex-vcmrep-*' }
+      - run: |
+          python3 - <<'P'
+          import glob, json, os, re, numpy as np
+          def strict(b, M, osr=128, ns=3):
+              N = len(b); w = np.hanning(N); x = b - (b * w).sum() / w.sum(); P = np.abs(np.fft.rfft(x * w)) ** 2; P[0] = 0
+              nb = N // (2 * osr); sig = P[M - ns:M + ns + 1].sum(); noi = P[1:nb + 1].sum() - P[M - ns:min(M + ns, nb) + 1].sum()
+              return 10 * np.log10(sig / noi), 10 * np.log10(P[1] / P[M - 1:M + 2].sum())
+          def plain(b, M, osr=128, ns=3):
+              N = len(b); w = np.hanning(N); x = b - b.mean(); P = np.abs(np.fft.rfft(x * w)) ** 2; P[0] = 0
+              nb = N // (2 * osr); sig = P[M - ns:M + ns + 1].sum(); noi = P[1:nb + 1].sum() - P[M - ns:min(M + ns, nb) + 1].sum()
+              return 10 * np.log10(sig / noi)
+          rows = ['| case | SNDR (weighted mean) dB | SNDR (old plain mean) dB | bin 1 vs tone dBc | tone/amp |', '|---|---|---|---|---|']; by = {}
+          for f in sorted(glob.glob('all/*/pex_*_M*_bits.npy')):
+              n = os.path.basename(f)[4:-9]; M = int(re.search(r'_M(\d+)', n).group(1)); b = np.load(f)
+              s, b1 = strict(b, M); o = plain(b, M); rows.append('| %s | %.2f | %.2f | %.1f | M%d |' % (n, s, o, b1, M))
+              by.setdefault(re.sub(r'_a[\d.]+$', '', n), []).append(s)
+          rows += ['', '| case (all amplitudes found) | n | median dB | min dB | max dB |', '|---|---|---|---|---|']
+          for k, v in sorted(by.items()): rows.append('| %s | %d | %.1f | %.1f | %.1f |' % (k, len(v), np.median(v), min(v), max(v)))
+          for d in sorted(glob.glob('all/*')):
+              if not glob.glob(d + '/pex_*_bits.npy'): rows.append('\nNO RESULT: %s' % os.path.basename(d))
+          open(os.environ['GITHUB_STEP_SUMMARY'], 'w').write('\n'.join(rows) + '\n'); print('\n'.join(rows))
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: pex-vcmrep-collected, path: all }
