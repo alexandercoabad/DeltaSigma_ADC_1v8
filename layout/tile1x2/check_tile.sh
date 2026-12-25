@@ -56,6 +56,7 @@ if [ $S = all ]; then
   [ "$(grep -c '<item>' check/klayout.lyrdb)" = 0 ] || FAIL=1
   grep -q "Total DRC errors found: 0" check/magic_drc.log || FAIL=1
   grep -q "Circuits match uniquely" check/lvs.out || FAIL=1
+  grep -qi "property error" check/lvs.out && FAIL=1
   for r in lvs/ref/neg_*.spice; do n=$(basename $r .spice); grep -q "Circuits match uniquely" check/lvs_$n.out && FAIL=1; done
   if [ $FAIL = 0 ]; then echo "TILE CHECK: PASS"; else echo "TILE CHECK: FAIL"; exit 1; fi
 fi

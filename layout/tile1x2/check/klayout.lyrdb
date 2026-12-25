@@ -2,7 +2,7 @@
 <report-database>
  <description>SKY130 DRC runset</description>
  <original-file/>
- <generator>drc: script='/root/openeda/pdk/share/pdk/sky130A/libs.tech/klayout/drc/sky130A_mr.drc'</generator>
+ <generator>drc: script='/tmp/claude-0/-home-claude/318a3e76-7672-5f8b-ba26-845f3f4acbe9/scratchpad/eda/openeda/pdk/share/pdk/sky130A/libs.tech/klayout/drc/sky130A_mr.drc'</generator>
  <top-cell>tt_um_alexandercoabad_dsm_adc</top-cell>
  <tags>
  </tags>

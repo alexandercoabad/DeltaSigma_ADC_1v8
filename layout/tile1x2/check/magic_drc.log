@@ -1,5 +1,5 @@
 
-Magic 8.3 revision 704 - Compiled on Sun Dec 20 19:11:04 PST 2026.
+Magic 8.3 revision 704 - Compiled on Sun Dec 20 15:15:48 PST 2026.
 Starting magic under Tcl interpreter
 Using the terminal as the console.
 WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=20000]
@@ -90,6 +90,8 @@ Reading "ota_core".
 Reading "cap_array".
 Reading "comp18".
 Reading "vcm_replica".
+Reading "vcm_cap_a".
+Reading "vcm_cap_c".
 Reading "tg_1v8".
 Reading "tt_um_cic2_decimator".
 Reading "tt_um_alexandercoabad_dsm_adc".

@@ -1,0 +1,4 @@
+* vcm decoupling capacitor, MOS capacitor: gate on vcm, source/drain/body on gnd (one device per finger, W=14.0 um, L=4.0 um, 10 fingers)
+.subckt vcm_cap_c vcm gnd
+XM gnd vcm gnd gnd sky130_fd_pr__nfet_01v8 w=14.0 l=4.0 nf=1 m=10
+.ends

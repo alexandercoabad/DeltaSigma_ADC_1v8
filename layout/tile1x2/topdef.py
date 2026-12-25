@@ -13,6 +13,8 @@ BLOCKS = {
     'cap_array':    ('cap_array.gds', 'cap_array_sch.spice'),
     'comp18':       ('comp18.gds', 'comp_sch.spice'),
     'vcm_replica':  ('vcm_replica.gds', 'vcm_replica_sch.spice'),
+    'vcm_cap_a':    ('vcm_cap_a.gds', 'vcm_cap_a_sch.spice'),       # vcm decoupling capacitor (layout/vcm_cap): MOS capacitors, 2 x 7.4 pF + 1 x 4.6 pF
+    'vcm_cap_c':    ('vcm_cap_c.gds', 'vcm_cap_c_sch.spice'),
     'tg_1v8':       ('tg_1v8.gds', 'tg_1v8_sch.spice'),
     'tt_um_cic2_decimator': ('tt_um_cic2_decimator_crop.gds', None),       # decimator + standard-cell clock generator, hardened (layout/dec_clk)
 }
@@ -23,6 +25,9 @@ LL = {
     'xdec': ('tt_um_cic2_decimator', 0.0, 133.5),        # the cropped hardened macro is 161.0 x 87.04 um: it fills the die width and sits under the digital pins
     'xcmp': ('comp18', 8.0, 4.0),
     'xvcm': ('vcm_replica', 92.0, 4.0),
+    'xcv1': ('vcm_cap_a', 4.0, 115.7),         # decoupling capacitor on vcm, free band above the cap array (y 116 .. 133)
+    'xcv2': ('vcm_cap_a', 80.0, 115.7),
+    'xcv3': ('vcm_cap_c', 138.0, 6.0),         # rotated cell in the free column at the right edge
     'xota': ('ota_core', 118.0, 4.0),
     'xcap': ('cap_array', 8.0, 60.0),
     'xsin': ('tg_1v8', 98.0, 72.0),
@@ -73,7 +78,7 @@ for n, (x0, x1) in STRIPES.items(): TOP_PINS[n] = [(x0, STRIPE_Y[0], x1, STRIPE_
 N = {}
 tgs = ('xsin', 'xst1', 'xst2', 'xsb2', 'xdp', 'xdn')
 N['vdd'] = [('xcmp', 'vdda'), ('xota', 'vdda'), ('xota', 'en'), ('xvcm', 'vdda'), ('xvcm', 'en')] + [(t, 'vdd') for t in tgs] + [('xdec', 'VPWR'), ('TOP', 'VDPWR')]
-N['gnd'] = [('xcmp', 'gnd'), ('xota', 'gnd'), ('xota', 'enb'), ('xvcm', 'gnd'), ('xvcm', 'enb')] + [(t, 'vss') for t in tgs] + [('xdec', 'VGND'), ('TOP', 'VGND')] + [('TOP', p) for p in TIED]
+N['gnd'] = [('xcv1', 'gnd'), ('xcv2', 'gnd'), ('xcv3', 'gnd'), ('xcmp', 'gnd'), ('xota', 'gnd'), ('xota', 'enb'), ('xvcm', 'gnd'), ('xvcm', 'enb')] + [(t, 'vss') for t in tgs] + [('xdec', 'VGND'), ('TOP', 'VGND')] + [('TOP', p) for p in TIED]
 N['clk'] = [('xdec', 'clk'), ('xdec', 'ui_in[1]'), ('TOP', 'ua[4]')]     # ui_in[1] is the clock pin of the clock generator inside the hardened macro (same net as clk; see layout/dec_clk)
 N['p1a'] = [('xdec', 'uio_out[2]'), ('xst1', 'en')]
 N['p1ab'] = [('xdec', 'uio_out[3]'), ('xst1', 'enb')]
@@ -84,7 +89,7 @@ N['p2b'] = [('xdec', 'uio_out[7]'), ('xst2', 'enb'), ('xsb2', 'enb')]
 N['cc'] = [('xdec', 'uio_oe[7]'), ('xcmp', 'clk')]
 N['q'] = [('xcmp', 'q'), ('xdp', 'en'), ('xdn', 'enb'), ('xdec', 'ui_in[0]')]
 N['qb'] = [('xcmp', 'qb'), ('xdp', 'enb'), ('xdn', 'en')]
-N['vcm'] = [('xvcm', 'vcm'), ('xst1', 'a'), ('xcmp', 'inn'), ('TOP', 'ua[3]')]
+N['vcm'] = [('xvcm', 'vcm'), ('xst1', 'a'), ('xcmp', 'inn'), ('xcv1', 'vcm'), ('xcv2', 'vcm'), ('xcv3', 'vcm'), ('TOP', 'ua[3]')]
 N['t'] = [('xst1', 'b'), ('xst2', 'a'), ('xcap', 'cs_t')]
 N['g'] = [('xst2', 'b'), ('xcap', 'g'), ('xota', 'g')]
 N['out'] = [('xota', 'out'), ('xcap', 'ci_b'), ('xcmp', 'inp'), ('TOP', 'ua[5]')]

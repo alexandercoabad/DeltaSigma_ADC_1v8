@@ -1,25 +1,27 @@
 Flattening unmatched subcell tt_um_cic2_decimator in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
 Flattening unmatched subcell comp in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
 Flattening unmatched subcell vcm_replica in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
+Flattening unmatched subcell vcm_cap_a in circuit tt_um_alexandercoabad_dsm_adc (1)(2 instances)
+Flattening unmatched subcell vcm_cap_c in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
 Flattening unmatched subcell ota_core in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
 Flattening unmatched subcell cap_array in circuit tt_um_alexandercoabad_dsm_adc (1)(1 instance)
 Flattening unmatched subcell tg_1v8 in circuit tt_um_alexandercoabad_dsm_adc (1)(6 instances)
 
 Cell tt_um_alexandercoabad_dsm_adc disconnected node: ena
-Class tt_um_alexandercoabad_dsm_adc:  Merged 4870 devices.
-Class tt_um_alexandercoabad_dsm_adc:  Merged 4844 devices.
+Class tt_um_alexandercoabad_dsm_adc:  Merged 4911 devices.
+Class tt_um_alexandercoabad_dsm_adc:  Merged 4846 devices.
 
 Cell tt_um_alexandercoabad_dsm_adc disconnected node: ena
 
 Subcircuit summary:
 Circuit 1: tt_um_alexandercoabad_dsm_adc   |Circuit 2: tt_um_alexandercoabad_dsm_adc   
 -------------------------------------------|-------------------------------------------
-sky130_fd_pr__nfet_01v8 (3070)             |sky130_fd_pr__nfet_01v8 (3070)             
+sky130_fd_pr__nfet_01v8 (3071)             |sky130_fd_pr__nfet_01v8 (3071)             
 sky130_fd_pr__pfet_01v8 (24)               |sky130_fd_pr__pfet_01v8 (24)               
 sky130_fd_pr__pfet_01v8_hvt (3027)         |sky130_fd_pr__pfet_01v8_hvt (3027)         
 sky130_fd_pr__res_generic_po (14)          |sky130_fd_pr__res_generic_po (14)          
 sky130_fd_pr__cap_mim_m3_1 (2)             |sky130_fd_pr__cap_mim_m3_1 (2)             
-Number of devices: 6137                    |Number of devices: 6137                    
+Number of devices: 6138                    |Number of devices: 6138                    
 Number of nets: 3080                       |Number of nets: 3080                       
 ---------------------------------------------------------------------------------------
 NET mismatches: Class fragments follow (with fanout counts):
@@ -39,17 +41,17 @@ DEVICE mismatches: Class fragments follow (with node fanout counts):
 Circuit 1: tt_um_alexandercoabad_dsm_adc   |Circuit 2: tt_um_alexandercoabad_dsm_adc   
 
 ---------------------------------------------------------------------------------------
-Instance: sky130_fd_pr__pfet_01v810940     |Instance: vcm_replicaxvcm/sky130_fd_pr__pf 
+Instance: sky130_fd_pr__pfet_01v810982     |Instance: vcm_replicaxvcm/sky130_fd_pr__pf 
   (1,3) = (5436,3)                         |  (1,3) = (5436,3)                         
-  2 = 5358                                 |  2 = 5436                                 
+  2 = 5361                                 |  2 = 5436                                 
   4 = 5436                                 |  4 = 5436                                 
 ---------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------
-Instance: sky130_fd_pr__nfet_01v810938     |Instance: vcm_replicaxvcm/sky130_fd_pr__nf 
-  (1,3) = (5358,2)                         |  (1,3) = (5358,2)                         
-  2 = 5436                                 |  2 = 5358                                 
-  4 = 5358                                 |  4 = 5358                                 
+Instance: sky130_fd_pr__nfet_01v810980     |Instance: vcm_replicaxvcm/sky130_fd_pr__nf 
+  (1,3) = (5361,2)                         |  (1,3) = (5361,2)                         
+  2 = 5436                                 |  2 = 5361                                 
+  4 = 5361                                 |  4 = 5361                                 
 ---------------------------------------------------------------------------------------
 Netlists do not match.
 Netlists do not match.

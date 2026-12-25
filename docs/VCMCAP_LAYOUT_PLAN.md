@@ -1,6 +1,6 @@
 # Plan: 20 pF decoupling capacitor on the vcm net (1.8 V tile)
 
-Status: PLAN ONLY. No layout change has been made. The submitted tile and `paper/paper_main.tex` are unchanged.
+Status: steps 1-5 DONE (layout, DRC, LVS, extraction), step 6 (twelve extracted cases) is the workflow `pex-vcmlayout`, see `docs/VCMCAP_LAYOUT_RESULT.md`. The submitted GDS in `gds/` and `paper/paper_main.tex` are unchanged.
 Evidence: `docs/VCMCAP_FINDING.md`, `layout/tile1x2/pex/results_vcmcap/`.
 
 ## 1. Why

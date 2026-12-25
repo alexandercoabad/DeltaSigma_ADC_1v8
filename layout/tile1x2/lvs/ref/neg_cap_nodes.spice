@@ -10972,6 +10972,18 @@ XMn  vcm vcm rcn  gnd  sky130_fd_pr__nfet_01v8 w=5 l=0.5
 XMhn rcn en gnd gnd  sky130_fd_pr__nfet_01v8 w=5 l=0.5
 .ends
 
+* ---- block vcm_cap_a ----
+* vcm decoupling capacitor, MOS capacitor: gate on vcm, source/drain/body on gnd (one device per finger, W=14.0 um, L=4.0 um, 16 fingers)
+.subckt vcm_cap_a vcm gnd
+XM gnd vcm gnd gnd sky130_fd_pr__nfet_01v8 w=14.0 l=4.0 nf=1 m=16
+.ends
+
+* ---- block vcm_cap_c ----
+* vcm decoupling capacitor, MOS capacitor: gate on vcm, source/drain/body on gnd (one device per finger, W=14.0 um, L=4.0 um, 10 fingers)
+.subckt vcm_cap_c vcm gnd
+XM gnd vcm gnd gnd sky130_fd_pr__nfet_01v8 w=14.0 l=4.0 nf=1 m=10
+.ends
+
 * ---- block ota_core ----
 * Reference netlist generated from design/params.json: core 20/20 um, L 0.5, header 60 um, footer 20 um (01v8 devices)
 .subckt ota_core vdda gnd g out en enb
@@ -11004,6 +11016,9 @@ XMP a enb b vdd sky130_fd_pr__pfet_01v8 w=1.5 l=0.15 nf=1
 Xxdec ua[4] ena rst_n nc_xdec_ui_in_7_ nc_xdec_ui_in_6_ nc_xdec_ui_in_5_ nc_xdec_ui_in_4_ nc_xdec_ui_in_3_ nc_xdec_ui_in_2_ ua[4] q nc_xdec_uio_in_7_ nc_xdec_uio_in_6_ nc_xdec_uio_in_5_ nc_xdec_uio_in_4_ nc_xdec_uio_in_3_ nc_xdec_uio_in_2_ nc_xdec_uio_in_1_ nc_xdec_uio_in_0_ cc nc_xdec_uio_oe_6_ nc_xdec_uio_oe_5_ nc_xdec_uio_oe_4_ nc_xdec_uio_oe_3_ nc_xdec_uio_oe_2_ uio_oe[1] uio_oe[0] p2b p2 p1b p1 p1ab p1a uio_out[1] uio_out[0] uo_out[7] uo_out[6] uo_out[5] uo_out[4] uo_out[3] uo_out[2] uo_out[1] uo_out[0] VDPWR VGND tt_um_cic2_decimator
 Xxcmp ua[5] ua[3] cc q qb VDPWR VGND comp
 Xxvcm ua[3] VDPWR VGND VDPWR VGND vcm_replica
+Xxcv1 ua[3] VGND vcm_cap_a
+Xxcv2 ua[3] VGND vcm_cap_a
+Xxcv3 ua[3] VGND vcm_cap_c
 Xxota VDPWR VGND g ua[5] VDPWR VGND ota_core
 Xxcap g b t ua[5] cap_array
 Xxsin ua[0] b p1 p1b VDPWR VGND tg_1v8
