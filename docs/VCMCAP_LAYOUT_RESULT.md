@@ -51,6 +51,28 @@ Bin 9 at tt/27 C was the worst tone without capacitor (41.6; 63.0 / 50.9 / 42.1 
 
 At -40 C the low tones (bins 5 to 7) give 42 to 47 dB while bins 9 and 11 give 60 to 61 dB, so the weak cold case is a low-frequency effect, not scatter (the repeats at 0.1995 and 0.2005 V agree with the nominal). Halving the amplitude costs 5 to 7 dB at bin 7 (46.4 to 41.2), then 12.5 dB for the next halving (41.2 to 28.7), more than a pure noise floor would give; the cause was not investigated. Bins 5 and 6 were not run without the capacitor, so I cannot say whether the capacitor changed them (bin 7 without: 47.2 dB).
 
+### HD2 check of the cold low tones (`tools/hd2_cold.py`, table in `layout/tile1x2/pex/results_vcmrep/hd2_cold.txt`)
+Made from the saved spectra of the runs above (4096 clocks, 250 Hz per bin; HD2 = bins 2M-1..2M+1 against the signal; floor = median of the neighbouring bins). Single runs.
+
+**Run 1, bin 7 at -40 C, amplitude 0.2 / 0.1 / 0.05 V (HD2 at bin 14 = 3500 Hz):**
+- HD2 is -49.8 (-48.4, -47.9 at +-0.25 %), -47.3 and -33.0 dBc. A true second-order term would fall 6 dB per halving of the amplitude (-55.8, -61.8); it does not, so it is not clean quadratic distortion.
+- Referred to the 0.2 V signal the HD2 level is -49.8, -53.3 and -45.0 dB: it moves by 3.5 dB for a halving where quadratic distortion would move by 12 dB, so it behaves more like a fixed spur or floor than like distortion.
+- **But at 0.1 and 0.05 V the HD2 bin is not above the local floor (prominence -0.9 and +0.9 dB), and at 0.2 V it stands out by 3.5 dB (11 to 13 dB in the two +-0.25 % repeats).** The amplitude test therefore cannot separate a spur from a raised broadband floor; the floor itself (everything but the signal, in band) is -45.6, -39.8 and -27.1 dBc, i.e. -45.6, -45.8 and -39.1 dB referred to the 0.2 V signal: fixed to about 1 dB between 0.2 and 0.1 V, then 7 dB higher at 0.05 V.
+
+**Run 2, other tones at -40 C (HD2 bin in brackets):**
+
+| tone | bin 5 (10) | bin 6 (12) | bin 7 (14) | bin 9 (18) | bin 11 (22) |
+|---|---|---|---|---|---|
+| HD2 at -40 C (dBc) | -49.0 | -44.6 | -49.8 | -49.2 | -45.2 |
+| HD2 at TT/27 C, 110 C (dBc) | | | -69.8, -63.3 | -56.8, -63.1 | -65.2, -56.3 |
+
+- Bins 5 and 6 show the same HD2 level as bin 7, so by your criterion the problem is general at cold, not specific to bin 7.
+- Bins 9 and 11 show it too (-49.2, -45.2 dBc, 10 to 15 dB above their local floor), but their second harmonic falls at 4.5 and 5.5 kHz, outside the 4 kHz band, so it costs nothing in the SNDR. Only tones with 2M <= 16, i.e. bins up to 8, carry it into the band. This explains why bins 5 to 7 give 42 to 48 dB and bins 9 and 11 give 60 to 61 dB.
+- At TT/27 C and at 110 C the same HD2 is 10 to 20 dB lower (-57 to -70 dBc; bin 7 TT -69.8). So the cold corner has about 15 dB more second harmonic.
+- The one dead repeat (TT/27 C, bin 11, 0.2005 V, 40.8 dB) has HD2 -45.6 dBc and a floor at -45.2 dBc, i.e. the same level as the cold case, with no separate spur: a raised floor.
+
+**What this supports, and what it does not.** At -40 C there is a second-harmonic-like component of about -45 to -50 dBc on every tone, 15 dB above the other temperatures, that stays at about the same dBc when the amplitude is halved once (it is not quadratic) and is lost in the floor below that. I did not find its origin; "asymmetry of the circuit at -40 C" (your hypothesis) is consistent with the level on every tone but not with its amplitude dependence, and a fixed spur from clock feedthrough or charge injection is consistent with the amplitude test but not with its presence at exactly 2M for bins 5, 6, 7, 9 and 11. A longer record would separate them: N = 16384 clocks lowers the per-bin floor by 6 dB, and bin 7 at 0.2, 0.1 and 0.05 V with it would show whether the 2M line follows the amplitude.
+
 ## Conclusion and what remains
 The layout capacitor works as predicted: the extracted tile's mean SNDR over the twelve cases goes from 52.1 to 60.3 dB, to the schematic level, with DRC (Magic and KLayout), LVS, the seven fault-injected references and the Tiny Tapeout precheck (19 tests) clean. The repository's `gds/` file already holds the new tile. Still open: the -40 C low tones, bins 5 to 7 (42 to 48 dB) and the single 40.8 dB replicate; the paper (`paper/paper_main.tex`, frozen) still describes the tile without the capacitor and needs a note or a revision if it is to match the submitted layout.
 
