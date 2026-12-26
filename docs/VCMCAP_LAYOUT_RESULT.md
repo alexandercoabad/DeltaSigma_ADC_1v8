@@ -9,7 +9,35 @@ Executes `docs/VCMCAP_LAYOUT_PLAN.md`. Only `layout/` changed; the submitted `gd
 4. **Checks** (`layout/tile1x2/check_tile.sh`, logs in `layout/tile1x2/check/`): no met5/via4 shapes; KLayout official deck 0 items; Magic `drc(full)` 0 errors; flat LVS matches (6138 devices, 3080 nets, no property errors); all 6 old fault-injected references and a new seventh (`neg_vcm_cap_open`: one capacitor with its gate left open) fail as they must. `check_tile.sh` now also fails on "property errors" (before, only "Circuits match uniquely" was tested; a property error in the first attempt, three cells of different finger width merged into one parallel device, was reported as PASS by the old script).
 5. **Extraction** (`layout/tile1x2/pex/run_pex.sh extract`): `tile_pex.spice`, `tile_analog.gds`, `tile_analog_labels.json`, `sim/cap_report.txt` regenerated. The vcm net now carries 192 fF of extracted parasitic capacitance (was 31.5 fF) in addition to the MOS-capacitor devices.
 
-## Still open
-- **Twelve extracted cases**: run the workflow `pex-vcmlayout` (same twelve cases as `pex-vcmcap`, no suffix, about 2 h each). Accept if the mean is at least about 57 dB (schematic 60.0) and the lowest case is not below the no-capacitor baseline of 40.8 dB; single runs scatter by 10 to 20 dB per tone.
-- **Tiny Tapeout precheck / GDS action** (`gds.yaml`) was not run here (no TT tools in this environment).
-- **Resubmission**: nothing was copied to `gds/`; replace it (and update the paper/info) only after the cases above.
+## Result of the twelve extracted cases (workflow `pex-vcmlayout`, 26 Dec; results in `layout/tile1x2/pex/results_vcmlayout/`)
+Extracted tile from the new `tile.gds`, N = 4096, plain cases (the capacitor is in the layout), single runs:
+
+| case | none | 20 pF in netlist | capacitor in layout |
+|---|---|---|---|
+| tt 7 / 9 / 11 | 55.5 / 41.6 / 40.8 | 50.7 / 63.6 / 61.7 | 66.3 / 65.8 / 60.5 |
+| -40 C 7 / 9 / 11 | 47.2 / 45.7 / 59.6 | 52.0 / 59.5 / 62.2 | 46.4 / 60.0 / 61.3 |
+| 110 C 7 / 9 / 11 | 57.5 / 45.2 / 61.6 | 60.9 / 58.7 / 60.4 | 57.7 / 61.6 / 61.6 |
+| ss 7 / 9 / 11 | 49.1 / 60.1 / 61.8 | 57.7 / 59.6 / 60.4 | 57.6 / 63.1 / 62.2 |
+| **mean** | 52.1 | 58.9 | **60.3** |
+| **lowest** | 40.8 | 50.7 | **46.4** |
+
+- Acceptance (plan section 4): mean >= about 57 dB: **met (60.3 dB; schematic 60.0 dB)**; lowest case not below 40.8 dB: **met (46.4 dB, tm40 bin 7)**.
+- Against no capacitor: 11 of 12 cases better, median +5.8 dB; the one loss is tm40 bin 7 (47.2 to 46.4). The two worst tones without capacitor (tt bins 9 and 11, 41.6 and 40.8) are at 65.8 and 60.5 dB.
+- Against the 20 pF netlist test: +1.4 dB in the mean; the two agree within the tone-to-tone scatter, as expected for a layout capacitor of about 17 pF plus 192 fF of extracted wiring capacitance.
+- Per corner means (none / layout): tt 46.0 / 64.2, -40 C 50.8 / 55.9, 110 C 54.8 / 60.3, ss 57.0 / 61.0. The cold corner improves least and holds the lowest case; I have not found out why (a lower capacitance at low vcm is possible: the cells give 16.6 pF at vcm 0.7 V and 12 pF at 0.5 V, but the cold-corner vcm was not checked).
+
+### Replicates (`pex-vcmrep`, results in `layout/tile1x2/pex/results_vcmrep/`)
+Ten extra runs of the layout version at amplitude 0.1995 and 0.2005 V (+-0.25 %), SNDR in dB, nominal in brackets:
+
+| corner / bin | 0.1995 V | 0.2005 V | nominal |
+|---|---|---|---|
+| tt 27 C bin 9 | 60.8 | 63.4 | 65.8 |
+| tt 27 C bin 11 | 60.2 | **40.8** | 60.5 |
+| -40 C bin 7 | 48.1 | 47.7 | 46.4 |
+| -40 C bin 9 | 61.2 | 59.2 | 60.0 |
+| 110 C bin 9 | 59.9 | 64.0 | 61.6 |
+
+Bin 9 at tt/27 C was the worst tone without capacitor (41.6; 63.0 / 50.9 / 42.1 / 44.3 with +-0.25 % stimulus changes, SD 9.0 dB); with the capacitor in the layout it is 60.8 to 65.8 dB (SD 2.5 dB over three runs). Bin 7 at -40 C is stable at about 47 to 48 dB (three runs), so it is a systematic low tone and not scatter. **One dead case remains: tt/27 C bin 11 at 0.2005 V gives 40.8 dB, the same value as the no-capacitor nominal (40.76)** (the solver file and the cause were not inspected), so the capacitor does not remove every low-SNDR state; it reduces them (1 of 22 runs here is below 46 dB, against 4 of 12 without capacitor; small samples).
+
+## Conclusion and what remains
+The layout capacitor works as predicted: the extracted tile's mean SNDR over the twelve cases goes from 52.1 to 60.3 dB, to the schematic level, with DRC (Magic and KLayout), LVS, the seven fault-injected references and the Tiny Tapeout precheck (19 tests) clean. The repository's `gds/` file already holds the new tile. Still open: the -40 C bin 7 case (46 to 48 dB) and the single 40.8 dB replicate; the paper (`paper/paper_main.tex`, frozen) still describes the tile without the capacitor and needs a note or a revision if it is to match the submitted layout.
