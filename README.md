@@ -9,7 +9,7 @@ This is the 1.8 V repository (no DOI yet). The 3.3 V versions are separate repos
 ## Layout
 Link to 3D viewer: https://gds-viewer.tinytapeout.com/?model=https://alexandercoabad.github.io/DeltaSigma_ADC_1v8/tinytapeout.oas&pdk=sky130A
 
-![Tile layout in the Tiny Tapeout 3D viewer](figures/tt_viewer_layout_1v8.png)
+![Tile layout in the Tiny Tapeout 3D viewer](figures/top_layout_1v8.png)
 
 
 ## Status (22 Dec 2026)
