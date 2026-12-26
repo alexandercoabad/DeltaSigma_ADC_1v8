@@ -77,3 +77,13 @@ Made from the saved spectra of the runs above (4096 clocks, 250 Hz per bin; HD2 
 The layout capacitor works as predicted: the extracted tile's mean SNDR over the twelve cases goes from 52.1 to 60.3 dB, to the schematic level, with DRC (Magic and KLayout), LVS, the seven fault-injected references and the Tiny Tapeout precheck (19 tests) clean. The repository's `gds/` file already holds the new tile. Still open: the -40 C low tones, bins 5 to 7 (42 to 48 dB) and the single 40.8 dB replicate; the paper (`paper/paper_main.tex`, frozen) still describes the tile without the capacitor and needs a note or a revision if it is to match the submitted layout.
 
 The paper (`paper/paper_main.tex`, 4 pages) now reports the capacitor: abstract, tile paragraph, Table IV, the capacitor paragraph in the extraction section, limitations, and Fig. 1 (`figures/tile1x2c_vcmcap.png`, `figures/tile1x2_floorplan_vcmcap.png`, made by `tools/fig_tile_vcmcap.py`). The old figures `tile1x2c_crop.png` and `tile1x2_floorplan.png` are no longer used by the paper.
+
+## Long records at -40 C (pex-vcmlong, N = 8192, bin 14 = the old bin 7, 1750 Hz)
+| input | SNDR (dB) | HD2 (dBc) | HD2 above local floor | in-band error re the 0.2 V signal |
+|---|---|---|---|---|
+| 0.2 V | 42.8 | -51.7 | 0.1 dB | -42.1 dB |
+| 0.1 V | 49.4 | -53.8 | 7.3 dB | -56.1 dB |
+| 0.05 V | 37.1 | -46.6 | 0.5 dB | -48.5 dB |
+The error is spread over the band (largest bin -54 dB, total -42 dB): not a fixed spur and not a 6 dB-per-halving distortion term; it is not monotonic in amplitude. The same conditions at N = 4096 gave 41.2 and 28.7 dB
+at 0.1 and 0.05 V, so one tone and amplitude moves by about 8 dB between records. Reading: a raised, run-dependent in-band floor at -40 C; the mechanism is not identified. Files: results_vcmlong/ (N = 8192) and results_vcmlow/ (bins 5, 6, 7 at N = 4096).
+Run it with: NS=8192 bash layout/tile1x2/pex/run_pex.sh tm40_14_a0.2 (workflow pex-vcmlong, to be created by hand in .github/workflows).
