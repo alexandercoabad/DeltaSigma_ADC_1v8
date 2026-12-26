@@ -18,18 +18,18 @@ for c in "$@"; do
   if [ $c = extract ]; then extract || exit 1; continue; fi
   [ -f $HERE/tile_pex.spice ] || extract || exit 1
   # case = <corner>_<bin>[_a<amplitude V>][_v<vref V>], e.g. tt_9 or tt_9_a0.199 or tt_9_v0.401
-  IFS=_ read -r k m x1 x2 x3 <<< "$c"; unset CLK; unset CVCM; cr=(${CR[$k]}); amp=0.2; vref=0.4; tag=""
+  IFS=_ read -r k m x1 x2 x3 <<< "$c"; unset CLK; cr=(${CR[$k]}); amp=0.2; vref=0.4; tag=""
   pexf=$HERE/tile_pex.spice
   for x in $x1 $x2 $x3; do case $x in
     # h = clock generator as hardened in layout/dec_clk (hardened_clk.py)
     h) tag=${tag}_h; export CLK=hard;;
     a*) amp=${x#a}; tag=${tag}_$x;;
     v*) vref=${x#v}; tag=${tag}_$x;;
-    c*) export CVCM=${x#c}; tag=${tag}_$x;;   # c50p = 50 pF capacitor from the vcm net to ground (added in the netlist, not in the layout)
     n) tag=${tag}_n; grep -v '^C' $HERE/tile_pex.spice > $HERE/sim/tile_pex_nocap.spice; pexf=$HERE/sim/tile_pex_nocap.spice;; esac; done   # n = same netlist without the 303 extracted parasitic capacitors (MIM capacitors, devices and the clock generator stay)
   export PEX=$pexf
+  [ -n "${NS:-}" ] && tag=${tag}_s$NS   # NS = number of clock samples (default 4096); bin spacing = 1.024 MHz / NS, so scale the tone bin M with NS
   f=$HERE/sim/pex_${k}_M$m$tag.json; [ -f $f ] && continue
-  (cd $ROOT/dsm1/sim; python3 $HERE/run_sndr_pex.py ${cr[0]} ${cr[1]} ${cr[2]} 4096 $f M=$m vref=$vref vin_amp=$amp && echo default > ${f%.json}_solver.txt) ||
-  (cd $ROOT/dsm1/sim; echo "gear (the default solver aborted)" > ${f%.json}_solver.txt; SOLVEROPT='method=gear' python3 $HERE/run_sndr_pex.py ${cr[0]} ${cr[1]} ${cr[2]} 4096 $f M=$m vref=$vref vin_amp=$amp) || echo "FAILED $c"
+  (cd $ROOT/dsm1/sim; python3 $HERE/run_sndr_pex.py ${cr[0]} ${cr[1]} ${cr[2]} ${NS:-4096} $f M=$m vref=$vref vin_amp=$amp && echo default > ${f%.json}_solver.txt) ||
+  (cd $ROOT/dsm1/sim; echo "gear (the default solver aborted)" > ${f%.json}_solver.txt; SOLVEROPT='method=gear' python3 $HERE/run_sndr_pex.py ${cr[0]} ${cr[1]} ${cr[2]} ${NS:-4096} $f M=$m vref=$vref vin_amp=$amp) || echo "FAILED $c"
   [ -f $f ] && python3 -c "import json;r=json.load(open('$f'));print('%s: SNDR %.1f dB  SFDR %.1f dB  vcm %.3f V'%('$c',r['SNDR_dB'],r['SFDR_dB'],r['vcm']))"
 done
