@@ -1,0 +1,33 @@
+name: pex-vcmlong
+# Longer record for the -40 C low tones: N = 8192 clocks (bin spacing 125 Hz, per-bin noise floor 3 dB lower than N = 4096; about 4 h per case).
+# Tone bin M scales with N: bin 14 at N = 8192 is the same 1750 Hz as bin 7 at N = 4096; HD2 then falls in bin 28 (3500 Hz). Band edge = bin 32.
+# Default cases: bin 14 at -40 C with 0.2 / 0.1 / 0.05 V. Add tm40_10_a0.2 (= old bin 5) and tm40_12_a0.2 (= old bin 6) if wanted. Manual run only.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'cases (JSON list)'
+        default: '["tm40_14_a0.2","tm40_14_a0.1","tm40_14_a0.05"]'
+      ns:
+        description: 'clock samples N (8192 about 4 h; 16384 will exceed the 6 h job limit)'
+        default: '8192'
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy
+      - run: make pdk
+      - run: NS=${{ inputs.ns }} bash layout/tile1x2/pex/run_pex.sh ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pex-vcmlong-${{ matrix.case }}
+          path: layout/tile1x2/pex/sim/pex_*
+          if-no-files-found: warn
