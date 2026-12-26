@@ -39,5 +39,19 @@ Ten extra runs of the layout version at amplitude 0.1995 and 0.2005 V (+-0.25 %)
 
 Bin 9 at tt/27 C was the worst tone without capacitor (41.6; 63.0 / 50.9 / 42.1 / 44.3 with +-0.25 % stimulus changes, SD 9.0 dB); with the capacitor in the layout it is 60.8 to 65.8 dB (SD 2.5 dB over three runs). Bin 7 at -40 C is stable at about 47 to 48 dB (three runs), so it is a systematic low tone and not scatter. **One dead case remains: tt/27 C bin 11 at 0.2005 V gives 40.8 dB, the same value as the no-capacitor nominal (40.76)** (the solver file and the cause were not inspected), so the capacitor does not remove every low-SNDR state; it reduces them (1 of 22 runs here is below 46 dB, against 4 of 12 without capacitor; small samples).
 
+### Low tones at -40 C (`pex-vcmrep`, tm40 runs, 26 Dec)
+| case (extracted tile with capacitor, -40 C) | SNDR (dB) |
+|---|---|
+| bin 5, 0.2 V | 47.0 |
+| bin 6, 0.2 V | 41.7 |
+| bin 7, 0.2 V (nominal / 0.1995 / 0.2005 V) | 46.4 / 48.1 / 47.7 |
+| bin 7, 0.1 V (-6 dB) | 41.2 |
+| bin 7, 0.05 V (-12 dB) | 28.7 |
+| bins 9 and 11, 0.2 V | 60.0, 61.3 |
+
+At -40 C the low tones (bins 5 to 7) give 42 to 47 dB while bins 9 and 11 give 60 to 61 dB, so the weak cold case is a low-frequency effect, not scatter (the repeats at 0.1995 and 0.2005 V agree with the nominal). Halving the amplitude costs 5 to 7 dB at bin 7 (46.4 to 41.2), then 12.5 dB for the next halving (41.2 to 28.7), more than a pure noise floor would give; the cause was not investigated. Bins 5 and 6 were not run without the capacitor, so I cannot say whether the capacitor changed them (bin 7 without: 47.2 dB).
+
 ## Conclusion and what remains
-The layout capacitor works as predicted: the extracted tile's mean SNDR over the twelve cases goes from 52.1 to 60.3 dB, to the schematic level, with DRC (Magic and KLayout), LVS, the seven fault-injected references and the Tiny Tapeout precheck (19 tests) clean. The repository's `gds/` file already holds the new tile. Still open: the -40 C bin 7 case (46 to 48 dB) and the single 40.8 dB replicate; the paper (`paper/paper_main.tex`, frozen) still describes the tile without the capacitor and needs a note or a revision if it is to match the submitted layout.
+The layout capacitor works as predicted: the extracted tile's mean SNDR over the twelve cases goes from 52.1 to 60.3 dB, to the schematic level, with DRC (Magic and KLayout), LVS, the seven fault-injected references and the Tiny Tapeout precheck (19 tests) clean. The repository's `gds/` file already holds the new tile. Still open: the -40 C low tones, bins 5 to 7 (42 to 48 dB) and the single 40.8 dB replicate; the paper (`paper/paper_main.tex`, frozen) still describes the tile without the capacitor and needs a note or a revision if it is to match the submitted layout.
+
+The paper (`paper/paper_main.tex`, 4 pages) now reports the capacitor: abstract, tile paragraph, Table IV, the capacitor paragraph in the extraction section, limitations, and Fig. 1 (`figures/tile1x2c_vcmcap.png`, `figures/tile1x2_floorplan_vcmcap.png`, made by `tools/fig_tile_vcmcap.py`). The old figures `tile1x2c_crop.png` and `tile1x2_floorplan.png` are no longer used by the paper.
